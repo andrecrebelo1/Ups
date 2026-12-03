@@ -13,7 +13,9 @@ from clean_data import PROXY_LEVEL_MAP, build, clean, run
 
 
 def frame(rows):
-    return pd.DataFrame(rows, columns=["year", "month", "account", "pieces", "rate", "code"])
+    df = pd.DataFrame(rows, columns=["year", "month", "account", "pieces", "rate", "code"])
+    df["distance"] = 0.1
+    return df
 
 
 def base(n_months=6, accounts=("A", "B", "C"), q=100, rate=10.0, code="SL11"):
@@ -35,20 +37,37 @@ class TestClean(unittest.TestCase):
         self.assertEqual(out["month"].max(), pd.Timestamp("2025-06-01"))
         self.assertIsNone(fx["partial_month"])
 
-    def test_spike_is_capped_and_normal_rows_untouched(self):
+    def test_spike_is_capped_to_the_local_level_and_normal_rows_untouched(self):
         rows = base(8, q=40_000) + [(2025, 4, "A", 600_000, 10.0, "SL11")]
         out, fx = self.quiet(rows)
         self.assertEqual(fx["spikes"]["rows"], 1)
-        self.assertLess(out["q"].max(), 200_000)
-        normal = out[(out.account == "B") & (out.month == "2025-02-01")]["q"].iloc[0]
-        self.assertEqual(normal, 40_010)
+        self.assertLess(out["q"].max(), 100_000)
+        self.assertEqual(out[(out.account == "B") & (out.month == "2025-02-01")]["q"].iloc[0], 40_010)
 
-    def test_bad_rates_are_repaired_but_pieces_are_kept(self):
-        rows = base(6) + [(2025, 3, "A", 50, -28_000.0, "SL11"), (2025, 3, "B", 7, 0.0, "SL11"), (2025, 3, "C", 5, 9_000.0, "SL11")]
+    def test_big_but_normal_rows_of_a_churned_account_are_not_spikes(self):
+        # account A runs at ~50k a month for 12 months, then churns to ~100 a month. Its 60k months are NOT spikes.
+        months = [(2024, m) for m in range(1, 13)] + [(2025, m) for m in range(1, 13)]
+        rows = []
+        for i, (y, m) in enumerate(months):
+            rows.append((y, m, "A", 60_000 if i in (0, 6) else (45_000 if i < 12 else 100), 10.0, "SL11"))
+            rows.append((y, m, "B", 500, 10.0, "SL11"))
+            rows.append((y, m, "C", 500, 10.0, "SL11"))
         out, fx = self.quiet(rows)
-        self.assertEqual(fx["bad_rate_rows"], 3)
-        bad = out[(out.month == "2025-03-01") & (out.q.isin([50, 7, 5]))]
-        self.assertTrue(((bad["rev"] / bad["q"]) == 10.0).all())  # replaced by the code's normal rate
+        self.assertEqual(fx["spikes"]["rows"], 0)
+
+    def test_series_with_too_few_neighbours_is_never_capped(self):
+        rows = [(2025, 1, "A", 900_000, 10.0, "SL11"), (2025, 2, "A", 100, 10.0, "SL11"), (2025, 3, "A", 100, 10.0, "SL11")] + base(3, accounts=("B", "C"))
+        _, fx = self.quiet(rows)
+        self.assertEqual(fx["spikes"]["rows"], 0)
+
+    def test_only_reversal_rates_are_zeroed_other_odd_rates_are_kept(self):
+        rows = base(6) + [(2025, 3, "A", 223, -28_000.0, "SL11"), (2025, 3, "B", 7, 0.0, "SL11"), (2025, 3, "C", 5, 9_000.0, "SL11"), (2025, 3, "C", 4, -40.0, "SL11")]
+        out, fx = self.quiet(rows)
+        self.assertEqual(fx["reversal_rows"]["rows"], 1)
+        self.assertEqual(out.loc[out.q == 223, "rev"].iloc[0], 0.0)
+        self.assertEqual(out.loc[out.q == 5, "rev"].iloc[0], 45_000.0)   # high rate kept
+        self.assertEqual(out.loc[out.q == 4, "rev"].iloc[0], -160.0)     # small negative rate kept
+        self.assertEqual(out.loc[out.q == 7, "rev"].iloc[0], 0.0)
         self.assertEqual(int(out["q"].sum()), int(sum(r[3] for r in rows)))
 
     def test_credits_stay_negative_in_rows(self):
@@ -103,13 +122,35 @@ class TestBuild(unittest.TestCase):
         self.assertNotIn("NEW", set(only_history["map"].account))
         self.assertIn("NEW", set(both["map"].account))
 
-    def test_negative_cells_are_floored_in_cube_only(self):
+    def test_negative_level_cell_moves_into_other_levels_and_total_is_kept(self):
+        r = self.rows()
+        r.loc[len(r)] = (pd.Timestamp(2025, 3, 1), "E", "SL11", -100.0, -400.0)  # E's SL20 cell in March is 600 pieces
+        out = build(r, top=5, recent_top=0, log=lambda *_: None)
+        e = out["map"].set_index("account").loc["E", "customer"]
+        cube_e = out["cube"][(out["cube"].customer == e) & (out["cube"].month == "2025-03-01")]
+        codes_e = out["codes"][(out["codes"].customer == e) & (out["codes"].month == "2025-03-01")]
+        self.assertTrue((out["cube"].pieces > 0).all())
+        self.assertAlmostEqual(cube_e.pieces.sum(), codes_e.pieces.sum())
+        self.assertAlmostEqual(cube_e.revenue.sum(), codes_e.revenue.sum())
+        self.assertEqual(out["floored"]["dropped_customer_months"], 0)
+
+    def test_customer_month_with_negative_total_is_removed_from_cube_only(self):
         r = self.rows()
         r.loc[len(r)] = (pd.Timestamp(2025, 3, 1), "E", "SL11", -5000.0, -20000.0)
         out = build(r, top=5, recent_top=0, log=lambda *_: None)
-        self.assertTrue((out["cube"].pieces >= 0).all())
-        self.assertEqual(out["floored"]["cells"], 1)
+        self.assertEqual(out["floored"]["dropped_customer_months"], 1)
+        self.assertAlmostEqual(out["cube"].pieces.sum(), out["codes"].pieces.sum() - out["floored"]["pieces"])
         self.assertLess(out["totals"].pieces.sum(), self.rows().q.sum())  # totals keep the credit
+
+    def test_totals_file_separates_new_format_rows(self):
+        r = self.rows()
+        r["newfmt"] = False
+        r.loc[r.month == "2025-05-01", "newfmt"] = r.loc[r.month == "2025-05-01", "code"] == "SL11"
+        out = build(r, top=5, recent_top=0, log=lambda *_: None)
+        t = out["totals"].set_index("month")
+        self.assertGreater(t.loc["2025-05-01", "pieces_new_format"], 0)
+        self.assertTrue(bool(t.loc["2025-05-01", "mixed_format"]))
+        self.assertFalse(bool(t.loc["2025-04-01", "mixed_format"]))
 
     def test_zero_piece_cells_are_removed_so_no_rate_is_undefined(self):
         r = self.rows()
