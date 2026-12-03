@@ -1,9 +1,0 @@
-node_modules/
-.env
-vault/*.vault
-vault/*.bak
-vault/audit.log
-*.csv
-!samples/*.csv
-vault/*.tmp
-.claude/settings.local.json
