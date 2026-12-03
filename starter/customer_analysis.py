@@ -22,6 +22,8 @@ import numpy as np
 import pandas as pd
 
 LEVELS = (1, 2, 3)
+CUR = "JPY "  # RPP is yen/yuan per the profile; unconfirmed
+MIN_BASE_PPD = 0.5  # ignore near-zero bases in the percent trap (else "+3,284,200%" from 0.004 pieces/day)
 
 
 def month_start(x) -> pd.Timestamp:
@@ -98,7 +100,7 @@ def movers(br: pd.DataFrame, top_n=8) -> dict:
     """Rank by ABSOLUTE pieces/day. `pct_trap` = biggest percentages that barely move the total."""
     tot = br["d_ppd"].abs().sum()
     d = br.assign(share_of_change=br["d_ppd"].abs() / tot if tot else 0.0)
-    by_pct = d[d["ppd0"] > 0].assign(abs_pct=lambda x: x["pct"].abs()).sort_values("abs_pct", ascending=False).head(top_n)
+    by_pct = d[d["ppd0"] >= MIN_BASE_PPD].assign(abs_pct=lambda x: x["pct"].abs()).sort_values("abs_pct", ascending=False).head(top_n)
     return {
         "growers": d.sort_values("d_ppd", ascending=False).head(top_n),
         "decliners": d.sort_values("d_ppd").head(top_n),
@@ -138,7 +140,7 @@ def watchlist(br: pd.DataFrame, miss: pd.DataFrame | None = None, top_n=8) -> li
         if abs(r["level_shift"]) >= 0.15 and ss >= 0.05 and r["pieces0"] > 0 and r["pieces1"] > 0:
             tags.append("Service switch")
             way = "toward lower priority" if r["level_shift"] > 0 else "toward higher priority"
-            reasons.append(f"about {r['moved_ppd']:,.0f} pieces a day moved {way}; revenue effect {'+' if r['switch_effect_month'] >= 0 else '-'}${abs(r['switch_effect_month']) / 1e3:,.0f}k a month")
+            reasons.append(f"about {r['moved_ppd']:,.0f} pieces a day moved {way}; revenue effect {'+' if r['switch_effect_month'] >= 0 else '-'}{CUR}{abs(r['switch_effect_month']) / 1e3:,.0f}k a month")
             shares.append(ss)
         if miss is not None and c in miss.index:
             gap = miss.loc[c, "actual_ppd"] - miss.loc[c, "fc_ppd"]

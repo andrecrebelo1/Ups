@@ -25,6 +25,7 @@ from customer_forecast import (_by_customer, accuracy_table, adjust_loop, backte
 
 COLS = ["month", "customer", "service_level", "pieces", "revenue"]
 ROOT = Path(__file__).resolve().parent.parent
+BUCKET = "OTHER"
 
 
 def load_cube(path: Path) -> pd.DataFrame:
@@ -46,7 +47,8 @@ def compute(cube: pd.DataFrame, horizon_year_offset=1) -> dict:
     origin = cube["month"].max()
     p1 = (origin - pd.DateOffset(months=11), origin)
     p0 = (p1[0] - pd.DateOffset(months=12), p1[0] - pd.DateOffset(months=1))
-    br = customer_bridge(cube, p0, p1)
+    br_all = customer_bridge(cube, p0, p1)
+    br = br_all.drop(index=BUCKET, errors="ignore")  # the OTHER bucket is not a customer
     mv, sw = movers(br), switchers(br)
     fc_year = origin.year + horizon_year_offset
     fc = forecast_cube(cube, origin, f"{fc_year}-12-01")
@@ -62,32 +64,32 @@ def compute(cube: pd.DataFrame, horizon_year_offset=1) -> dict:
             "total_wape_adjusted": round(wape(a1.sum(axis=1), j1.sum(axis=1)), 1)}
     last = bt["months"][-1]
     d_last = float(operating_days([last])[0])
-    miss = pd.DataFrame({"actual_ppd": _by_customer(bt["A"]).loc[last] / d_last, "fc_ppd": _by_customer(bt["F"]).loc[last] / d_last})
+    miss = pd.DataFrame({"actual_ppd": _by_customer(bt["A"]).loc[last] / d_last, "fc_ppd": _by_customer(bt["F"]).loc[last] / d_last}).drop(index=BUCKET, errors="ignore")
     watch = watchlist(br, miss)
 
     # facts -> briefs (every number traceable)
     fc_m = fc.groupby("month")[["pieces", "revenue"]].sum()
     f_days = operating_days(fc_m.index)
     fy = fc_m[fc_m.index.year == fc_year]
-    last12_pcs, last12_rev = br["pieces1"].sum(), br["rev1"].sum()
+    last12_pcs, last12_rev = br_all["pieces1"].sum(), br_all["rev1"].sum()  # incl. OTHER: the forecast includes it
     fc_ppd = fy["pieces"].sum() / operating_days(fy.index).sum()
     ppd_m = fc_m["pieces"] / f_days
     g, d = mv["growers"], mv["decliners"]
     trap = mv["pct_trap"].iloc[0] if len(mv["pct_trap"]) else mv["by_pct"].iloc[0]
     top_sw = sw.iloc[0] if len(sw) else br.iloc[0]
-    tot1, tot0 = br["pieces1"].sum(), br["pieces0"].sum()
+    tot1, tot0 = br_all["pieces1"].sum(), br_all["pieces0"].sum()
     facts = {
         "window_months": 12, "fc_year": fc_year, "fc_ppd": round(fc_ppd), "fc_vs_last_pct": round((fy["pieces"].sum() / last12_pcs - 1) * 100, 1),
         "peak_month": ppd_m[ppd_m.index.year == fc_year].idxmax().strftime("%B"), "peak_ppd": round(float(ppd_m[ppd_m.index.year == fc_year].max())),
         "top_grower": g.index[0], "top_grower_ppd": round(float(g["d_ppd"].iloc[0])),
         "second_grower": g.index[1], "second_grower_ppd": round(float(g["d_ppd"].iloc[1])),
         "top_decliner": d.index[0], "top_decliner_ppd": round(float(d["d_ppd"].iloc[0])),
-        "l1_share1": round(float(br["pieces1"].mul(br["l1_share1"]).sum() / tot1 * 100)),
-        "l1_share0": round(float(br["pieces0"].mul(br["l1_share0"]).sum() / tot0 * 100)),
+        "l1_share1": round(float(br_all["pieces1"].mul(br_all["l1_share1"]).sum() / tot1 * 100)),
+        "l1_share0": round(float(br_all["pieces0"].mul(br_all["l1_share0"]).sum() / tot0 * 100)),
         "top_switcher": top_sw.name, "top_switcher_moved": round(float(top_sw["moved_ppd"])),
         "top_switcher_month_k": round(float(top_sw["switch_effect_month"]) / 1e3),
         "switch_total_month_k": round(float(br.loc[br["level_shift"] > 0.15, "switch_effect_month"].sum()) / 1e3),
-        "top10_share": round(float(br["pieces1"].nlargest(10).sum() / tot1 * 100)),
+        "top10_share": round(float(br["pieces1"].nlargest(10).sum() / br_all["pieces1"].sum() * 100)),
         "fc_rev_m": round(float(fy["revenue"].sum() / 1e6)), "fc_rev_vs_last_pct": round((fy["revenue"].sum() / last12_rev - 1) * 100, 1),
         "wape_total": float(acc.iloc[0]["model_wape"]), "wape_customer": float(acc.iloc[1]["model_wape"]),
         "trap_customer": trap.name, "trap_pct": round(float(trap["pct"])), "trap_ppd": round(float(abs(trap["d_ppd"]))),

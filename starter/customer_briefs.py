@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 
+CUR = "JPY "
 from explain import _numbers, verify_numbers
 
 
@@ -23,8 +24,8 @@ def build_briefs(f: dict) -> dict:
         f"The top 10 customers carry {f['top10_share']:.0f}% of volume."
     )
     fin = (
-        f"Forecast revenue for {f['fc_year']} is ${f['fc_rev_m']:,.0f}M ({f['fc_rev_vs_last_pct']:+.1f}% vs the last {f['window_months']} months) if prices stay at today's level. "
-        f"Service-level switching cost about ${abs(f['switch_total_month_k']):,.0f}k per month; {f['top_switcher']} alone is ${abs(f['top_switcher_month_k']):,.0f}k. "
+        f"Forecast revenue for {f['fc_year']} is {CUR}{f['fc_rev_m']:,.0f}M ({f['fc_rev_vs_last_pct']:+.1f}% vs the last {f['window_months']} months) if prices stay at today's level. "
+        f"Service-level switching cost about {CUR}{abs(f['switch_total_month_k']):,.0f}k per month; {f['top_switcher']} alone is {CUR}{abs(f['top_switcher_month_k']):,.0f}k. "
         f"Risk: forecast error is {f['wape_total']:.1f}% for the total but {f['wape_customer']:.1f}% per customer, so watch named customers."
     )
     mkt = (

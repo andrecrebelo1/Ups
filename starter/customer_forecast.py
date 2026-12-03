@@ -28,7 +28,7 @@ def _future(origin, horizon_end):
     return pd.date_range(month_start(origin) + pd.offsets.MonthBegin(1), month_start(horizon_end), freq="MS")
 
 
-def forecast_pieces_bottomup(Y: pd.DataFrame, origin, horizon_end, k=8000.0, phi=0.5, window=6) -> pd.DataFrame:
+def forecast_pieces_bottomup(Y: pd.DataFrame, origin, horizon_end, k=1_000_000.0, phi=0.5, window=6) -> pd.DataFrame:
     origin = month_start(origin)
     hist = Y.loc[:origin]  # nothing after the origin is ever read (no leakage)
     future, n = _future(origin, horizon_end), len(hist)
@@ -44,7 +44,7 @@ def forecast_pieces_bottomup(Y: pd.DataFrame, origin, horizon_end, k=8000.0, phi
                 g = float(np.clip(1 + w * (last / prior - 1), 0.4, 2.0))
         recent, dead = y.iloc[-3:].mean(), y.iloc[-3:].sum() == 0
         nz = np.flatnonzero(y.values > 0)
-        is_new = len(nz) > 0 and nz[0] > n - (window + 12)   # started inside the last 18 months: still ramping up
+        is_new = len(nz) > 0 and nz[0] > n - 12  # only truly new (<12 months of history) are held flat   # started inside the last 18 months: still ramping up
         if is_new:
             g = 1.0                                           # do not extrapolate a ramp-up as growth
         fc = {}
