@@ -13,7 +13,7 @@ Forecast **2027 per customer and service level (1/2/3)**; **who grows or decline
 - [x] Onboarding: `GETTING-STARTED`, `GIT-CHEATSHEET`, `TEAM`, a README per group folder; `.gitignore` blocks real data and raw files
 - [x] **Customer engine** (`starter/`): simulated customers, absolute-pieces movers + percent trap, service-switch detection, exact revenue bridge (volume · switching · rate), top-down monthly forecast to Dec 2027, 12-month backtest, monthly correction loop, watchlist, department briefs with number check
 - [x] `python starter/run_all.py` writes `outputs/forecast.csv`, `accuracy.csv`, `signals.json`
-- [x] **Clickable prototype v2** (`prototype/index.html`), the design target for Dash
+- [x] **Clickable prototype v2** (`prototype/index.html`), the design target for Dash. Opens with the idea in one sentence and has a built-in 6-step **demo guide** (Next button or arrow keys)
 - [x] 32 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
 
 ## Results so far (SIMULATED data: shows the machinery, not UPS accuracy)

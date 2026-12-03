@@ -8,7 +8,7 @@
 :root{
   --bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#E8EEF2; --line:#D3DCE3; --grid:#E1E8ED;
   --fg:#13202B; --muted:#566676; --accent:#0B6E8C; --good:#1B7F4B; --bad:#B4372F; --warn:#B26A00; --focus:#1C5FD1;
-  --l1:#0B4A6F; --l2:#3A9AB5; --l3:#A9D8E3;
+  --l1:#0B4A6F; --l2:#3A9AB5; --l3:#A9D8E3; --on-accent:#F3F6F8;
   --font-display:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --font-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -16,13 +16,13 @@
   :root:not([data-theme="light"]){
     --bg:#0E161D; --surface:#16212A; --surface-2:#1E2C37; --line:#2B3B48; --grid:#22313C;
     --fg:#E6EDF3; --muted:#97A8B7; --accent:#52B6D3; --good:#4CC38A; --bad:#F0867D; --warn:#E8B04A; --focus:#7AA7FF;
-    --l1:#8FDCF0; --l2:#3DA5C2; --l3:#1F6C84; color-scheme:dark;
+    --l1:#8FDCF0; --l2:#3DA5C2; --l3:#1F6C84; --on-accent:#0E161D; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E161D; --surface:#16212A; --surface-2:#1E2C37; --line:#2B3B48; --grid:#22313C;
   --fg:#E6EDF3; --muted:#97A8B7; --accent:#52B6D3; --good:#4CC38A; --bad:#F0867D; --warn:#E8B04A; --focus:#7AA7FF;
-  --l1:#8FDCF0; --l2:#3DA5C2; --l3:#1F6C84; color-scheme:dark;
+  --l1:#8FDCF0; --l2:#3DA5C2; --l3:#1F6C84; --on-accent:#0E161D; color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -96,6 +96,18 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .watch .it{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:10px 14px;background:var(--surface)}
 .watch .it b{font-family:var(--font-display);font-size:16px;margin-right:8px}
 .watch .it div.r{font-size:13.5px;color:var(--muted);margin-top:4px}
+.idea{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.idea .eyebrow{color:var(--on-accent);opacity:.85}
+.idea .statement{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.2vw,32px);line-height:1.18;max-width:46ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills span{border:1px solid currentColor;border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:600}
+.guide{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:12px 16px;display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.guide .gt{font-family:var(--font-display);font-weight:700;font-size:19px}
+.guide .gs{font-size:15px;color:var(--muted);max-width:72ch}
+.guide .gb{display:flex;gap:8px;flex-wrap:wrap}
+.guide button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:8px 14px;font-weight:600}
+.guide button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.guide button:disabled{opacity:.45;cursor:default}
 .foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;max-width:95ch}
 </style>
 
@@ -107,6 +119,11 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
     </div>
     <span class="badge">Prototype &middot; simulated customers</span>
   </header>
+  <section class="idea" aria-label="The idea">
+    <div class="eyebrow">The idea</div>
+    <p class="statement">One forecast per customer and service level for 2027, with a signal when a customer grows, declines or downgrades.</p>
+    <div class="pills"><span>Forecast</span><span>Signals</span><span>Monthly loop</span><span>For Operations, Engineering, Finance and Marketing</span></div>
+  </section>
   <section class="headline" id="headline"></section>
   <nav class="tabs" role="tablist" aria-label="Screens" id="tabs"></nav>
   <section class="panel" id="p-dept" role="tabpanel" hidden></section>
@@ -115,6 +132,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
   <section class="panel" id="p-fc" role="tabpanel" hidden></section>
   <section class="panel" id="p-loop" role="tabpanel" hidden></section>
   <p class="foot" id="foot"></p>
+  <section class="guide" id="guide" aria-label="Demo guide"></section>
 </div>
 
 <script>
@@ -352,7 +370,41 @@ function rLoop() {
 }
 
 $('#foot').textContent = `All customers and numbers are simulated by the project's starter kit and are not UPS data. Service-level switching is inferred from shifts in a customer's level mix. Revenue effects use the earlier period's prices. Attribution is accounting, not cause. The briefings are templates here; an LLM can write them from the same facts with the same number check.`;
-renderHeadline(); setTab(tab);
+/* ---------- demo guide: 6 steps, Next button or arrow keys ---------- */
+const trapId = D.movers.trap[0] || D.movers.by_pct[0];
+const GUIDE = [
+  { t: 'dept', title: 'Four departments, four answers', say: 'Operations plans staffing, Engineering sees the priority mix, Finance sees revenue and risk, Marketing gets named customers. Every number is checked.' },
+  { t: 'fc', title: 'The ' + F.fc_year + ' forecast', say: 'One forecast per customer, split by service level, with a range for the total. New customers are not included.' },
+  { t: 'cust', rank: 'abs', title: 'Who moves the volume', say: 'Customers ranked by pieces per day. ' + F.top_grower + ' adds ' + n0(F.top_grower_ppd) + ' a day, ' + F.top_decliner + ' loses ' + n0(Math.abs(F.top_decliner_ppd)) + '.' },
+  { t: 'cust', rank: 'pct', title: 'The percent trap', say: 'Rank by percent and a tiny customer jumps to the top: ' + trapId + ' is ' + sp(C[trapId].pct) + ', but only ' + n0(Math.abs(C[trapId].d_ppd)) + ' pieces a day.' },
+  { t: 'lvl', scroll: '.sw', title: 'Who is downgrading', say: F.top_switcher + ' keeps its volume but moved about ' + n0(F.top_switcher_moved) + ' pieces a day to lower priority: ' + usdK(F.top_switcher_month_k * 1e3) + ' a month.' },
+  { t: 'loop', title: 'The monthly loop', say: 'Each month actual is compared with the forecast and the next month is adjusted. The watchlist flags the customers to keep an eye on.' },
+];
+let step = 0, guideOn = true;
+function go(i) {
+  step = Math.max(0, Math.min(GUIDE.length - 1, i)); const g = GUIDE[step];
+  if (g.rank) rank = g.rank;
+  setTab(g.t); renderGuide();
+  requestAnimationFrame(() => {
+    const el = g.scroll && $(g.scroll);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    else window.scrollTo({ top: Math.max(0, $('#tabs').getBoundingClientRect().top + window.scrollY - 12), behavior: 'smooth' });
+  });
+}
+function renderGuide() {
+  const el = $('#guide');
+  if (!guideOn) { el.innerHTML = '<div class="gb" style="margin-left:auto"><button type="button" id="g-show">Show demo guide</button></div>'; $('#g-show').onclick = () => { guideOn = true; renderGuide(); }; return; }
+  const g = GUIDE[step], last = step === GUIDE.length - 1;
+  el.innerHTML = `<div><div class="eyebrow">Demo guide &middot; step ${step + 1} of ${GUIDE.length}</div><div class="gt">${g.title}</div><div class="gs">${g.say}</div></div>
+    <div class="gb"><button type="button" id="g-back" ${step === 0 ? 'disabled' : ''}>Back</button><button type="button" class="primary" id="g-next">${last ? 'Start over' : 'Next'}</button><button type="button" id="g-hide">Hide</button></div>`;
+  $('#g-back').onclick = () => go(step - 1); $('#g-next').onclick = () => go(last ? 0 : step + 1); $('#g-hide').onclick = () => { guideOn = false; renderGuide(); };
+}
+document.addEventListener('keydown', e => {
+  if (!guideOn || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(step + 1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(step - 1); e.preventDefault(); }
+});
+renderHeadline(); setTab(tab); renderGuide();
 window.addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TABS.some(x => x[0] === t) && t !== tab) setTab(t); });
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 </script>
