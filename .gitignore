@@ -3,3 +3,21 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+.ipynb_checkpoints/
+
+# TEAM RULE: no raw material and no real UPS data in the repo.
+# Real/customer data, generated outputs, transcripts, recordings and screenshots stay on your own machine.
+data/*
+!data/README.md
+outputs/*
+!outputs/README.md
+real/
+raw/
+*.xlsx
+*.xls
+*.parquet
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.pdf

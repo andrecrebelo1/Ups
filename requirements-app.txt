@@ -1,0 +1,3 @@
+# Dashboard group only. Not tested in this repo: install and smoke-test early.
+dash
+plotly

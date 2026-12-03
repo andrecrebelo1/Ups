@@ -1,5 +1,7 @@
 # UPS Challenge — Data & AI Summit playbook
 
+> **New here? Start with [GETTING-STARTED.md](GETTING-STARTED.md)** (5 minutes), then [docs/08-ups-requirements.md](docs/08-ups-requirements.md) (what UPS asked for) and [docs/09-action-plan-4-groups.md](docs/09-action-plan-4-groups.md) (who does what). Git help: [GIT-CHEATSHEET.md](GIT-CHEATSHEET.md). Team: [TEAM.md](TEAM.md).
+
 Prep kit for the **UPS partner challenge** at the Data & AI Summit (Microsoft): *AI-powered volume forecasting that explains its own drivers.*
 
 ## TL;DR
