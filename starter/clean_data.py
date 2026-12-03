@@ -180,7 +180,7 @@ def build(rows: pd.DataFrame, level_map=None, top=1000, recent_top=500, log=prin
     cube["pieces"] = np.where(realloc, cube["pieces"] + np_sum * share, cube["pieces"])
     cube["revenue"] = np.where(realloc, cube["revenue"] + nr_sum * share, cube["revenue"])
     dropped = ~valid
-    fl = {"negative_cells": int(npos.sum()), "reallocated_pieces": float(np_sum[valid & npos].sum()),
+    fl = {"negative_cells": int(npos.sum()), "reallocated_pieces": float(cube.loc[valid & npos, "pieces"].sum()),
           "dropped_customer_months": int(cube.loc[dropped, ["month", "customer"]].drop_duplicates().shape[0]),
           "pieces": float(cube.loc[dropped, "pieces"].sum()), "revenue": float(cube.loc[dropped, "revenue"].sum())}
     log(f"R5  credits: {fl['negative_cells']} level cells had zero or negative pieces; {fl['reallocated_pieces']:,.0f} pieces moved into the customer's other levels; "
