@@ -27,3 +27,11 @@ raw/
 *.tsv
 *.zip
 *.gz
+
+# EXCEPTION (leader decision, private repo): the pseudonymised TEAM DATA PACK is shared through git. History cut BEFORE the hidden hold-out months.
+# customer_map.csv (C-id -> real account name) and holdout_secret.csv must NEVER be added. starter/make_team_pack.py builds this folder.
+!team-data/
+!team-data/*.csv
+customer_map*
+holdout_secret*
+train_cube*

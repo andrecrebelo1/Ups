@@ -1,7 +1,7 @@
 # 12 — The clean data: ONE version for every sub-team
 
 > **REAL data** (UPS file, pseudonymised, UPS confirmed it may be used and shared with the team). Built by `starter/clean_data.py`, checked by independent re-computation from the raw file.
-> **The data files are NOT in git.** They travel on the team's private channel; the code that makes them is here, so anyone with the raw file can rebuild byte-identical copies.
+> **Team copy in git:** `team-data/` (private repo), history **cut at 2026-06** so the last 3 months stay hidden for the blind bake-off. The full files (to 2026-09), the raw file and `customer_map.csv` are NOT in git; the code that makes them is here, so anyone with the raw file can rebuild byte-identical copies.
 > Nothing below is simulated. **What is our assumption** is marked **PROXY** or **INFERENCE**.
 
 ## 1. Use it in 30 seconds
@@ -50,7 +50,7 @@ Checks that ran: pieces and revenue are conserved from raw to every output (`CHE
 
 ## 4. Things every team must know (these change what you may claim)
 
-**1. Service levels are a PROXY.** UPS has not said how `SL01..SL21` map to levels 1/2/3. We grouped codes by price per piece (from the within-account price ladder): **level 1** = SL20, SL04, SL03, SL09, SL19 (+ rare special codes); **level 2** = SL10, SL21, SL08; **level 3** = SL11, SL02, SL06, SL07 (+ tiny codes). Level 3 holds about 68% of pieces, level 1 about 7%. The assumption "highest price = highest priority" is **ours**. How much the story depends on it:
+**1. Service levels are a PROXY.** UPS has not said how `SL01..SL21` map to levels 1/2/3. We grouped codes by price per piece (from the within-account price ladder): the full list is `PROXY_LEVEL_MAP` in `starter/clean_data.py` (**level 1** = SL01, SL03, SL04, SL09, SL15, SL16, SL19, SL20; **level 2** = SL05, SL08, SL10, SL14, SL17, SL21; **level 3** = SL02, SL06, SL07, SL11, SL12, SL13, SL18). Level 3 holds about 68% of pieces, level 1 about 7%. The assumption "highest price = highest priority" is **ours**. How much the story depends on it:
 
 | Mapping | Level shares 1 / 2 / 3 | Revenue effect of switching, Jan-Sep 2026 vs 2025 |
 |---|---|---|
@@ -75,7 +75,7 @@ The **sign of the "switching" effect flips with the mapping**, and mix is under 
 | Top 100 / top 1,000 / all | 33% / 40% / 46% | |
 | Same groups as one sum | 9% / 15% / 8.5% | |
 
-UPS's "3-5%" is almost certainly a total-level figure. Do not compare our per-customer error with it. **The current engine (`starter/customer_forecast.py`) was tuned on simulated data and loses to plain last-year-same-month on this real data** (total 10.5% against 6.6%): do not claim it beats a naive baseline until it is retuned.
+UPS's "3-5%" is almost certainly a total-level figure. Do not compare our per-customer error with it. **The current engine (`starter/customer_forecast.py`) was tuned on simulated data and loses to plain last-year-same-month on this real data** (total WAPE 8.9% against 6.5% after the first real-data fixes): do not claim it beats a naive baseline until it is retuned.
 
 **6. Credits** are real: 267k pieces over 3,500 accounts (0.16% of pieces), kept netted.
 

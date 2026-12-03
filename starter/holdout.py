@@ -69,13 +69,14 @@ if __name__ == "__main__":
     m = sub.add_parser("make")
     m.add_argument("cube")
     m.add_argument("--months", type=int, default=3)
+    m.add_argument("--out-dir", default=None, help="where to write (default data/). TEAMS: use outputs/selftest so the leader's official files are never touched")
     s = sub.add_parser("score")
     s.add_argument("forecast")
     s.add_argument("--holdout", default=str(ROOT / "data" / "holdout_secret.csv"))
     s.add_argument("--train", default=str(ROOT / "data" / "train_cube.csv"))
     a = ap.parse_args()
     if a.cmd == "make":
-        cut, out = make(a.cube, a.months)
+        cut, out = make(a.cube, a.months, a.out_dir)
         print(f"Hidden months: {cut:%Y-%m} onward. Wrote {out}/train_cube.csv (give this to teams) and {out}/holdout_secret.csv (keep private).")
     else:
         if not Path(a.forecast).exists():

@@ -48,7 +48,7 @@ Start: `teams/_template/run.py` already works (it calls the shared baseline).
 
 - **Each team edits only `teams/tN/`.** Never edit `starter/`: copy the module you want to change into your folder and change it there.
 - `models/`, `insights/`, `app/`, `pitch/` hold the **final merged result**. Only the leader fills them at the merge.
-- **Data never goes through git.** Pass the cube by USB, AirDrop or a shared drive. `data/` and `outputs/` are git-ignored.
+- **The only data in git is `team-data/`** (private repo, pseudonymised real data, history cut before the hidden hold-out months). Raw files, `customer_map.csv`, the full cube and `holdout_secret.csv` never go in git. `data/` and `outputs/` are git-ignored. The leader builds the pack with `python starter/make_team_pack.py`.
 
 ## The blind forecast test (decides the forecast)
 

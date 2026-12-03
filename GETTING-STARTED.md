@@ -30,7 +30,7 @@ python teams/tN/run.py data/cube.csv outputs/tN     # your team's version (repla
 Then double-click **`prototype/index.html`** to see the clickable design target.
 When UPS gives the real file, put it in `data/` (it is **never** uploaded to Git) and run `python starter/run_all.py data/your_file.csv`.
 
-**Using the REAL data:** read [docs/12-clean-data.md](docs/12-clean-data.md). Put the shared `cube.csv` in `data/` and run `python starter/run_all.py`. Do not clean the raw file yourself.
+**Using the REAL data:** it is already in this repo: **`team-data/cube.csv`** (private repo, history to 2026-06; the last 3 months are hidden for the blind bake-off). Read [CLAUDE.md](CLAUDE.md) and [docs/12-clean-data.md](docs/12-clean-data.md), then run `python teams/tN/run.py team-data/cube.csv outputs/tN`. Do not clean the raw file yourself. **Using Claude Code?** Open it in the repo folder: it reads `CLAUDE.md` and your team's `teams/tN/CLAUDE.md` by itself.
 
 ## 5. Find your group
 
@@ -53,7 +53,7 @@ git pull --rebase && git push
 
 ## Team rules
 1. **Only edit your own folder.** Need a change elsewhere? Tell your captain, who tells the leader.
-2. **No raw material and no real UPS data in the repo**: no transcripts, no customer files, no recordings, no screenshots. `data/` and `outputs/` are already git-ignored. Only distilled docs and code go in.
+2. **No raw material in the repo**: no transcripts, no customer files, no recordings, no screenshots, no raw Excel. The only data allowed in git is the shared `team-data/` pack (private repo). `data/` and `outputs/` are git-ignored. Only distilled docs, code and that pack go in.
 3. **Customer names:** anonymise on screen unless UPS says otherwise.
 4. **Freeze at 14:10.** No new features after that.
 5. **Blocked more than 10 minutes?** Tell your captain.

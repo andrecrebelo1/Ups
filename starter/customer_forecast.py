@@ -5,7 +5,7 @@ Baseline model ("YoY with shrunk growth", applied to each customer's TOTAL, then
     g = 1 + w * (R - 1),  R = last-6-month pieces / same 6 months a year earlier
     w = V / (V + k)       V = pieces in those two windows -> small, noisy series are pulled toward g = 1
 Beyond the first 12 forecast months the base is itself a forecast, so growth is damped (g ** phi).
-Customers with no volume in the last 3 months stay at 0, and customers that started within the last 18 months are held flat at
+Customers with no volume in the last 3 months stay at 0, and customers with less than 12 months of history are held flat at
 their recent level (a ramp-up is not growth). New/lost customers in the future are NOT predicted ("existing customers only").
 
 Baseline to beat = seasonal naive (same month last year). ML models should be compared on the SAME backtest.
@@ -100,12 +100,19 @@ def naive_pieces(Y: pd.DataFrame, origin, horizon_end) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+MIN_PRICE_PIECES = 100  # last-3-month pieces a customer x level needs before its own rate is trusted
+
+
 def price_per_cell(cube: pd.DataFrame, origin) -> pd.Series:
     """Revenue per piece per (customer, level) over the last 3 months up to origin (held flat in the forecast)."""
     origin = month_start(origin)
     R, Yv = wide(cube, "revenue").loc[:origin].iloc[-3:].sum(), wide(cube, "pieces").loc[:origin].iloc[-3:].sum()
     p = R / Yv.replace(0, np.nan)
-    return p.fillna(p.groupby(level=1).transform("mean"))
+    # a cell with almost no pieces can carry a big one-off charge (14 pieces, 415k revenue -> a "rate" of 29,631): use the network rate of its level instead
+    lvl = (R.groupby(level=1).sum() / Yv.groupby(level=1).sum().replace(0, np.nan))
+    lvl_rate = pd.Series(lvl.reindex(p.index.get_level_values(1)).values, index=p.index)
+    thin = (Yv < MIN_PRICE_PIECES) | (p < 0) | p.isna()
+    return p.where(~thin, lvl_rate).fillna(float(R.sum() / Yv.sum()) if Yv.sum() else 0.0)
 
 
 def forecast_cube(cube: pd.DataFrame, origin=None, horizon_end="2027-12-01", **kw) -> pd.DataFrame:
