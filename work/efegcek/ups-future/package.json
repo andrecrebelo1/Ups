@@ -1,0 +1,20 @@
+{
+  "name": "ups-future",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UPS Future — volume intelligence chat over an encrypted local vault, with demand forecasting.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "seed": "node --env-file-if-exists=.env scripts/seed.js",
+    "import": "node --env-file-if-exists=.env scripts/import.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --env-file-if-exists=.env scripts/selftest.js"
+  },
+  "dependencies": {
+    "openai": "^7.69.0"
+  }
+}
