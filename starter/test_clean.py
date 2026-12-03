@@ -111,6 +111,14 @@ class TestBuild(unittest.TestCase):
         self.assertEqual(out["floored"]["cells"], 1)
         self.assertLess(out["totals"].pieces.sum(), self.rows().q.sum())  # totals keep the credit
 
+    def test_zero_piece_cells_are_removed_so_no_rate_is_undefined(self):
+        r = self.rows()
+        r.loc[len(r)] = (pd.Timestamp(2025, 3, 1), "E", "SL20", -1000.0, -3000.0)  # E uses SL20; nets that cell to a small value
+        net = r[(r.account == "E") & (r.month == "2025-03-01") & (r.code == "SL20")][["q", "rev"]].sum()
+        r.loc[len(r)] = (pd.Timestamp(2025, 3, 1), "E", "SL20", -net.q, 123.0)  # now exactly zero pieces, non-zero revenue
+        out = build(r, top=5, recent_top=0, log=lambda *_: None)
+        self.assertTrue((out["cube"].pieces > 0).all())
+
     def test_unknown_code_stops_the_run(self):
         r = self.rows()
         r.loc[0, "code"] = "SL99"

@@ -8,14 +8,15 @@ byte-identical outputs, so teammates can rebuild instead of passing files around
 
 Outputs (data/clean/, all git-ignored, anonymised, customer IDs C-0001 = largest):
   cube.csv           month, customer, service_level (1|2|3), pieces, revenue      <- the contract file (copy to data/cube.csv)
-  cube_codes.csv     month, customer, service_code (SL01..SL21), pieces, revenue   <- same customers, raw service codes (re-map when UPS answers)
+  cube_codes.csv     month, customer, service_code (SL01..SL21), pieces, revenue   <- same customers, raw service codes (re-map when UPS answers).
+                     It keeps credits, so it differs from cube.csv by exactly the R5 amount (see cleaning_report.txt)
   totals_monthly.csv month, pieces, revenue, accounts                              <- ALL accounts (not only the kept ones): use it for total-level forecasts
   customer_map.csv   customer, account name key                                    <- PRIVATE: never share or commit
   cleaning_report.txt, manifest.json                                              <- every rule, its effect, checksums
 
 Rules (each one is logged with its effect; see docs/11-clean-data.md):
   R1 drop a partial last month        R2 cap one-off quantity spikes        R3 repair impossible rates (<=0 or >5000)
-  R4 sum duplicate (account, code, month) keys   R5 keep credits (netted), floor negative customer cells in cube.csv
+  R4 sum duplicate (account, code, month) keys   R5 keep credits (netted); remove customer cells with zero/negative net pieces from cube.csv only
   R6 keep the top-N accounts (full history) plus the top-M of the last 12 months, group the rest as OTHER
   R7 map the 21 service codes to levels 1/2/3 with a PROXY map (price bands, OUR assumption until UPS answers)
 """
@@ -142,12 +143,12 @@ def build(rows: pd.DataFrame, level_map=None, top=1000, recent_top=500, log=prin
     if unknown:
         raise SystemExit(f"Service codes without a level: {unknown}. Add them to --level-map.")
     cube = codes.assign(service_level=codes["service_code"].map(level_map).astype(int)).groupby(["month", "customer", "service_level"], as_index=False)[["pieces", "revenue"]].sum()
-    # R5 floor negative customer cells in the cube (credits larger than the month's volume)
-    neg = cube["pieces"] < 0
+    # R5 floor customer cells with zero or negative net pieces (credits larger than the month's volume; a cell with 0 pieces has no rate)
+    neg = cube["pieces"] <= 0
     fl = {"cells": int(neg.sum()), "pieces": float(cube.loc[neg, "pieces"].sum()), "revenue": float(cube.loc[neg, "revenue"].sum())}
-    log(f"R5  credits: {fl['cells']} customer-level cells had negative net pieces ({fl['pieces']:,.0f}); floored at 0 in cube.csv (totals_monthly.csv keeps them)")
-    cube.loc[neg, ["pieces", "revenue"]] = 0.0
-    cube = cube[(cube["pieces"] != 0) | (cube["revenue"] != 0)]
+    log(f"R5  credits: {fl['cells']} customer-level cells had zero or negative net pieces ({fl['pieces']:,.0f} pieces); removed from cube.csv "
+        f"(cube_codes.csv and totals_monthly.csv keep them, so cube.csv is that many pieces larger than cube_codes.csv)")
+    cube = cube[~neg]
     mp = pd.DataFrame({"customer": list(anon.values()), "account": list(anon.keys())})
     return {"cube": cube.sort_values(["month", "customer", "service_level"]).reset_index(drop=True),
             "codes": codes.sort_values(["month", "customer", "service_code"]).reset_index(drop=True),
