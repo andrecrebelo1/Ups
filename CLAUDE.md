@@ -1,6 +1,6 @@
 # CLAUDE.md: read this first (every team, every Claude session)
 
-You are helping a student team at the **Data & AI Summit** (Microsoft Schiphol, 3 Dec 2026). **Code freeze 14:10 local, pitches from 15:00, awards 16:30.** Pitch length is not settled (docs say 3.5 + 3.5 min); ask the leader. Be direct and honest with your human: say what is solid, say plainly what is weak, no flattery. Short, skimmable answers.
+You are helping a student team at the **Data & AI Summit** (Microsoft Schiphol, 3 Dec 2026). **Code freeze 14:10 local, pitches from 15:00, awards 16:30.** Each pitch is **3.5 min + 3.5 min Q&A** (confirmed by the leader). Be direct and honest with your human: say what is solid, say plainly what is weak, no flattery. Short, skimmable answers.
 
 ## 1. The challenge (UPS)
 A **customer-level volume forecast for 2027**, per customer x service level (1/2/3), that shows:
