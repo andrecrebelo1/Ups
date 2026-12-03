@@ -1,6 +1,7 @@
 # Core (all that the starter kit and tests need — verified working)
 numpy
 pandas
+pytest          # runs the tests: python -m pytest -q starter
 
 # Optional extras for the event (NOT tested in this repo; install and smoke-test before the event)
 # streamlit        # fastest UI for a Python demo
