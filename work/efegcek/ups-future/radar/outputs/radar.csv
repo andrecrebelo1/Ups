@@ -1,0 +1,1001 @@
+customer,ppd_last_year,ppd_next_3m,change_ppd,change_pct,band_low,band_high,confidence,direction,reasons
+C-0004,8338.0,1.0,-8337.0,-100.0,-8338.0,-8336.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0022,2998.0,0.0,-2998.0,-100.0,-2998.0,-2947.0,high,decline,last 3 months -99% vs last year; next months: latest month vs its 3-month average pushes down; 12-month average size pushes down
+C-0006,3849.0,1403.0,-2446.0,-64.0,-2776.0,-1755.0,high,decline,last 3 months -56% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes up
+C-0033,2428.0,6.0,-2422.0,-100.0,-2425.0,-1113.0,high,decline,last 3 months -43% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0027,5301.0,3345.0,-1957.0,-37.0,-3246.0,-866.0,high,decline,last 3 months +169% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0009,4607.0,2701.0,-1906.0,-41.0,-3433.0,-1420.0,high,decline,last 3 months -30% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0048,1810.0,3.0,-1807.0,-100.0,-1810.0,-1803.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece pushes down
+C-0001,11625.0,13265.0,1640.0,14.0,560.0,1481.0,high,growth,last 3 months +10% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0008,3425.0,1995.0,-1430.0,-42.0,-1595.0,-1106.0,high,decline,last 3 months -42% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes down
+C-0005,5027.0,6336.0,1308.0,26.0,-1997.0,1172.0,watch,growth,last 3 months +19% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0012,4281.0,3029.0,-1251.0,-29.0,-2757.0,-1049.0,high,decline,last 3 months -23% vs last year; next months: 12-month average size pushes down; seasonal pattern last year pushes up
+C-0174,165.0,1265.0,1100.0,664.0,339.0,1159.0,high,growth,last 3 months +635% vs last year; next months: share in service level 1 pushes up; latest month vs its 3-month average pushes up
+C-0090,1094.0,5.0,-1089.0,-99.0,-1093.0,-858.0,high,decline,last 3 months -86% vs last year; next months: latest month vs its 3-month average pushes down; recent dip vs average pushes down
+C-0687,0.0,938.0,938.0,93766.0,219.0,2017.0,high,growth,last 3 months +35681% vs last year; next months: volatility pushes up; latest month vs its 3-month average pushes up
+C-0089,941.0,7.0,-934.0,-99.0,-937.0,-285.0,high,decline,last 3 months -31% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0080,846.0,0.0,-846.0,-100.0,-846.0,-846.0,high,decline,last 3 months -100% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes up
+C-0239,0.0,801.0,801.0,80134.0,481.0,1254.0,high,growth,last 3 months +103917% vs last year; next months: last month change pushes down; price per piece pushes up
+C-0099,793.0,1.0,-792.0,-100.0,-793.0,-792.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0096,962.0,178.0,-783.0,-81.0,-903.0,-597.0,high,decline,last 3 months -66% vs last year; next months: change the month before pushes down; recent level vs seasonal expectation pushes up
+C-0135,234.0,998.0,763.0,324.0,180.0,999.0,high,growth,last 3 months +330% vs last year; next months: change 3 months ago pushes down; trend last 6 months vs last year pushes down
+C-0041,1835.0,1073.0,-762.0,-41.0,-1403.0,-144.0,high,decline,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes down
+C-0007,3352.0,2679.0,-673.0,-20.0,-871.0,-104.0,high,decline,last 3 months -9% vs last year; next months: change 3 months ago pushes down; latest month vs its 3-month average pushes up
+C-0937,2.0,671.0,669.0,25982.0,138.0,1205.0,high,growth,last 3 months +8750% vs last year; next months: volatility pushes up; latest month vs its 3-month average pushes up
+C-0189,712.0,81.0,-631.0,-89.0,-704.0,-405.0,high,decline,last 3 months -69% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0013,3510.0,2881.0,-629.0,-18.0,-1991.0,-344.0,high,decline,last 3 months -8% vs last year; next months: 12-month average size pushes down; seasonal pattern last year pushes up
+C-0055,2733.0,2152.0,-580.0,-21.0,-1851.0,-218.0,high,decline,last 3 months -2% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0349,0.0,560.0,560.0,56044.0,384.0,825.0,high,growth,last 3 months +59733% vs last year; next months: latest month vs its 3-month average pushes up; recent dip vs average pushes down
+C-0047,907.0,349.0,-558.0,-61.0,-678.0,-449.0,high,decline,last 3 months -71% vs last year; next months: seasonal pattern last year pushes down; trend last 6 months vs last year pushes up
+C-0058,1222.0,1779.0,557.0,46.0,-130.0,879.0,watch,growth,last 3 months +123% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0060,884.0,334.0,-550.0,-62.0,-680.0,-446.0,high,decline,last 3 months -61% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes up
+C-0385,0.0,550.0,550.0,54970.0,321.0,834.0,high,growth,last 3 months +53011% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0083,539.0,0.0,-539.0,-100.0,-539.0,-538.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0021,2079.0,1564.0,-515.0,-25.0,-874.0,-227.0,high,decline,last 3 months -31% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0308,0.0,515.0,515.0,51501.0,421.0,571.0,high,growth,last 3 months +46102% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0064,1179.0,679.0,-500.0,-42.0,-782.0,-137.0,high,decline,last 3 months -55% vs last year; next months: seasonal pattern last year pushes down; change 3 months ago pushes down
+C-0071,357.0,853.0,496.0,138.0,190.0,698.0,high,growth,last 3 months +103% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0034,1528.0,1999.0,471.0,31.0,-273.0,726.0,watch,growth,last 3 months +24% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0551,0.0,446.0,446.0,44573.0,248.0,846.0,high,growth,last 3 months +40237% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0150,407.0,0.0,-407.0,-100.0,-407.0,-406.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0029,1503.0,1115.0,-388.0,-26.0,-486.0,-262.0,high,decline,last 3 months -27% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0164,745.0,360.0,-385.0,-52.0,-507.0,-243.0,high,decline,last 3 months -56% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0011,2018.0,2397.0,379.0,19.0,35.0,374.0,high,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0264,373.0,1.0,-372.0,-100.0,-373.0,-371.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece pushes down
+C-0553,1.0,353.0,352.0,23269.0,202.0,474.0,high,growth,last 3 months +23922% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0094,1059.0,712.0,-347.0,-33.0,-792.0,-93.0,high,decline,last 3 months -28% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0604,0.0,345.0,345.0,34475.0,143.0,588.0,high,growth,last 3 months +32584% vs last year; next months: share in service level 1 pushes up; recent dip vs average pushes down
+C-0233,326.0,0.0,-326.0,-100.0,-326.0,-325.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0051,889.0,1205.0,316.0,36.0,119.0,416.0,high,growth,last 3 months +25% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0235,280.0,0.0,-280.0,-100.0,-280.0,-246.0,high,decline,last 3 months -94% vs last year; next months: latest month vs its 3-month average pushes down; change the month before pushes down
+C-0161,341.0,609.0,268.0,78.0,42.0,424.0,high,growth,last 3 months +99% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0069,871.0,604.0,-267.0,-31.0,-538.0,-95.0,high,decline,last 3 months -26% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0244,31.0,296.0,265.0,831.0,173.0,393.0,high,growth,last 3 months +28197% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0289,267.0,5.0,-262.0,-98.0,-267.0,-4.0,high,decline,last 3 months +417% vs last year; next months: latest month vs its 3-month average pushes down; trend last 6 months vs last year pushes down
+C-0236,390.0,138.0,-252.0,-64.0,-327.0,-145.0,high,decline,last 3 months -58% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes up
+C-0201,249.0,0.0,-249.0,-99.0,-249.0,-248.0,high,decline,last 3 months -100% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0222,560.0,312.0,-248.0,-44.0,-481.0,18.0,watch,decline,last 3 months +47% vs last year; next months: seasonal pattern last year pushes down; recent dip vs average pushes down
+C-0097,940.0,693.0,-247.0,-26.0,-632.0,53.0,watch,decline,last 3 months +113% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes down
+C-0106,1196.0,950.0,-246.0,-21.0,-339.0,-59.0,high,decline,last 3 months +72% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0178,247.0,0.0,-246.0,-100.0,-247.0,-210.0,high,decline,last 3 months -92% vs last year; next months: latest month vs its 3-month average pushes down; change the month before pushes down
+C-0668,240.0,0.0,-240.0,-99.0,-240.0,-239.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0003,3798.0,4036.0,238.0,6.0,-526.0,192.0,watch,growth,last 3 months +0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0190,405.0,169.0,-237.0,-58.0,-293.0,-178.0,high,decline,last 3 months -66% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0084,885.0,1117.0,232.0,26.0,-75.0,308.0,watch,growth,last 3 months +28% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0167,387.0,616.0,229.0,59.0,-55.0,303.0,watch,growth,last 3 months +60% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0098,880.0,654.0,-226.0,-26.0,-487.0,8.0,watch,decline,last 3 months +296% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0016,2019.0,2245.0,225.0,11.0,-25.0,240.0,watch,growth,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0114,225.0,1.0,-224.0,-99.0,-225.0,-223.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0388,221.0,0.0,-221.0,-99.0,-221.0,-217.0,high,decline,last 3 months -99% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0103,593.0,810.0,217.0,37.0,-32.0,323.0,watch,growth,last 3 months +138% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0184,322.0,109.0,-213.0,-66.0,-257.0,-154.0,high,decline,last 3 months -66% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0392,47.0,258.0,212.0,444.0,85.0,375.0,high,growth,last 3 months +390% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0155,281.0,490.0,209.0,74.0,-11.0,371.0,watch,growth,last 3 months +69% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0271,161.0,367.0,206.0,127.0,-1.0,448.0,watch,growth,last 3 months +125% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0127,445.0,238.0,-206.0,-46.0,-354.0,-110.0,high,decline,last 3 months -45% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0118,941.0,735.0,-206.0,-22.0,-413.0,7.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes down
+C-0172,273.0,68.0,-205.0,-75.0,-220.0,-175.0,high,decline,last 3 months -74% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes up
+C-0057,627.0,832.0,205.0,33.0,28.0,303.0,high,growth,last 3 months +40% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0010,2519.0,2717.0,198.0,8.0,87.0,280.0,high,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes down
+C-0175,235.0,429.0,194.0,83.0,126.0,235.0,high,growth,last 3 months +76% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0063,429.0,237.0,-192.0,-45.0,-321.0,-41.0,high,decline,last 3 months -67% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0024,1205.0,1396.0,191.0,16.0,-182.0,388.0,watch,growth,last 3 months +2% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0002,5303.0,5490.0,186.0,4.0,-1027.0,829.0,watch,growth,last 3 months +4% vs last year; next months: customer size pushes down; recent level vs seasonal expectation pushes down
+C-0038,1116.0,1300.0,184.0,16.0,-361.0,285.0,watch,growth,last 3 months +16% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0032,1135.0,952.0,-184.0,-16.0,-256.0,-25.0,high,decline,last 3 months -16% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0173,461.0,278.0,-183.0,-40.0,-338.0,-76.0,high,decline,last 3 months -37% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0423,320.0,138.0,-182.0,-57.0,-266.0,-130.0,high,decline,last 3 months +78% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0108,752.0,571.0,-181.0,-24.0,-514.0,-138.0,high,decline,last 3 months +38% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0389,285.0,105.0,-180.0,-63.0,-227.0,-118.0,high,decline,last 3 months -58% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0152,281.0,102.0,-179.0,-63.0,-225.0,-137.0,high,decline,last 3 months -68% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0751,0.0,179.0,179.0,16592.0,78.0,301.0,high,growth,last 3 months +21315% vs last year; next months: latest month vs its 3-month average pushes down; trend last 6 months vs last year pushes down
+C-0253,211.0,390.0,178.0,84.0,-32.0,360.0,watch,growth,last 3 months +180% vs last year; next months: trend last 6 months vs last year pushes down; latest month vs its 3-month average pushes up
+C-0624,6.0,175.0,169.0,2530.0,119.0,236.0,high,growth,last 3 months +7728% vs last year; next months: price per piece vs last year pushes up; latest month vs its 3-month average pushes up
+C-0359,80.0,250.0,169.0,209.0,42.0,429.0,high,growth,last 3 months +348% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0327,163.0,1.0,-162.0,-99.0,-163.0,-160.0,high,decline,last 3 months -98% vs last year; next months: seasonal pattern last year pushes up; volatility pushes up
+C-0076,499.0,339.0,-161.0,-32.0,-287.0,-63.0,high,decline,last 3 months -33% vs last year; next months: change 3 months ago pushes down; seasonal pattern last year pushes up
+C-0042,2677.0,2519.0,-158.0,-6.0,-1388.0,15.0,watch,decline,last 3 months +10% vs last year; next months: seasonal pattern last year pushes up; 12-month average size pushes down
+C-0049,841.0,999.0,158.0,19.0,-47.0,378.0,watch,growth,last 3 months +30% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0822,0.0,158.0,158.0,15827.0,78.0,321.0,high,growth,last 3 months +21898% vs last year; next months: trend last 6 months vs last year pushes down; latest month vs its 3-month average pushes down
+C-0206,406.0,563.0,157.0,39.0,-29.0,254.0,watch,growth,last 3 months +71% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0146,400.0,246.0,-154.0,-38.0,-262.0,-20.0,high,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0040,1231.0,1077.0,-154.0,-13.0,-540.0,16.0,watch,decline,last 3 months -8% vs last year; next months: recent level vs seasonal expectation pushes down; 12-month average size pushes down
+C-0532,153.0,0.0,-153.0,-99.0,-153.0,-152.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0197,493.0,341.0,-152.0,-31.0,-351.0,-2.0,high,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0626,33.0,183.0,150.0,442.0,71.0,219.0,high,growth,last 3 months +1033% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0268,247.0,101.0,-147.0,-59.0,-198.0,-11.0,high,decline,last 3 months -16% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0074,526.0,380.0,-146.0,-28.0,-372.0,-1.0,high,decline,last 3 months -25% vs last year; next months: trend last 6 months vs last year pushes up; latest month vs its 3-month average pushes up
+C-0217,246.0,100.0,-146.0,-59.0,-172.0,-125.0,high,decline,last 3 months -61% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes up
+C-0037,985.0,840.0,-145.0,-15.0,-409.0,-8.0,high,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0020,1602.0,1457.0,-145.0,-9.0,-322.0,-22.0,high,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0204,100.0,243.0,143.0,142.0,17.0,213.0,high,growth,last 3 months +318% vs last year; next months: seasonal pattern last year pushes down; recent dip vs average pushes up
+C-0081,246.0,105.0,-141.0,-57.0,-187.0,-115.0,high,decline,last 3 months -75% vs last year; next months: seasonal pattern last year pushes down; trend last 6 months vs last year pushes up
+C-0494,248.0,109.0,-139.0,-56.0,-196.0,-88.0,high,decline,last 3 months -46% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0262,175.0,37.0,-138.0,-78.0,-160.0,-74.0,high,decline,last 3 months -55% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0025,1407.0,1269.0,-138.0,-10.0,-331.0,-48.0,high,decline,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0434,129.0,265.0,136.0,105.0,75.0,197.0,high,growth,last 3 months +212% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0395,324.0,190.0,-134.0,-41.0,-215.0,-66.0,high,decline,last 3 months +472% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0105,122.0,255.0,133.0,108.0,-33.0,250.0,watch,growth,last 3 months -1% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0059,1156.0,1288.0,132.0,11.0,-120.0,398.0,watch,growth,last 3 months +111% vs last year; next months: recent level vs seasonal expectation pushes up; trend last 6 months vs last year pushes down
+C-0381,131.0,1.0,-130.0,-99.0,-131.0,-129.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; trend last 6 months vs last year pushes up
+C-0853,0.0,129.0,129.0,12904.0,70.0,260.0,high,growth,last 3 months +18161% vs last year; next months: price per piece vs last year pushes down; trend last 6 months vs last year pushes down
+C-0036,1602.0,1476.0,-127.0,-8.0,-646.0,-86.0,high,decline,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0527,152.0,27.0,-125.0,-82.0,-149.0,-52.0,high,decline,last 3 months +32% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0028,1685.0,1810.0,125.0,7.0,-451.0,327.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0015,1844.0,1969.0,125.0,7.0,-33.0,219.0,watch,growth,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes down
+C-0030,2033.0,1908.0,-125.0,-6.0,-700.0,-25.0,high,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0396,123.0,0.0,-123.0,-99.0,-123.0,-83.0,high,decline,last 3 months -76% vs last year; next months: latest month vs its 3-month average pushes down; recent dip vs average pushes down
+C-0087,595.0,472.0,-122.0,-21.0,-360.0,9.0,watch,decline,last 3 months -20% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0474,127.0,6.0,-121.0,-95.0,-125.0,-118.0,high,decline,last 3 months -97% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0363,59.0,180.0,121.0,201.0,83.0,150.0,high,growth,last 3 months +194% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0735,121.0,1.0,-120.0,-98.0,-121.0,-120.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0093,336.0,454.0,118.0,35.0,27.0,226.0,high,growth,last 3 months +2% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0473,176.0,293.0,117.0,66.0,-18.0,249.0,watch,growth,last 3 months +195% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0017,2131.0,2246.0,115.0,5.0,-517.0,181.0,watch,growth,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0129,516.0,630.0,114.0,22.0,-65.0,191.0,watch,growth,last 3 months +38% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0162,398.0,512.0,114.0,29.0,-149.0,316.0,watch,growth,last 3 months +193% vs last year; next months: trend last 6 months vs last year pushes down; latest month vs its 3-month average pushes up
+C-0312,223.0,110.0,-113.0,-51.0,-156.0,-60.0,high,decline,last 3 months -44% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes up
+C-0844,0.0,112.0,112.0,11211.0,70.0,169.0,high,growth,last 3 months +10316% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0464,103.0,214.0,112.0,108.0,56.0,201.0,high,growth,last 3 months +553% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0026,1500.0,1388.0,-112.0,-7.0,-276.0,-6.0,high,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0463,9.0,120.0,111.0,1114.0,27.0,502.0,high,growth,last 3 months +4330% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0431,123.0,13.0,-110.0,-89.0,-117.0,-86.0,high,decline,last 3 months -84% vs last year; next months: price per piece pushes down; share in service level 1 pushes down
+C-0356,110.0,0.0,-110.0,-99.0,-110.0,-109.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece pushes down
+C-0050,842.0,951.0,109.0,13.0,-16.0,198.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0286,217.0,109.0,-108.0,-49.0,-141.0,-53.0,high,decline,last 3 months -45% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0171,288.0,181.0,-108.0,-37.0,-167.0,-56.0,high,decline,last 3 months -37% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0794,0.0,108.0,108.0,10783.0,76.0,153.0,high,growth,last 3 months +10902% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0348,153.0,260.0,107.0,69.0,45.0,187.0,high,growth,last 3 months +94% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0283,139.0,245.0,105.0,75.0,48.0,160.0,high,growth,last 3 months +118% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0470,114.0,10.0,-104.0,-90.0,-114.0,-37.0,high,decline,last 3 months -44% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes up
+C-0324,117.0,14.0,-104.0,-88.0,-114.0,-98.0,high,decline,last 3 months -93% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0402,249.0,148.0,-101.0,-40.0,-194.0,-45.0,high,decline,last 3 months -14% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0360,101.0,0.0,-101.0,-99.0,-101.0,-86.0,high,decline,last 3 months -92% vs last year; next months: latest month vs its 3-month average pushes down; change the month before pushes down
+C-0475,101.0,0.0,-101.0,-99.0,-101.0,-100.0,high,decline,last 3 months -99% vs last year; next months: volatility pushes up; price per piece pushes down
+C-0218,190.0,90.0,-101.0,-53.0,-129.0,-66.0,high,decline,last 3 months -51% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0636,101.0,1.0,-101.0,-98.0,-101.0,-100.0,high,decline,last 3 months +0% vs last year; next months: volatility pushes up; seasonal pattern last year pushes up
+C-0159,364.0,266.0,-98.0,-27.0,-232.0,-24.0,high,decline,last 3 months -25% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0023,1668.0,1766.0,98.0,6.0,-329.0,223.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0427,98.0,1.0,-97.0,-98.0,-98.0,-38.0,high,decline,last 3 months -63% vs last year; next months: latest month vs its 3-month average pushes down; recent dip vs average pushes down
+C-0165,265.0,168.0,-97.0,-36.0,-135.0,-55.0,high,decline,last 3 months -34% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0453,96.0,0.0,-96.0,-99.0,-96.0,-95.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0070,449.0,545.0,96.0,21.0,-15.0,200.0,watch,growth,last 3 months +4% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0091,570.0,665.0,95.0,17.0,-16.0,166.0,watch,growth,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0435,95.0,1.0,-94.0,-98.0,-95.0,-94.0,high,decline,last 3 months -18% vs last year; next months: volatility pushes up; seasonal pattern last year pushes down
+C-0378,171.0,80.0,-91.0,-53.0,-151.0,4.0,watch,decline,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0145,318.0,227.0,-91.0,-28.0,-188.0,-22.0,high,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes up
+C-0555,154.0,64.0,-90.0,-58.0,-129.0,-63.0,high,decline,last 3 months -53% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0738,90.0,0.0,-90.0,-98.0,-90.0,-88.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece pushes down
+C-0947,91.0,1.0,-90.0,-97.0,-91.0,-87.0,high,decline,last 3 months -84% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0043,934.0,1023.0,89.0,10.0,-8.0,229.0,watch,growth,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0478,114.0,202.0,88.0,76.0,32.0,148.0,high,growth,last 3 months +117% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0136,157.0,243.0,87.0,55.0,-14.0,247.0,watch,growth,last 3 months +50% vs last year; next months: seasonal pattern last year pushes down; last month change pushes down
+C-0133,718.0,805.0,87.0,12.0,-98.0,183.0,watch,growth,last 3 months +30% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0238,163.0,250.0,87.0,53.0,-8.0,169.0,watch,growth,last 3 months +52% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0391,129.0,42.0,-87.0,-67.0,-105.0,-67.0,high,decline,last 3 months -65% vs last year; next months: recent peak vs average pushes up; seasonal pattern last year pushes up
+C-0495,100.0,14.0,-86.0,-85.0,-94.0,-81.0,high,decline,last 3 months -90% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0188,227.0,141.0,-86.0,-38.0,-130.0,-40.0,high,decline,last 3 months -47% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0516,98.0,184.0,86.0,86.0,22.0,175.0,high,growth,last 3 months +143% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0860,14.0,100.0,86.0,560.0,40.0,167.0,high,growth,last 3 months +12264% vs last year; next months: last month change pushes down; change 3 months ago pushes down
+C-0130,369.0,454.0,85.0,23.0,14.0,147.0,high,growth,last 3 months +27% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0300,87.0,3.0,-84.0,-96.0,-87.0,-9.0,high,decline,last 3 months -41% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0301,261.0,177.0,-84.0,-32.0,-191.0,2.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0095,1197.0,1114.0,-84.0,-7.0,-837.0,25.0,watch,decline,last 3 months +5% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0485,84.0,1.0,-83.0,-98.0,-84.0,-82.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; change 3 months ago pushes down
+C-0088,459.0,376.0,-83.0,-18.0,-141.0,-18.0,high,decline,last 3 months -28% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0676,39.0,121.0,82.0,202.0,43.0,117.0,high,growth,last 3 months +275% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0142,280.0,362.0,82.0,29.0,14.0,123.0,high,growth,last 3 months +26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0755,83.0,0.0,-82.0,-99.0,-83.0,-81.0,high,decline,last 3 months -99% vs last year; next months: volatility pushes up; recent level vs seasonal expectation pushes up
+C-0639,71.0,153.0,82.0,114.0,-5.0,203.0,watch,growth,last 3 months +255% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0170,238.0,320.0,82.0,34.0,-78.0,181.0,watch,growth,last 3 months +53% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0086,1006.0,1088.0,82.0,8.0,-571.0,250.0,watch,growth,last 3 months +110% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes up
+C-0225,232.0,314.0,82.0,35.0,10.0,128.0,high,growth,last 3 months +42% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0149,380.0,299.0,-81.0,-21.0,-149.0,81.0,watch,decline,last 3 months +1% vs last year; next months: recent level vs seasonal expectation pushes up; change 3 months ago pushes down
+C-0240,160.0,80.0,-81.0,-50.0,-121.0,-25.0,high,decline,last 3 months -53% vs last year; next months: change the month before pushes down; latest month vs its 3-month average pushes up
+C-0128,349.0,268.0,-80.0,-23.0,-237.0,103.0,watch,decline,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes down
+C-0117,317.0,236.0,-80.0,-25.0,-161.0,-20.0,high,decline,last 3 months -50% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0502,144.0,66.0,-78.0,-54.0,-130.0,-57.0,high,decline,last 3 months -13% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0140,226.0,148.0,-78.0,-34.0,-124.0,34.0,watch,decline,last 3 months -44% vs last year; next months: latest month vs its 3-month average pushes up; change 3 months ago pushes down
+C-0195,262.0,339.0,77.0,29.0,-13.0,132.0,watch,growth,last 3 months +30% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0179,210.0,286.0,76.0,36.0,-18.0,137.0,watch,growth,last 3 months +95% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0151,260.0,184.0,-76.0,-29.0,-111.0,-42.0,high,decline,last 3 months -32% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0537,110.0,33.0,-76.0,-69.0,-85.0,-27.0,high,decline,last 3 months -60% vs last year; next months: seasonal pattern last year pushes down; last month change pushes down
+C-0259,161.0,236.0,75.0,46.0,35.0,115.0,high,growth,last 3 months +26% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0970,10.0,85.0,75.0,667.0,30.0,150.0,high,growth,last 3 months +924% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0044,1126.0,1200.0,74.0,7.0,-141.0,134.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0479,72.0,147.0,74.0,101.0,19.0,136.0,high,growth,last 3 months +74% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0477,82.0,8.0,-74.0,-89.0,-78.0,-67.0,high,decline,last 3 months -89% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece vs last year pushes down
+C-0344,120.0,193.0,73.0,61.0,36.0,97.0,high,growth,last 3 months +67% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0426,81.0,153.0,72.0,87.0,23.0,103.0,high,growth,last 3 months +98% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0143,313.0,242.0,-71.0,-23.0,-144.0,15.0,watch,decline,last 3 months -35% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0577,130.0,59.0,-71.0,-54.0,-100.0,-42.0,high,decline,last 3 months -49% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0200,237.0,166.0,-71.0,-30.0,-112.0,-13.0,high,decline,last 3 months -33% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0319,74.0,3.0,-71.0,-95.0,-74.0,-50.0,high,decline,last 3 months -78% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0054,817.0,888.0,71.0,9.0,11.0,98.0,high,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0698,73.0,3.0,-70.0,-94.0,-73.0,-68.0,high,decline,last 3 months -95% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0304,408.0,339.0,-69.0,-17.0,-271.0,188.0,watch,decline,last 3 months +18754% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0576,110.0,179.0,69.0,62.0,-8.0,171.0,watch,growth,last 3 months +481% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes down
+C-0598,69.0,1.0,-68.0,-98.0,-69.0,-68.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0371,154.0,222.0,68.0,44.0,2.0,122.0,high,growth,last 3 months +49% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0124,529.0,597.0,68.0,13.0,-27.0,114.0,watch,growth,last 3 months +14% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0398,263.0,331.0,67.0,26.0,-100.0,187.0,watch,growth,last 3 months +252% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0694,70.0,3.0,-67.0,-94.0,-70.0,25.0,watch,decline,last 3 months +82% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0439,76.0,10.0,-66.0,-86.0,-73.0,-45.0,high,decline,last 3 months -70% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0341,37.0,103.0,66.0,174.0,34.0,97.0,high,growth,last 3 months +196% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0309,144.0,79.0,-65.0,-45.0,-95.0,-22.0,high,decline,last 3 months -38% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0334,295.0,360.0,65.0,22.0,-83.0,130.0,watch,growth,last 3 months +346% vs last year; next months: recent level vs seasonal expectation pushes up; trend last 6 months vs last year pushes down
+C-0067,888.0,824.0,-64.0,-7.0,-270.0,0.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0554,65.0,1.0,-64.0,-97.0,-65.0,-62.0,high,decline,last 3 months -97% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0068,931.0,868.0,-63.0,-7.0,-430.0,52.0,watch,decline,last 3 months +2% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0267,249.0,186.0,-63.0,-25.0,-161.0,3.0,watch,decline,last 3 months +5% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0655,63.0,1.0,-62.0,-97.0,-63.0,-62.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0287,204.0,142.0,-62.0,-30.0,-120.0,-26.0,high,decline,last 3 months -24% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0778,63.0,1.0,-62.0,-96.0,-63.0,-61.0,high,decline,last 3 months -99% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0180,155.0,92.0,-62.0,-40.0,-123.0,16.0,watch,decline,last 3 months -14% vs last year; next months: share in service level 1 pushes down; seasonal pattern last year pushes up
+C-0160,574.0,635.0,61.0,11.0,-88.0,141.0,watch,growth,last 3 months +29% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0120,346.0,407.0,61.0,17.0,-33.0,115.0,watch,growth,last 3 months +14% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0177,250.0,190.0,-60.0,-24.0,-126.0,1.0,watch,decline,last 3 months -21% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0061,946.0,887.0,-60.0,-6.0,-357.0,21.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0339,98.0,39.0,-59.0,-59.0,-84.0,22.0,watch,decline,last 3 months -27% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0078,610.0,551.0,-59.0,-10.0,-251.0,81.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0073,607.0,667.0,59.0,10.0,-69.0,201.0,watch,growth,last 3 months +2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0708,59.0,0.0,-58.0,-98.0,-59.0,-57.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0328,121.0,63.0,-58.0,-48.0,-78.0,-31.0,high,decline,last 3 months -47% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0441,247.0,190.0,-58.0,-23.0,-180.0,23.0,watch,decline,last 3 months -12% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0838,4.0,62.0,58.0,1191.0,16.0,145.0,high,growth,last 3 months +269% vs last year; next months: seasonal pattern last year pushes down; recent dip vs average pushes down
+C-0153,303.0,246.0,-57.0,-19.0,-166.0,39.0,watch,decline,last 3 months -18% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0169,266.0,323.0,57.0,21.0,-1.0,96.0,watch,growth,last 3 months +31% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0858,72.0,17.0,-56.0,-76.0,-66.0,-43.0,high,decline,last 3 months -75% vs last year; next months: latest month vs its 3-month average pushes up; recent peak vs average pushes up
+C-0330,150.0,206.0,56.0,37.0,21.0,86.0,high,growth,last 3 months +31% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0520,55.0,0.0,-55.0,-98.0,-55.0,-28.0,high,decline,last 3 months -60% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0835,38.0,92.0,55.0,142.0,30.0,81.0,high,growth,last 3 months +154% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0483,165.0,110.0,-55.0,-33.0,-109.0,-17.0,high,decline,last 3 months -34% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0525,55.0,1.0,-54.0,-97.0,-55.0,-53.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes down
+C-0224,164.0,110.0,-54.0,-33.0,-79.0,-15.0,high,decline,last 3 months -41% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0065,1057.0,1004.0,-53.0,-5.0,-461.0,76.0,watch,decline,last 3 months +8% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0258,149.0,96.0,-53.0,-35.0,-80.0,-5.0,high,decline,last 3 months -42% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0157,376.0,323.0,-53.0,-14.0,-123.0,-16.0,high,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0139,306.0,254.0,-52.0,-17.0,-110.0,-1.0,high,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0211,278.0,226.0,-52.0,-19.0,-91.0,-22.0,high,decline,last 3 months -26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0045,933.0,881.0,-52.0,-6.0,-243.0,34.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0482,53.0,104.0,51.0,96.0,29.0,79.0,high,growth,last 3 months +97% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0297,176.0,227.0,51.0,29.0,-3.0,84.0,watch,growth,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0701,52.0,1.0,-51.0,-97.0,-52.0,-51.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0667,55.0,4.0,-51.0,-91.0,-54.0,-48.0,high,decline,last 3 months -95% vs last year; next months: recent level vs seasonal expectation pushes up; price per piece pushes up
+C-0622,74.0,24.0,-50.0,-67.0,-59.0,-37.0,high,decline,last 3 months -62% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes up
+C-0859,77.0,27.0,-50.0,-64.0,-70.0,-32.0,high,decline,last 3 months +5% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0424,71.0,21.0,-50.0,-69.0,-57.0,-31.0,high,decline,last 3 months -56% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes up
+C-0110,573.0,524.0,-50.0,-9.0,-173.0,26.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0522,107.0,57.0,-50.0,-46.0,-85.0,-15.0,high,decline,last 3 months -62% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0404,48.0,98.0,49.0,100.0,22.0,91.0,high,growth,last 3 months +90% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0231,207.0,255.0,49.0,23.0,-39.0,126.0,watch,growth,last 3 months +26% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0630,62.0,13.0,-49.0,-78.0,-54.0,-42.0,high,decline,last 3 months -78% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0288,211.0,161.0,-49.0,-23.0,-153.0,12.0,watch,decline,last 3 months -10% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0480,100.0,52.0,-48.0,-47.0,-66.0,-22.0,high,decline,last 3 months -43% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0062,978.0,1026.0,48.0,5.0,-176.0,95.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0418,155.0,107.0,-48.0,-31.0,-91.0,-8.0,high,decline,last 3 months -30% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0331,160.0,207.0,47.0,29.0,-11.0,88.0,watch,growth,last 3 months +51% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0181,260.0,214.0,-47.0,-18.0,-111.0,25.0,watch,decline,last 3 months -21% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0323,100.0,148.0,47.0,47.0,1.0,91.0,high,growth,last 3 months +94% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0465,59.0,106.0,47.0,78.0,-17.0,70.0,watch,growth,last 3 months +207% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0436,71.0,117.0,46.0,63.0,-17.0,120.0,watch,growth,last 3 months +374% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0459,46.0,0.0,-46.0,-97.0,-46.0,-45.0,high,decline,last 3 months -97% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes up
+C-0213,193.0,239.0,46.0,24.0,-36.0,109.0,watch,growth,last 3 months +40% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0682,65.0,19.0,-46.0,-69.0,-59.0,-24.0,high,decline,last 3 months -51% vs last year; next months: price per piece pushes down; latest month vs its 3-month average pushes down
+C-0212,190.0,143.0,-46.0,-24.0,-82.0,2.0,watch,decline,last 3 months -21% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0486,193.0,147.0,-46.0,-24.0,-131.0,1.0,watch,decline,last 3 months -23% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0052,788.0,834.0,46.0,6.0,-243.0,157.0,watch,growth,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0252,318.0,272.0,-46.0,-14.0,-209.0,26.0,watch,decline,last 3 months +36% vs last year; next months: seasonal pattern last year pushes up; change 3 months ago pushes down
+C-0649,47.0,2.0,-45.0,-94.0,-46.0,-6.0,high,decline,last 3 months -37% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0678,55.0,10.0,-45.0,-81.0,-50.0,-41.0,high,decline,last 3 months -84% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0943,52.0,7.0,-44.0,-84.0,-51.0,-43.0,high,decline,last 3 months -93% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0115,366.0,321.0,-44.0,-12.0,-90.0,14.0,watch,decline,last 3 months -19% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0147,336.0,291.0,-44.0,-13.0,-163.0,41.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0185,228.0,272.0,44.0,19.0,-21.0,87.0,watch,growth,last 3 months +15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0285,179.0,135.0,-44.0,-24.0,-91.0,3.0,watch,decline,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes down
+C-0380,106.0,62.0,-44.0,-41.0,-69.0,-13.0,high,decline,last 3 months -39% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0137,434.0,389.0,-44.0,-10.0,-260.0,48.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0226,212.0,169.0,-43.0,-20.0,-92.0,1.0,watch,decline,last 3 months -22% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0104,415.0,458.0,43.0,10.0,-21.0,89.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0401,82.0,125.0,43.0,52.0,7.0,62.0,high,growth,last 3 months +70% vs last year; next months: latest month vs its 3-month average pushes up; price per piece vs last year pushes up
+C-0018,1956.0,1998.0,42.0,2.0,-231.0,146.0,watch,growth,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0646,41.0,0.0,-41.0,-97.0,-41.0,-39.0,high,decline,last 3 months -97% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes down
+C-0019,2202.0,2162.0,-41.0,-2.0,-941.0,277.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0148,278.0,318.0,40.0,14.0,-43.0,98.0,watch,growth,last 3 months +0% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0121,445.0,405.0,-40.0,-9.0,-139.0,51.0,watch,decline,last 3 months -1% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0417,229.0,269.0,40.0,17.0,-65.0,136.0,watch,growth,last 3 months +22331% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0336,138.0,100.0,-39.0,-28.0,-72.0,2.0,watch,decline,last 3 months -28% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0366,159.0,198.0,39.0,24.0,-34.0,125.0,watch,growth,last 3 months +19% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0343,138.0,177.0,39.0,28.0,-6.0,70.0,watch,growth,last 3 months +68% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0596,39.0,0.0,-39.0,-97.0,-39.0,-38.0,high,decline,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0466,86.0,125.0,39.0,45.0,0.0,68.0,high,growth,last 3 months +51% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0072,848.0,809.0,-39.0,-5.0,-439.0,113.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0014,2291.0,2330.0,39.0,2.0,-782.0,183.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes down
+C-0273,144.0,181.0,38.0,26.0,9.0,52.0,high,growth,last 3 months +26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0888,61.0,23.0,-38.0,-61.0,-44.0,-28.0,high,decline,last 3 months -67% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0111,439.0,477.0,38.0,9.0,-86.0,54.0,watch,growth,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0210,184.0,222.0,38.0,21.0,-3.0,90.0,watch,growth,last 3 months +19% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0168,38.0,0.0,-38.0,-97.0,-38.0,-37.0,high,decline,last 3 months -100% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0263,274.0,236.0,-38.0,-14.0,-180.0,-3.0,high,decline,last 3 months +51% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0608,47.0,8.0,-38.0,-80.0,-44.0,-36.0,high,decline,last 3 months -86% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0345,98.0,136.0,38.0,38.0,-8.0,73.0,watch,growth,last 3 months +38% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0609,56.0,18.0,-38.0,-66.0,-48.0,-25.0,high,decline,last 3 months -57% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0672,37.0,0.0,-37.0,-96.0,-37.0,-4.0,high,decline,last 3 months -30% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0714,37.0,0.0,-37.0,-97.0,-37.0,-29.0,high,decline,last 3 months -89% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0109,480.0,443.0,-37.0,-8.0,-151.0,50.0,watch,decline,last 3 months -8% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0615,57.0,20.0,-37.0,-64.0,-53.0,3.0,watch,decline,last 3 months -22% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0600,44.0,8.0,-36.0,-80.0,-40.0,-30.0,high,decline,last 3 months -80% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0544,190.0,154.0,-36.0,-19.0,-95.0,-1.0,high,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0379,170.0,206.0,36.0,21.0,-51.0,96.0,watch,growth,last 3 months +42% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0134,313.0,349.0,36.0,11.0,-102.0,144.0,watch,growth,last 3 months +7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0325,106.0,143.0,36.0,34.0,11.0,56.0,high,growth,last 3 months +34% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0260,204.0,168.0,-36.0,-18.0,-109.0,15.0,watch,decline,last 3 months -9% vs last year; next months: recent level vs seasonal expectation pushes down; change 3 months ago pushes down
+C-0039,37.0,0.0,-36.0,-96.0,-37.0,-36.0,high,decline,last 3 months -100% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0804,36.0,0.0,-36.0,-96.0,-36.0,-36.0,high,decline,last 3 months -98% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes up
+C-0716,35.0,0.0,-35.0,-97.0,-35.0,-34.0,high,decline,last 3 months -98% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes up
+C-0533,126.0,91.0,-35.0,-27.0,-76.0,13.0,watch,decline,last 3 months -6% vs last year; next months: price per piece vs last year pushes down; seasonal pattern last year pushes up
+C-0722,22.0,57.0,35.0,153.0,7.0,69.0,high,growth,last 3 months +36% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0967,78.0,43.0,-35.0,-44.0,-53.0,-17.0,high,decline,last 3 months -44% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0981,36.0,1.0,-35.0,-96.0,-36.0,-33.0,high,decline,last 3 months -95% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes up
+C-0406,93.0,127.0,34.0,36.0,-2.0,67.0,watch,growth,last 3 months +53% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0123,364.0,330.0,-34.0,-9.0,-221.0,99.0,watch,decline,last 3 months -29% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0514,48.0,14.0,-34.0,-69.0,-43.0,-26.0,high,decline,last 3 months -86% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0621,33.0,0.0,-33.0,-96.0,-33.0,-33.0,high,decline,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0700,29.0,61.0,33.0,108.0,5.0,75.0,high,growth,last 3 months +125% vs last year; next months: latest month vs its 3-month average pushes up; change 3 months ago pushes down
+C-0717,39.0,6.0,-33.0,-83.0,-39.0,-4.0,high,decline,last 3 months -28% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0280,163.0,130.0,-33.0,-20.0,-82.0,8.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0806,93.0,60.0,-33.0,-35.0,-64.0,6.0,watch,decline,last 3 months -12% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0191,140.0,172.0,32.0,23.0,-36.0,111.0,watch,growth,last 3 months +32% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0294,57.0,24.0,-32.0,-56.0,-46.0,-22.0,high,decline,last 3 months -84% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0540,67.0,35.0,-32.0,-47.0,-53.0,17.0,watch,decline,last 3 months -21% vs last year; next months: seasonal pattern last year pushes down; recent dip vs average pushes down
+C-0355,104.0,135.0,31.0,30.0,-38.0,101.0,watch,growth,last 3 months +54% vs last year; next months: change 3 months ago pushes down; recent level vs seasonal expectation pushes down
+C-0256,63.0,32.0,-31.0,-48.0,-51.0,29.0,watch,decline,last 3 months -17% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes down
+C-0683,22.0,53.0,31.0,136.0,7.0,56.0,high,growth,last 3 months +52% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0269,94.0,125.0,31.0,33.0,-1.0,78.0,watch,growth,last 3 months -6% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0524,32.0,2.0,-31.0,-92.0,-32.0,-30.0,high,decline,last 3 months -94% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0545,49.0,18.0,-31.0,-62.0,-37.0,-23.0,high,decline,last 3 months -61% vs last year; next months: seasonal pattern last year pushes up; volatility pushes down
+C-0250,167.0,197.0,30.0,18.0,-8.0,68.0,watch,growth,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0187,326.0,296.0,-30.0,-9.0,-106.0,36.0,watch,decline,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0476,102.0,72.0,-30.0,-29.0,-42.0,-7.0,high,decline,last 3 months -30% vs last year; next months: latest month vs its 3-month average pushes up; price per piece vs last year pushes down
+C-0362,68.0,98.0,30.0,43.0,7.0,53.0,high,growth,last 3 months +15% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0918,31.0,1.0,-30.0,-95.0,-31.0,-29.0,high,decline,last 3 months -97% vs last year; next months: volatility pushes up; 12-month average size pushes up
+C-0902,30.0,1.0,-29.0,-94.0,-30.0,-28.0,high,decline,last 3 months -97% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0857,30.0,1.0,-29.0,-93.0,-30.0,-20.0,high,decline,last 3 months -79% vs last year; next months: latest month vs its 3-month average pushes down; 12-month average size pushes up
+C-0126,381.0,410.0,29.0,8.0,-87.0,60.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0322,83.0,54.0,-29.0,-34.0,-49.0,-1.0,high,decline,last 3 months -54% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0627,44.0,15.0,-29.0,-65.0,-36.0,-23.0,high,decline,last 3 months -64% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes up
+C-0254,178.0,150.0,-28.0,-16.0,-86.0,26.0,watch,decline,last 3 months -10% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0652,89.0,61.0,-28.0,-31.0,-65.0,35.0,watch,decline,last 3 months +30% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0988,70.0,42.0,-28.0,-40.0,-52.0,14.0,watch,decline,last 3 months +281% vs last year; next months: latest month vs its 3-month average pushes down; trend last 6 months vs last year pushes down
+C-0972,28.0,0.0,-28.0,-95.0,-28.0,-17.0,high,decline,last 3 months -71% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0075,741.0,713.0,-28.0,-4.0,-456.0,147.0,watch,decline,last 3 months +6% vs last year; next months: recent level vs seasonal expectation pushes down; change 3 months ago pushes down
+C-0386,98.0,126.0,28.0,28.0,2.0,40.0,high,growth,last 3 months +35% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0526,145.0,117.0,-28.0,-19.0,-94.0,46.0,watch,decline,last 3 months +953% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0877,35.0,6.0,-28.0,-79.0,-34.0,-22.0,high,decline,last 3 months -72% vs last year; next months: price per piece pushes down; latest month vs its 3-month average pushes down
+C-0523,51.0,79.0,27.0,52.0,14.0,39.0,high,growth,last 3 months +45% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0821,1.0,29.0,27.0,1232.0,11.0,36.0,high,growth,last 3 months +3% vs last year; next months: seasonal pattern last year pushes down; last year's month-on-month jump pushes up
+C-0296,111.0,84.0,-27.0,-24.0,-53.0,-4.0,high,decline,last 3 months -29% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0375,139.0,112.0,-27.0,-19.0,-71.0,9.0,watch,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0353,83.0,110.0,27.0,32.0,-0.0,60.0,watch,growth,last 3 months +24% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0715,90.0,64.0,-27.0,-29.0,-74.0,11.0,watch,decline,last 3 months -7% vs last year; next months: last month change pushes down; recent level vs seasonal expectation pushes down
+C-0215,127.0,100.0,-26.0,-21.0,-54.0,12.0,watch,decline,last 3 months -35% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0599,64.0,91.0,26.0,40.0,-47.0,160.0,watch,growth,last 3 months +254% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0449,82.0,108.0,26.0,32.0,-3.0,56.0,watch,growth,last 3 months +3% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0419,107.0,81.0,-26.0,-24.0,-47.0,1.0,watch,decline,last 3 months -22% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0442,106.0,80.0,-26.0,-24.0,-55.0,-3.0,high,decline,last 3 months -18% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0307,133.0,107.0,-26.0,-19.0,-72.0,16.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0266,128.0,102.0,-26.0,-20.0,-45.0,-5.0,high,decline,last 3 months -26% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0631,92.0,66.0,-26.0,-28.0,-80.0,7.0,watch,decline,last 3 months -2% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0501,48.0,74.0,25.0,52.0,-7.0,55.0,watch,growth,last 3 months +58% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes down
+C-0163,275.0,250.0,-25.0,-9.0,-85.0,28.0,watch,decline,last 3 months -8% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0742,51.0,76.0,25.0,48.0,1.0,71.0,high,growth,last 3 months +137% vs last year; next months: trend last 6 months vs last year pushes down; change 3 months ago pushes down
+C-0451,26.0,0.0,-25.0,-95.0,-26.0,-19.0,high,decline,last 3 months -82% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0955,26.0,1.0,-25.0,-93.0,-26.0,-24.0,high,decline,last 3 months -95% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0156,276.0,300.0,25.0,9.0,-17.0,67.0,watch,growth,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0284,99.0,123.0,24.0,24.0,4.0,53.0,high,growth,last 3 months +11% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0689,43.0,19.0,-24.0,-54.0,-31.0,-14.0,high,decline,last 3 months -64% vs last year; next months: seasonal pattern last year pushes down; trend last 6 months vs last year pushes up
+C-0046,665.0,640.0,-24.0,-4.0,-283.0,210.0,watch,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0875,24.0,0.0,-24.0,-96.0,-24.0,-23.0,high,decline,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0469,70.0,94.0,24.0,33.0,3.0,47.0,high,growth,last 3 months +32% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0818,39.0,15.0,-24.0,-60.0,-35.0,8.0,watch,decline,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0809,28.0,4.0,-24.0,-83.0,-28.0,-7.0,high,decline,last 3 months -40% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0196,249.0,226.0,-23.0,-9.0,-80.0,11.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0948,58.0,34.0,-23.0,-40.0,-43.0,-1.0,high,decline,last 3 months -16% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes up
+C-0101,803.0,780.0,-23.0,-3.0,-485.0,81.0,watch,decline,last 3 months +17% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0914,15.0,38.0,23.0,147.0,4.0,44.0,high,growth,last 3 months +159% vs last year; next months: trend last 6 months vs last year pushes down; latest month vs its 3-month average pushes down
+C-0569,55.0,32.0,-23.0,-41.0,-40.0,-1.0,high,decline,last 3 months -32% vs last year; next months: change the month before pushes down; latest month vs its 3-month average pushes down
+C-0242,271.0,294.0,23.0,9.0,-134.0,77.0,watch,growth,last 3 months +26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0669,55.0,32.0,-23.0,-41.0,-39.0,-4.0,high,decline,last 3 months -40% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes down
+C-0272,142.0,165.0,23.0,16.0,-19.0,56.0,watch,growth,last 3 months +22% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0770,22.0,0.0,-22.0,-94.0,-22.0,-21.0,high,decline,last 3 months -97% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes up
+C-0643,26.0,4.0,-22.0,-81.0,-25.0,-14.0,high,decline,last 3 months -66% vs last year; next months: latest month vs its 3-month average pushes down; 12-month average size pushes up
+C-0790,76.0,55.0,-21.0,-27.0,-48.0,-1.0,high,decline,last 3 months +1% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0763,38.0,17.0,-21.0,-54.0,-31.0,-13.0,high,decline,last 3 months -48% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes down
+C-0865,37.0,58.0,21.0,56.0,-5.0,44.0,watch,growth,last 3 months +138% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0994,47.0,26.0,-21.0,-43.0,-29.0,-9.0,high,decline,last 3 months -45% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0949,91.0,71.0,-21.0,-22.0,-52.0,-3.0,high,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0035,1212.0,1191.0,-20.0,-2.0,-221.0,62.0,watch,decline,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0727,49.0,29.0,-20.0,-41.0,-40.0,3.0,watch,decline,last 3 months -22% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0400,88.0,108.0,20.0,22.0,-12.0,55.0,watch,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0648,45.0,25.0,-20.0,-44.0,-28.0,-11.0,high,decline,last 3 months -50% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0350,38.0,18.0,-20.0,-50.0,-25.0,-10.0,high,decline,last 3 months -63% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0311,125.0,145.0,20.0,16.0,-20.0,41.0,watch,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0767,33.0,54.0,20.0,59.0,7.0,35.0,high,growth,last 3 months +66% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0510,21.0,0.0,-20.0,-94.0,-21.0,-20.0,high,decline,last 3 months -98% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes up
+C-0066,697.0,716.0,19.0,3.0,-47.0,96.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0315,87.0,106.0,19.0,21.0,2.0,35.0,high,growth,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0194,220.0,201.0,-19.0,-8.0,-68.0,21.0,watch,decline,last 3 months -18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0382,83.0,64.0,-19.0,-22.0,-40.0,3.0,watch,decline,last 3 months -20% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0574,65.0,46.0,-19.0,-28.0,-32.0,-8.0,high,decline,last 3 months -22% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0803,19.0,0.0,-19.0,-93.0,-19.0,-18.0,high,decline,last 3 months -98% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes up
+C-0876,29.0,10.0,-19.0,-63.0,-25.0,-9.0,high,decline,last 3 months -75% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes down
+C-0484,89.0,70.0,-19.0,-21.0,-33.0,-7.0,high,decline,last 3 months -19% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0506,74.0,55.0,-19.0,-25.0,-36.0,1.0,watch,decline,last 3 months -19% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0112,293.0,312.0,19.0,7.0,-64.0,89.0,watch,growth,last 3 months -21% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0455,110.0,92.0,-18.0,-16.0,-66.0,11.0,watch,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0467,75.0,93.0,18.0,24.0,-4.0,37.0,watch,growth,last 3 months +21% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0144,269.0,250.0,-18.0,-7.0,-56.0,1.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0606,18.0,0.0,-18.0,-93.0,-18.0,-18.0,high,decline,last 3 months -98% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0597,121.0,139.0,18.0,15.0,-34.0,72.0,watch,growth,last 3 months +249% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0724,42.0,60.0,18.0,43.0,6.0,25.0,high,growth,last 3 months +46% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0647,50.0,32.0,-18.0,-35.0,-31.0,-7.0,high,decline,last 3 months -28% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0282,86.0,68.0,-18.0,-21.0,-41.0,2.0,watch,decline,last 3 months -44% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0425,85.0,103.0,18.0,20.0,-13.0,49.0,watch,growth,last 3 months +28% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0317,200.0,218.0,18.0,9.0,-131.0,241.0,watch,growth,last 3 months +736% vs last year; next months: latest month vs its 3-month average pushes down; trend last 6 months vs last year pushes down
+C-0623,59.0,77.0,18.0,30.0,4.0,27.0,high,growth,last 3 months +22% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0450,234.0,251.0,17.0,7.0,-93.0,100.0,watch,growth,last 3 months +17893% vs last year; next months: trend last 6 months vs last year pushes down; recent level vs seasonal expectation pushes up
+C-0399,80.0,63.0,-17.0,-20.0,-36.0,8.0,watch,decline,last 3 months -31% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0230,244.0,261.0,17.0,7.0,-129.0,81.0,watch,growth,last 3 months +47% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0634,67.0,85.0,17.0,25.0,-7.0,39.0,watch,growth,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0592,92.0,74.0,-17.0,-19.0,-28.0,-2.0,high,decline,last 3 months -20% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0601,69.0,52.0,-17.0,-24.0,-31.0,-6.0,high,decline,last 3 months -20% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0279,197.0,180.0,-17.0,-8.0,-103.0,42.0,watch,decline,last 3 months +4% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0443,90.0,107.0,17.0,19.0,1.0,29.0,high,growth,last 3 months +19% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0198,192.0,209.0,17.0,9.0,-15.0,33.0,watch,growth,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0584,41.0,57.0,16.0,39.0,2.0,33.0,high,growth,last 3 months +42% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0898,51.0,67.0,16.0,31.0,-7.0,41.0,watch,growth,last 3 months +72% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes down
+C-0107,699.0,683.0,-16.0,-2.0,-418.0,171.0,watch,decline,last 3 months +54% vs last year; next months: latest month vs its 3-month average pushes down; change 3 months ago pushes down
+C-0102,494.0,510.0,16.0,3.0,-86.0,52.0,watch,growth,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0956,35.0,19.0,-16.0,-45.0,-25.0,-4.0,high,decline,last 3 months -38% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes up
+C-0448,91.0,75.0,-16.0,-17.0,-36.0,-2.0,high,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0186,195.0,212.0,16.0,8.0,-17.0,53.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0176,240.0,224.0,-16.0,-7.0,-79.0,41.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes up; 12-month average size pushes down
+C-0907,19.0,3.0,-16.0,-78.0,-18.0,-14.0,high,decline,last 3 months -89% vs last year; next months: recent level vs seasonal expectation pushes up; 12-month average size pushes up
+C-0227,231.0,247.0,16.0,7.0,-82.0,76.0,watch,growth,last 3 months +27% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0733,33.0,49.0,16.0,46.0,-6.0,48.0,watch,growth,last 3 months +45% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0665,99.0,83.0,-16.0,-16.0,-47.0,27.0,watch,decline,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0654,38.0,53.0,16.0,40.0,-7.0,42.0,watch,growth,last 3 months +67% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes down
+C-0408,90.0,74.0,-15.0,-17.0,-42.0,11.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0999,16.0,0.0,-15.0,-91.0,-16.0,-15.0,high,decline,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0893,8.0,23.0,15.0,158.0,2.0,28.0,high,growth,last 3 months +127% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0929,15.0,0.0,-15.0,-93.0,-15.0,-14.0,high,decline,last 3 months -96% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0978,38.0,23.0,-15.0,-39.0,-27.0,9.0,watch,decline,last 3 months -33% vs last year; next months: change 3 months ago pushes down; latest month vs its 3-month average pushes up
+C-0440,87.0,102.0,15.0,16.0,-7.0,29.0,watch,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0432,127.0,113.0,-15.0,-11.0,-28.0,19.0,watch,decline,last 3 months -10% vs last year; next months: price per piece vs last year pushes down; latest month vs its 3-month average pushes up
+C-0208,167.0,151.0,-15.0,-9.0,-37.0,0.0,watch,decline,last 3 months -10% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0591,60.0,47.0,-14.0,-22.0,-26.0,-3.0,high,decline,last 3 months -18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0583,89.0,75.0,-14.0,-15.0,-51.0,8.0,watch,decline,last 3 months -20% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0251,172.0,158.0,-14.0,-8.0,-48.0,10.0,watch,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0346,126.0,112.0,-14.0,-11.0,-43.0,6.0,watch,decline,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0248,175.0,161.0,-14.0,-8.0,-75.0,47.0,watch,decline,last 3 months +4% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0318,97.0,111.0,14.0,14.0,-10.0,30.0,watch,growth,last 3 months +7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0638,54.0,39.0,-14.0,-26.0,-23.0,1.0,watch,decline,last 3 months -27% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0407,94.0,80.0,-14.0,-15.0,-44.0,10.0,watch,decline,last 3 months -13% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0547,80.0,66.0,-14.0,-17.0,-27.0,1.0,watch,decline,last 3 months -26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0416,80.0,94.0,14.0,17.0,-14.0,47.0,watch,growth,last 3 months +31% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0832,47.0,33.0,-14.0,-30.0,-27.0,-2.0,high,decline,last 3 months -30% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0384,133.0,119.0,-14.0,-11.0,-65.0,21.0,watch,decline,last 3 months +1% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0132,262.0,248.0,-14.0,-5.0,-44.0,42.0,watch,decline,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0852,27.0,13.0,-14.0,-51.0,-19.0,-11.0,high,decline,last 3 months -60% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0369,111.0,97.0,-14.0,-12.0,-39.0,7.0,watch,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0373,168.0,153.0,-14.0,-9.0,-67.0,11.0,watch,decline,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0879,27.0,13.0,-14.0,-50.0,-19.0,-8.0,high,decline,last 3 months -63% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0798,41.0,27.0,-14.0,-34.0,-34.0,29.0,watch,decline,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0706,47.0,61.0,14.0,29.0,-20.0,40.0,watch,growth,last 3 months +43% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0274,151.0,137.0,-14.0,-9.0,-41.0,3.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0659,79.0,65.0,-14.0,-17.0,-36.0,8.0,watch,decline,last 3 months -12% vs last year; next months: seasonal pattern last year pushes up; price per piece pushes up
+C-0247,113.0,127.0,14.0,12.0,-14.0,41.0,watch,growth,last 3 months -5% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0333,112.0,125.0,13.0,11.0,-15.0,26.0,watch,growth,last 3 months +13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0833,47.0,61.0,13.0,27.0,-9.0,26.0,watch,growth,last 3 months +75% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0870,41.0,54.0,13.0,30.0,-4.0,24.0,watch,growth,last 3 months +36% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0131,239.0,226.0,-13.0,-5.0,-55.0,57.0,watch,decline,last 3 months -19% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0796,14.0,0.0,-13.0,-91.0,-14.0,-13.0,high,decline,last 3 months -100% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0549,128.0,140.0,13.0,10.0,-50.0,52.0,watch,growth,last 3 months +19% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0138,304.0,317.0,13.0,4.0,-31.0,58.0,watch,growth,last 3 months -0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0772,33.0,46.0,13.0,38.0,-1.0,23.0,watch,growth,last 3 months +61% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0618,27.0,40.0,13.0,47.0,-1.0,33.0,watch,growth,last 3 months +8% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0590,47.0,34.0,-13.0,-27.0,-18.0,-1.0,high,decline,last 3 months -32% vs last year; next months: price per piece pushes down; recent level vs seasonal expectation pushes down
+C-0499,77.0,63.0,-13.0,-17.0,-36.0,11.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0861,32.0,19.0,-13.0,-40.0,-21.0,-4.0,high,decline,last 3 months -50% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0458,77.0,90.0,13.0,16.0,-8.0,38.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0445,60.0,73.0,13.0,21.0,1.0,22.0,high,growth,last 3 months +22% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0788,42.0,55.0,13.0,30.0,-1.0,38.0,watch,growth,last 3 months +51% vs last year; next months: seasonal pattern last year pushes up; change 3 months ago pushes down
+C-0265,144.0,157.0,13.0,9.0,-20.0,42.0,watch,growth,last 3 months +17% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0270,141.0,128.0,-13.0,-9.0,-64.0,38.0,watch,decline,last 3 months -43% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0747,70.0,57.0,-13.0,-18.0,-27.0,5.0,watch,decline,last 3 months -29% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0773,22.0,9.0,-13.0,-55.0,-16.0,-10.0,high,decline,last 3 months -65% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0930,32.0,19.0,-13.0,-40.0,-20.0,-7.0,high,decline,last 3 months -46% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes up
+C-0950,34.0,46.0,12.0,33.0,-1.0,24.0,watch,growth,last 3 months +57% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0234,266.0,254.0,-12.0,-5.0,-127.0,47.0,watch,decline,last 3 months +15% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0650,22.0,11.0,-12.0,-50.0,-19.0,-3.0,high,decline,last 3 months -85% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0372,34.0,46.0,12.0,34.0,-6.0,44.0,watch,growth,last 3 months +72% vs last year; next months: price per piece vs last year pushes down; latest month vs its 3-month average pushes up
+C-0556,72.0,85.0,12.0,17.0,-23.0,55.0,watch,growth,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0800,24.0,12.0,-12.0,-46.0,-17.0,-3.0,high,decline,last 3 months -45% vs last year; next months: seasonal pattern last year pushes down; price per piece pushes down
+C-0769,23.0,34.0,12.0,49.0,5.0,16.0,high,growth,last 3 months +41% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0745,33.0,21.0,-12.0,-35.0,-19.0,-8.0,high,decline,last 3 months -39% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0784,41.0,52.0,12.0,28.0,-1.0,33.0,watch,growth,last 3 months +13% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0607,96.0,84.0,-12.0,-12.0,-34.0,1.0,watch,decline,last 3 months -7% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0916,21.0,33.0,12.0,56.0,-1.0,23.0,watch,growth,last 3 months +7% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0500,72.0,60.0,-12.0,-17.0,-26.0,-2.0,high,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0472,124.0,136.0,12.0,10.0,-48.0,65.0,watch,growth,last 3 months +7% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0410,95.0,83.0,-12.0,-13.0,-36.0,7.0,watch,decline,last 3 months -6% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0376,273.0,286.0,12.0,4.0,-197.0,574.0,watch,growth,last 3 months +357% vs last year; next months: volatility pushes up; seasonal pattern last year pushes up
+C-0515,49.0,61.0,12.0,23.0,1.0,28.0,high,growth,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0529,26.0,14.0,-12.0,-44.0,-18.0,-4.0,high,decline,last 3 months -60% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes up
+C-0866,47.0,58.0,12.0,25.0,-14.0,19.0,watch,growth,last 3 months +5% vs last year; next months: share in service level 1 pushes up; latest month vs its 3-month average pushes up
+C-0082,549.0,559.0,11.0,2.0,-104.0,91.0,watch,growth,last 3 months -3% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0926,56.0,44.0,-11.0,-20.0,-23.0,4.0,watch,decline,last 3 months -28% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes down
+C-0645,18.0,7.0,-11.0,-57.0,-14.0,-8.0,high,decline,last 3 months -73% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0261,157.0,169.0,11.0,7.0,-30.0,43.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0782,42.0,53.0,11.0,27.0,-4.0,21.0,watch,growth,last 3 months +51% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0575,48.0,36.0,-11.0,-24.0,-20.0,1.0,watch,decline,last 3 months -28% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0734,37.0,26.0,-11.0,-30.0,-22.0,-1.0,high,decline,last 3 months -24% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0740,26.0,37.0,11.0,42.0,-3.0,24.0,watch,growth,last 3 months +27% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0414,125.0,136.0,11.0,9.0,-31.0,65.0,watch,growth,last 3 months -0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0387,90.0,79.0,-11.0,-13.0,-31.0,10.0,watch,decline,last 3 months -27% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0908,21.0,32.0,11.0,49.0,-4.0,24.0,watch,growth,last 3 months +77% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0637,68.0,79.0,11.0,16.0,-7.0,24.0,watch,growth,last 3 months +25% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0797,50.0,39.0,-11.0,-21.0,-22.0,-5.0,high,decline,last 3 months -19% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0119,373.0,383.0,11.0,3.0,-36.0,36.0,watch,growth,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0329,105.0,116.0,11.0,10.0,-7.0,23.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0543,48.0,36.0,-11.0,-23.0,-19.0,1.0,watch,decline,last 3 months -27% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0535,56.0,46.0,-10.0,-17.0,-22.0,1.0,watch,decline,last 3 months -23% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0368,48.0,57.0,10.0,20.0,-3.0,20.0,watch,growth,last 3 months +32% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0867,30.0,40.0,10.0,31.0,-0.0,16.0,watch,growth,last 3 months +22% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0829,68.0,78.0,10.0,14.0,-9.0,30.0,watch,growth,last 3 months +63% vs last year; next months: seasonal pattern last year pushes up; trend last 6 months vs last year pushes down
+C-0518,62.0,52.0,-10.0,-15.0,-26.0,7.0,watch,decline,last 3 months -14% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0031,2560.0,2570.0,10.0,0.0,-1500.0,233.0,watch,growth,last 3 months +22% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0961,27.0,17.0,-10.0,-37.0,-20.0,-2.0,high,decline,last 3 months -34% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0461,101.0,91.0,-10.0,-10.0,-52.0,16.0,watch,decline,last 3 months -2% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0092,894.0,884.0,-10.0,-1.0,-566.0,31.0,watch,decline,last 3 months +31% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0421,91.0,102.0,10.0,11.0,-26.0,42.0,watch,growth,last 3 months +33% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0792,45.0,35.0,-10.0,-21.0,-24.0,3.0,watch,decline,last 3 months -35% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0314,135.0,145.0,10.0,7.0,-45.0,39.0,watch,growth,last 3 months +28% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0756,21.0,31.0,10.0,44.0,-1.0,18.0,watch,growth,last 3 months -4% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0619,51.0,41.0,-10.0,-19.0,-19.0,-2.0,high,decline,last 3 months -21% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0586,37.0,47.0,10.0,27.0,-1.0,24.0,watch,growth,last 3 months +8% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0602,50.0,60.0,10.0,20.0,-4.0,19.0,watch,growth,last 3 months +30% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0651,45.0,54.0,9.0,19.0,-7.0,29.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0726,40.0,50.0,9.0,23.0,-5.0,22.0,watch,growth,last 3 months +38% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0696,34.0,25.0,-9.0,-26.0,-16.0,-4.0,high,decline,last 3 months -37% vs last year; next months: trend last 6 months vs last year pushes up; recent level vs seasonal expectation pushes down
+C-0292,125.0,116.0,-9.0,-7.0,-39.0,27.0,watch,decline,last 3 months +0% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0338,102.0,111.0,9.0,8.0,-15.0,40.0,watch,growth,last 3 months +6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0681,39.0,49.0,9.0,23.0,-3.0,20.0,watch,growth,last 3 months +29% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0982,29.0,38.0,9.0,30.0,-13.0,26.0,watch,growth,last 3 months +79% vs last year; next months: price per piece pushes down; seasonal pattern last year pushes up
+C-0931,20.0,12.0,-9.0,-41.0,-13.0,-4.0,high,decline,last 3 months -56% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes down
+C-0413,79.0,87.0,9.0,11.0,-14.0,35.0,watch,growth,last 3 months +4% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0921,28.0,37.0,9.0,33.0,0.0,14.0,high,growth,last 3 months +41% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0966,31.0,22.0,-9.0,-29.0,-15.0,-3.0,high,decline,last 3 months -33% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0971,29.0,38.0,9.0,30.0,1.0,19.0,high,growth,last 3 months +19% vs last year; next months: recent level vs seasonal expectation pushes down; price per piece pushes up
+C-0116,238.0,247.0,9.0,4.0,-84.0,79.0,watch,growth,last 3 months -41% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0415,90.0,81.0,-9.0,-10.0,-29.0,15.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0530,56.0,65.0,9.0,16.0,-5.0,20.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0874,24.0,33.0,9.0,37.0,2.0,18.0,high,growth,last 3 months +15% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0823,34.0,42.0,9.0,24.0,-4.0,21.0,watch,growth,last 3 months +29% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0814,26.0,35.0,9.0,31.0,-7.0,29.0,watch,growth,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes down
+C-0799,27.0,18.0,-9.0,-33.0,-14.0,-3.0,high,decline,last 3 months -42% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0335,126.0,135.0,9.0,7.0,-18.0,25.0,watch,growth,last 3 months +9% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0812,43.0,52.0,9.0,21.0,-7.0,26.0,watch,growth,last 3 months +50% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0983,33.0,24.0,-9.0,-26.0,-22.0,2.0,watch,decline,last 3 months -19% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0079,586.0,577.0,-9.0,-2.0,-217.0,89.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0452,73.0,82.0,9.0,12.0,-5.0,19.0,watch,growth,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0393,80.0,71.0,-9.0,-11.0,-27.0,13.0,watch,decline,last 3 months -17% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0199,295.0,303.0,8.0,3.0,-114.0,58.0,watch,growth,last 3 months +13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0975,49.0,42.0,-8.0,-15.0,-25.0,2.0,watch,decline,last 3 months -11% vs last year; next months: recent level vs seasonal expectation pushes down; trend last 6 months vs last year pushes up
+C-0342,123.0,131.0,8.0,6.0,-27.0,37.0,watch,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0573,50.0,42.0,-8.0,-16.0,-17.0,-1.0,high,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0868,31.0,23.0,-8.0,-26.0,-16.0,2.0,watch,decline,last 3 months -33% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0214,182.0,174.0,-8.0,-5.0,-41.0,9.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0539,71.0,63.0,-8.0,-11.0,-23.0,1.0,watch,decline,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0447,66.0,74.0,8.0,12.0,-4.0,15.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0896,31.0,39.0,8.0,25.0,-1.0,15.0,watch,growth,last 3 months +28% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0493,63.0,71.0,8.0,13.0,-22.0,32.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0512,64.0,56.0,-8.0,-12.0,-26.0,10.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0505,25.0,16.0,-8.0,-32.0,-13.0,-2.0,high,decline,last 3 months -45% vs last year; next months: 12-month average size pushes up; recent level vs seasonal expectation pushes down
+C-0457,54.0,46.0,-8.0,-15.0,-20.0,11.0,watch,decline,last 3 months -21% vs last year; next months: seasonal pattern last year pushes down; change 3 months ago pushes down
+C-0917,43.0,35.0,-8.0,-18.0,-19.0,-0.0,high,decline,last 3 months -21% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0712,39.0,46.0,8.0,19.0,-12.0,17.0,watch,growth,last 3 months +32% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0670,45.0,37.0,-8.0,-18.0,-25.0,4.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes down; recent level vs seasonal expectation pushes down
+C-0579,54.0,63.0,8.0,15.0,-9.0,24.0,watch,growth,last 3 months +15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0582,102.0,110.0,8.0,8.0,-16.0,37.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; trend last 6 months vs last year pushes down
+C-0313,113.0,121.0,8.0,7.0,-17.0,33.0,watch,growth,last 3 months +5% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0351,95.0,104.0,8.0,9.0,-9.0,21.0,watch,growth,last 3 months +9% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0588,37.0,29.0,-8.0,-21.0,-15.0,3.0,watch,decline,last 3 months -16% vs last year; next months: price per piece pushes down; latest month vs its 3-month average pushes up
+C-0617,0.0,8.0,8.0,800.0,2.0,18.0,high,growth,last 3 months +682% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0736,42.0,34.0,-8.0,-19.0,-18.0,0.0,watch,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0320,109.0,118.0,8.0,8.0,-19.0,37.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0688,49.0,41.0,-8.0,-16.0,-19.0,1.0,watch,decline,last 3 months -23% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0255,190.0,183.0,-8.0,-4.0,-38.0,5.0,watch,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0640,45.0,38.0,-8.0,-17.0,-14.0,-1.0,high,decline,last 3 months -13% vs last year; next months: price per piece pushes down; seasonal pattern last year pushes up
+C-0987,28.0,36.0,8.0,27.0,-6.0,18.0,watch,growth,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0487,75.0,68.0,-7.0,-10.0,-25.0,17.0,watch,decline,last 3 months -0% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0394,102.0,95.0,-7.0,-7.0,-43.0,23.0,watch,decline,last 3 months +4% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0412,71.0,64.0,-7.0,-10.0,-21.0,3.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0883,10.0,3.0,-7.0,-66.0,-10.0,-1.0,high,decline,last 3 months -29% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0220,223.0,230.0,7.0,3.0,-32.0,54.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0228,164.0,157.0,-7.0,-4.0,-38.0,13.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0429,82.0,89.0,7.0,9.0,-8.0,18.0,watch,growth,last 3 months +13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0653,38.0,46.0,7.0,18.0,-5.0,25.0,watch,growth,last 3 months +36% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0721,35.0,29.0,-7.0,-19.0,-15.0,-0.0,high,decline,last 3 months -22% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0944,25.0,19.0,-7.0,-25.0,-13.0,-1.0,high,decline,last 3 months -23% vs last year; next months: seasonal pattern last year pushes up; customer size pushes up
+C-0690,38.0,32.0,-7.0,-17.0,-20.0,25.0,watch,decline,last 3 months -1% vs last year; next months: last month change pushes down; seasonal pattern last year pushes up
+C-0633,13.0,6.0,-7.0,-48.0,-11.0,-5.0,high,decline,last 3 months -85% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0299,42.0,49.0,7.0,16.0,-28.0,169.0,watch,growth,last 3 months +18% vs last year; next months: last month change pushes down; seasonal pattern last year pushes down
+C-0293,111.0,103.0,-7.0,-7.0,-27.0,3.0,watch,decline,last 3 months -9% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0219,197.0,190.0,-7.0,-4.0,-42.0,20.0,watch,decline,last 3 months +2% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0781,31.0,24.0,-7.0,-23.0,-14.0,2.0,watch,decline,last 3 months -17% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0775,32.0,40.0,7.0,22.0,-2.0,13.0,watch,growth,last 3 months +20% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0567,77.0,70.0,-7.0,-9.0,-36.0,7.0,watch,decline,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0354,69.0,62.0,-7.0,-10.0,-24.0,10.0,watch,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0810,40.0,33.0,-7.0,-17.0,-26.0,3.0,watch,decline,last 3 months +22% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0566,42.0,50.0,7.0,17.0,-2.0,19.0,watch,growth,last 3 months +6% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0370,142.0,149.0,7.0,5.0,-17.0,21.0,watch,growth,last 3 months +6% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0361,8.0,15.0,7.0,73.0,1.0,12.0,high,growth,last 3 months +33% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0125,334.0,326.0,-7.0,-2.0,-83.0,488.0,watch,decline,last 3 months -21% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0882,8.0,0.0,-7.0,-85.0,-8.0,-7.0,high,decline,last 3 months -96% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0969,26.0,21.0,-6.0,-20.0,-11.0,0.0,watch,decline,last 3 months -24% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes up
+C-0968,29.0,23.0,-6.0,-20.0,-15.0,5.0,watch,decline,last 3 months -27% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0113,382.0,387.0,6.0,2.0,-76.0,100.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0996,25.0,19.0,-6.0,-22.0,-11.0,1.0,watch,decline,last 3 months -20% vs last year; next months: price per piece pushes down; 12-month average size pushes up
+C-0390,76.0,70.0,-6.0,-8.0,-21.0,22.0,watch,decline,last 3 months -11% vs last year; next months: change 3 months ago pushes down; recent level vs seasonal expectation pushes down
+C-0503,62.0,56.0,-6.0,-10.0,-17.0,-0.0,high,decline,last 3 months -15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0509,113.0,107.0,-6.0,-5.0,-43.0,18.0,watch,decline,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0490,58.0,64.0,6.0,11.0,-5.0,17.0,watch,growth,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0367,94.0,100.0,6.0,7.0,-20.0,25.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0892,39.0,45.0,6.0,16.0,-15.0,34.0,watch,growth,last 3 months +69% vs last year; next months: latest month vs its 3-month average pushes down; trend last 6 months vs last year pushes down
+C-0559,48.0,54.0,6.0,11.0,-8.0,19.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0564,54.0,60.0,6.0,11.0,-6.0,15.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0570,60.0,65.0,6.0,10.0,-8.0,15.0,watch,growth,last 3 months +17% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0193,227.0,234.0,6.0,3.0,-59.0,82.0,watch,growth,last 3 months -18% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0374,151.0,157.0,6.0,4.0,-25.0,37.0,watch,growth,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0825,12.0,17.0,6.0,45.0,-3.0,21.0,watch,growth,last 3 months -33% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0815,31.0,36.0,6.0,18.0,-3.0,12.0,watch,growth,last 3 months +28% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0528,86.0,92.0,6.0,7.0,-16.0,26.0,watch,growth,last 3 months +14% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0141,308.0,301.0,-6.0,-2.0,-41.0,36.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0840,34.0,27.0,-6.0,-18.0,-13.0,-2.0,high,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0839,33.0,26.0,-6.0,-19.0,-16.0,6.0,watch,decline,last 3 months -10% vs last year; next months: price per piece pushes down; latest month vs its 3-month average pushes up
+C-0850,29.0,23.0,-6.0,-20.0,-17.0,15.0,watch,decline,last 3 months -3% vs last year; next months: seasonal pattern last year pushes down; recent dip vs average pushes down
+C-0546,53.0,58.0,6.0,11.0,-5.0,12.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0326,152.0,158.0,6.0,4.0,-53.0,45.0,watch,growth,last 3 months +18% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0787,54.0,60.0,6.0,12.0,-9.0,27.0,watch,growth,last 3 months +84% vs last year; next months: trend last 6 months vs last year pushes down; latest month vs its 3-month average pushes up
+C-0789,6.0,0.0,-6.0,-82.0,-6.0,-5.0,high,decline,last 3 months -91% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0321,116.0,110.0,-6.0,-5.0,-29.0,13.0,watch,decline,last 3 months -4% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0635,56.0,62.0,6.0,10.0,-11.0,34.0,watch,growth,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0578,48.0,42.0,-6.0,-12.0,-15.0,3.0,watch,decline,last 3 months -28% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0759,31.0,25.0,-6.0,-18.0,-11.0,1.0,watch,decline,last 3 months -22% vs last year; next months: price per piece pushes down; seasonal pattern last year pushes up
+C-0774,35.0,42.0,6.0,18.0,-5.0,13.0,watch,growth,last 3 months +24% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0347,89.0,95.0,6.0,6.0,-34.0,40.0,watch,growth,last 3 months +7% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes down
+C-0603,41.0,47.0,6.0,15.0,-13.0,22.0,watch,growth,last 3 months +38% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0585,44.0,50.0,6.0,12.0,-4.0,18.0,watch,growth,last 3 months +13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0705,20.0,25.0,6.0,27.0,-3.0,16.0,watch,growth,last 3 months -19% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0277,142.0,136.0,-6.0,-4.0,-43.0,15.0,watch,decline,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0249,154.0,160.0,6.0,4.0,-22.0,37.0,watch,growth,last 3 months +1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0707,36.0,30.0,-6.0,-15.0,-11.0,-2.0,high,decline,last 3 months -18% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0946,30.0,24.0,-6.0,-19.0,-14.0,1.0,watch,decline,last 3 months -26% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0951,28.0,34.0,6.0,22.0,-3.0,18.0,watch,growth,last 3 months +30% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0925,29.0,35.0,6.0,19.0,-2.0,12.0,watch,growth,last 3 months +26% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0924,40.0,33.0,-6.0,-15.0,-18.0,3.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0980,26.0,21.0,-5.0,-20.0,-11.0,0.0,watch,decline,last 3 months -23% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0491,86.0,82.0,-5.0,-5.0,-32.0,25.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0884,19.0,23.0,5.0,23.0,-4.0,11.0,watch,growth,last 3 months +8% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0508,57.0,61.0,5.0,8.0,-25.0,28.0,watch,growth,last 3 months +20% vs last year; next months: latest month vs its 3-month average pushes up; recent peak vs average pushes up
+C-0468,76.0,71.0,-5.0,-6.0,-21.0,11.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0298,100.0,96.0,-5.0,-5.0,-40.0,35.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0550,59.0,54.0,-5.0,-8.0,-19.0,3.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0905,37.0,32.0,-5.0,-13.0,-15.0,8.0,watch,decline,last 3 months -16% vs last year; next months: change 3 months ago pushes down; latest month vs its 3-month average pushes up
+C-0628,39.0,44.0,5.0,14.0,-1.0,10.0,watch,growth,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0711,5.0,0.0,-5.0,-83.0,-5.0,-4.0,high,decline,last 3 months -96% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0521,11.0,6.0,-5.0,-40.0,-10.0,-2.0,high,decline,last 3 months -32% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0842,24.0,18.0,-5.0,-21.0,-10.0,-0.0,high,decline,last 3 months -31% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0613,35.0,40.0,5.0,15.0,-8.0,20.0,watch,growth,last 3 months -18% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0854,13.0,18.0,5.0,37.0,-6.0,16.0,watch,growth,last 3 months -6% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0723,69.0,64.0,-5.0,-8.0,-21.0,8.0,watch,decline,last 3 months -6% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0316,119.0,124.0,5.0,4.0,-30.0,23.0,watch,growth,last 3 months +2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0673,46.0,51.0,5.0,11.0,-6.0,16.0,watch,growth,last 3 months +14% vs last year; next months: latest month vs its 3-month average pushes up; price per piece pushes down
+C-0680,49.0,55.0,5.0,10.0,-8.0,14.0,watch,growth,last 3 months +19% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0699,37.0,42.0,5.0,13.0,-4.0,10.0,watch,growth,last 3 months +15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0692,35.0,39.0,5.0,13.0,-1.0,10.0,watch,growth,last 3 months +14% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0275,136.0,140.0,5.0,3.0,-25.0,33.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0642,87.0,92.0,5.0,5.0,-64.0,54.0,watch,growth,last 3 months +287% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0281,203.0,208.0,5.0,3.0,-109.0,59.0,watch,growth,last 3 months +20% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0886,22.0,18.0,-5.0,-20.0,-10.0,2.0,watch,decline,last 3 months -17% vs last year; next months: seasonal pattern last year pushes up; change the month before pushes down
+C-0795,28.0,33.0,5.0,18.0,-3.0,26.0,watch,growth,last 3 months +34% vs last year; next months: latest month vs its 3-month average pushes up; price per piece vs last year pushes down
+C-0557,50.0,55.0,5.0,11.0,-6.0,12.0,watch,growth,last 3 months +16% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0182,212.0,207.0,-5.0,-2.0,-44.0,40.0,watch,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0365,103.0,97.0,-5.0,-5.0,-31.0,10.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0077,732.0,738.0,5.0,1.0,-151.0,93.0,watch,growth,last 3 months -5% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0428,76.0,71.0,-5.0,-7.0,-31.0,15.0,watch,decline,last 3 months -5% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0952,22.0,27.0,5.0,22.0,-0.0,8.0,watch,growth,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0437,85.0,80.0,-5.0,-6.0,-24.0,13.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0780,36.0,32.0,-5.0,-12.0,-13.0,2.0,watch,decline,last 3 months -9% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0808,31.0,27.0,-4.0,-12.0,-12.0,4.0,watch,decline,last 3 months -21% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0517,83.0,79.0,-4.0,-5.0,-51.0,50.0,watch,decline,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes down; price per piece pushes down
+C-0771,36.0,32.0,-4.0,-10.0,-16.0,9.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0496,78.0,73.0,-4.0,-5.0,-32.0,18.0,watch,decline,last 3 months +4% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0498,192.0,187.0,-4.0,-2.0,-112.0,23.0,watch,decline,last 3 months +14% vs last year; next months: seasonal pattern last year pushes up; price per piece vs last year pushes up
+C-0497,68.0,64.0,-4.0,-6.0,-16.0,2.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0885,4.0,0.0,-4.0,-72.0,-4.0,-3.0,high,decline,last 3 months -96% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0471,67.0,71.0,4.0,5.0,-9.0,11.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0963,30.0,26.0,-4.0,-11.0,-17.0,6.0,watch,decline,last 3 months -9% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0974,21.0,24.0,4.0,18.0,-1.0,7.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0612,35.0,32.0,-4.0,-10.0,-11.0,3.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0580,47.0,42.0,-4.0,-9.0,-17.0,8.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0764,22.0,18.0,-4.0,-16.0,-17.0,11.0,watch,decline,last 3 months -23% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes down
+C-0202,190.0,186.0,-4.0,-2.0,-55.0,48.0,watch,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0542,44.0,49.0,4.0,10.0,-13.0,20.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0938,23.0,28.0,4.0,18.0,-1.0,9.0,watch,growth,last 3 months +14% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0433,82.0,87.0,4.0,5.0,-15.0,17.0,watch,growth,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0422,82.0,77.0,-4.0,-5.0,-17.0,5.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0572,60.0,56.0,-4.0,-6.0,-21.0,18.0,watch,decline,last 3 months +10% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0845,31.0,27.0,-4.0,-13.0,-13.0,7.0,watch,decline,last 3 months -20% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0536,73.0,69.0,-4.0,-5.0,-17.0,11.0,watch,decline,last 3 months -8% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0664,22.0,18.0,-4.0,-18.0,-10.0,4.0,watch,decline,last 3 months -28% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0731,36.0,32.0,-4.0,-11.0,-10.0,1.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0278,145.0,149.0,4.0,3.0,-25.0,18.0,watch,growth,last 3 months +8% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0571,88.0,84.0,-4.0,-4.0,-19.0,33.0,watch,decline,last 3 months +20% vs last year; next months: change 3 months ago pushes down; seasonal pattern last year pushes up
+C-0358,135.0,131.0,-4.0,-3.0,-48.0,31.0,watch,decline,last 3 months +0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0411,76.0,80.0,4.0,5.0,-9.0,22.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0776,32.0,36.0,4.0,11.0,-4.0,12.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0945,37.0,34.0,-3.0,-7.0,-18.0,8.0,watch,decline,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0934,24.0,27.0,3.0,12.0,-6.0,10.0,watch,growth,last 3 months +11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0056,1022.0,1025.0,3.0,0.0,-402.0,221.0,watch,growth,last 3 months +6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0985,23.0,26.0,3.0,14.0,-1.0,8.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0489,107.0,110.0,3.0,3.0,-24.0,45.0,watch,growth,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0895,29.0,25.0,-3.0,-11.0,-8.0,-0.0,high,decline,last 3 months -13% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0995,26.0,23.0,-3.0,-10.0,-14.0,8.0,watch,decline,last 3 months -19% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0397,102.0,99.0,-3.0,-3.0,-35.0,24.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0446,88.0,84.0,-3.0,-4.0,-23.0,12.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0911,28.0,25.0,-3.0,-9.0,-12.0,6.0,watch,decline,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0923,22.0,24.0,3.0,12.0,-3.0,8.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0936,24.0,27.0,3.0,11.0,-4.0,8.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0752,36.0,39.0,3.0,8.0,-8.0,14.0,watch,growth,last 3 months +10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0519,84.0,87.0,3.0,4.0,-13.0,13.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0674,67.0,64.0,-3.0,-5.0,-36.0,10.0,watch,decline,last 3 months +21% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0538,46.0,43.0,-3.0,-6.0,-11.0,3.0,watch,decline,last 3 months -8% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0851,15.0,18.0,3.0,19.0,-4.0,8.0,watch,growth,last 3 months +1% vs last year; next months: 12-month average size pushes up; customer size pushes up
+C-0209,239.0,242.0,3.0,1.0,-61.0,60.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0221,258.0,255.0,-3.0,-1.0,-152.0,72.0,watch,decline,last 3 months +23% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0737,34.0,31.0,-3.0,-9.0,-10.0,6.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0310,118.0,116.0,-3.0,-2.0,-26.0,16.0,watch,decline,last 3 months -8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0303,116.0,119.0,3.0,2.0,-31.0,40.0,watch,growth,last 3 months +0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0685,41.0,43.0,3.0,7.0,-9.0,34.0,watch,growth,last 3 months +1% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0611,44.0,40.0,-3.0,-8.0,-16.0,7.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0658,42.0,39.0,-3.0,-7.0,-15.0,8.0,watch,decline,last 3 months -9% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0695,45.0,47.0,3.0,6.0,-6.0,8.0,watch,growth,last 3 months +6% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0873,31.0,28.0,-3.0,-10.0,-11.0,4.0,watch,decline,last 3 months -7% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0223,76.0,72.0,-3.0,-5.0,-17.0,5.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0403,85.0,89.0,3.0,4.0,-13.0,20.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0783,27.0,29.0,3.0,11.0,-6.0,10.0,watch,growth,last 3 months +5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0565,40.0,43.0,3.0,8.0,-23.0,64.0,watch,growth,last 3 months +28% vs last year; next months: change the month before pushes down; change 3 months ago pushes down
+C-0786,28.0,25.0,-3.0,-10.0,-13.0,8.0,watch,decline,last 3 months +9% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes up
+C-0166,88.0,86.0,-3.0,-3.0,-18.0,4.0,watch,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0802,43.0,40.0,-3.0,-8.0,-18.0,16.0,watch,decline,last 3 months +10% vs last year; next months: seasonal pattern last year pushes up; last month change pushes down
+C-0462,74.0,76.0,3.0,4.0,-15.0,20.0,watch,growth,last 3 months -15% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0616,81.0,84.0,3.0,4.0,-16.0,22.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0481,64.0,66.0,2.0,3.0,-11.0,13.0,watch,growth,last 3 months +7% vs last year; next months: price per piece pushes down; seasonal pattern last year pushes up
+C-0507,57.0,59.0,2.0,4.0,-8.0,9.0,watch,growth,last 3 months +1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0920,9.0,7.0,-2.0,-17.0,-7.0,3.0,watch,decline,last 3 months -76% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0976,21.0,19.0,-2.0,-8.0,-9.0,8.0,watch,decline,last 3 months -33% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-1000,29.0,27.0,-2.0,-8.0,-10.0,4.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0998,27.0,29.0,2.0,7.0,-7.0,8.0,watch,growth,last 3 months +16% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0511,70.0,68.0,-2.0,-3.0,-31.0,22.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0686,28.0,29.0,2.0,7.0,-8.0,11.0,watch,growth,last 3 months -24% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0660,38.0,36.0,-2.0,-5.0,-9.0,3.0,watch,decline,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0704,37.0,36.0,-2.0,-4.0,-15.0,16.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0677,16.0,14.0,-2.0,-10.0,-10.0,4.0,watch,decline,last 3 months -68% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0684,40.0,38.0,-2.0,-6.0,-10.0,2.0,watch,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0872,37.0,35.0,-2.0,-5.0,-14.0,7.0,watch,decline,last 3 months +8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0880,27.0,25.0,-2.0,-7.0,-10.0,5.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; price per piece pushes down
+C-0881,24.0,26.0,2.0,6.0,-4.0,8.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0729,43.0,44.0,2.0,4.0,-14.0,27.0,watch,growth,last 3 months -14% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0720,32.0,30.0,-2.0,-6.0,-13.0,9.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0713,35.0,38.0,2.0,6.0,-5.0,9.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0718,32.0,29.0,-2.0,-7.0,-12.0,7.0,watch,decline,last 3 months -2% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0856,29.0,31.0,2.0,8.0,-6.0,11.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0862,26.0,24.0,-2.0,-8.0,-8.0,4.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0158,270.0,272.0,2.0,1.0,-52.0,42.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0730,26.0,25.0,-2.0,-6.0,-11.0,9.0,watch,decline,last 3 months -24% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0744,30.0,32.0,2.0,6.0,-7.0,11.0,watch,growth,last 3 months +2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0741,32.0,34.0,2.0,6.0,-5.0,6.0,watch,growth,last 3 months +7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0758,36.0,34.0,-2.0,-5.0,-12.0,7.0,watch,decline,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0761,38.0,36.0,-2.0,-5.0,-10.0,3.0,watch,decline,last 3 months -3% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0753,36.0,34.0,-2.0,-5.0,-10.0,4.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0581,49.0,48.0,-2.0,-3.0,-12.0,5.0,watch,decline,last 3 months +1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0531,51.0,52.0,2.0,4.0,-10.0,10.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0332,133.0,134.0,2.0,1.0,-48.0,44.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0719,36.0,38.0,2.0,6.0,-11.0,13.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0709,34.0,36.0,2.0,7.0,-3.0,7.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0620,44.0,42.0,-2.0,-5.0,-10.0,2.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0805,2.0,0.0,-2.0,-62.0,-2.0,-2.0,high,decline,last 3 months -98% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0793,25.0,22.0,-2.0,-9.0,-8.0,5.0,watch,decline,last 3 months -32% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes down
+C-0377,95.0,97.0,2.0,2.0,-20.0,17.0,watch,growth,last 3 months +8% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0820,35.0,38.0,2.0,6.0,-6.0,7.0,watch,growth,last 3 months +12% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0629,43.0,41.0,-2.0,-4.0,-12.0,12.0,watch,decline,last 3 months -10% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0587,52.0,50.0,-2.0,-4.0,-12.0,4.0,watch,decline,last 3 months -4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0216,175.0,173.0,-2.0,-1.0,-34.0,12.0,watch,decline,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0779,24.0,23.0,-2.0,-6.0,-9.0,2.0,watch,decline,last 3 months -5% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0563,26.0,28.0,2.0,8.0,-6.0,12.0,watch,growth,last 3 months +9% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0903,2.0,0.0,-2.0,-62.0,-2.0,1.0,watch,decline,last 3 months -18% vs last year; next months: last month change pushes down; latest month vs its 3-month average pushes down
+C-0912,2.0,0.0,-2.0,-58.0,-2.0,-1.0,high,decline,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0610,36.0,38.0,2.0,5.0,-6.0,7.0,watch,growth,last 3 months -5% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0454,60.0,61.0,2.0,3.0,-17.0,22.0,watch,growth,last 3 months -2% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0405,103.0,101.0,-2.0,-2.0,-24.0,13.0,watch,decline,last 3 months +10% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0939,25.0,27.0,2.0,8.0,-5.0,7.0,watch,growth,last 3 months +17% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0666,36.0,34.0,-2.0,-5.0,-9.0,2.0,watch,decline,last 3 months -9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0953,23.0,25.0,2.0,8.0,-18.0,22.0,watch,growth,last 3 months -27% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0927,24.0,27.0,2.0,9.0,-5.0,9.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0444,2.0,0.0,-2.0,-60.0,-2.0,-2.0,high,decline,last 3 months -99% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0438,11.0,12.0,2.0,14.0,-9.0,14.0,watch,growth,last 3 months -61% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes up
+C-0053,4.0,3.0,-2.0,-33.0,-4.0,1.0,watch,decline,last 3 months -59% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0932,25.0,24.0,-1.0,-4.0,-7.0,7.0,watch,decline,last 3 months -0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0993,19.0,18.0,-1.0,-6.0,-8.0,3.0,watch,decline,last 3 months -24% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0915,21.0,19.0,-1.0,-7.0,-8.0,12.0,watch,decline,last 3 months -24% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0909,26.0,27.0,1.0,3.0,-5.0,4.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0935,45.0,46.0,1.0,2.0,-27.0,9.0,watch,growth,last 3 months +31% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0364,89.0,88.0,-1.0,-1.0,-17.0,7.0,watch,decline,last 3 months -2% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0671,34.0,35.0,1.0,3.0,-7.0,6.0,watch,growth,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0942,42.0,42.0,-1.0,-1.0,-8.0,4.0,watch,decline,last 3 months -7% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0941,23.0,24.0,1.0,6.0,-9.0,12.0,watch,growth,last 3 months +1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0940,21.0,20.0,-1.0,-5.0,-4.0,6.0,watch,decline,last 3 months -12% vs last year; next months: price per piece pushes down; recent level vs seasonal expectation pushes down
+C-0910,24.0,23.0,-1.0,-5.0,-6.0,5.0,watch,decline,last 3 months -9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0899,25.0,24.0,-1.0,-2.0,-10.0,8.0,watch,decline,last 3 months -18% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0906,52.0,52.0,-1.0,-1.0,-32.0,15.0,watch,decline,last 3 months +14% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0913,20.0,21.0,1.0,5.0,-6.0,11.0,watch,growth,last 3 months -16% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0827,14.0,16.0,1.0,10.0,-5.0,4.0,watch,growth,last 3 months -25% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0828,32.0,33.0,1.0,2.0,-10.0,8.0,watch,growth,last 3 months +5% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0768,31.0,32.0,1.0,3.0,-6.0,5.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0847,27.0,26.0,-1.0,-5.0,-7.0,1.0,watch,decline,last 3 months -13% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0558,81.0,80.0,-1.0,-1.0,-49.0,34.0,watch,decline,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0560,20.0,20.0,1.0,4.0,-9.0,13.0,watch,growth,last 3 months -4% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes down
+C-0801,36.0,35.0,-1.0,-2.0,-10.0,5.0,watch,decline,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0568,45.0,46.0,1.0,3.0,-6.0,9.0,watch,growth,last 3 months +1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0816,34.0,33.0,-1.0,-3.0,-9.0,6.0,watch,decline,last 3 months +9% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes up
+C-0813,31.0,29.0,-1.0,-4.0,-7.0,2.0,watch,decline,last 3 months -12% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0807,28.0,29.0,1.0,2.0,-7.0,8.0,watch,growth,last 3 months -5% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0192,208.0,210.0,1.0,1.0,-65.0,93.0,watch,growth,last 3 months -2% vs last year; next months: seasonal pattern last year pushes down; change 3 months ago pushes down
+C-0824,30.0,29.0,-1.0,-4.0,-8.0,4.0,watch,decline,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0207,1.0,0.0,-1.0,-33.0,-1.0,-0.0,high,decline,last 3 months -80% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0791,40.0,40.0,1.0,1.0,-12.0,9.0,watch,growth,last 3 months +14% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0340,78.0,77.0,-1.0,-1.0,-30.0,36.0,watch,decline,last 3 months -22% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0548,54.0,55.0,1.0,1.0,-7.0,7.0,watch,growth,last 3 months -8% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0777,31.0,31.0,1.0,2.0,-7.0,9.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0205,271.0,270.0,-1.0,-0.0,-50.0,43.0,watch,decline,last 3 months +5% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0594,39.0,37.0,-1.0,-3.0,-8.0,4.0,watch,decline,last 3 months -8% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0869,31.0,33.0,1.0,4.0,-7.0,10.0,watch,growth,last 3 months +7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0894,26.0,24.0,-1.0,-5.0,-6.0,4.0,watch,decline,last 3 months -17% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0504,31.0,32.0,1.0,2.0,-11.0,8.0,watch,growth,last 3 months +25% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0702,36.0,35.0,-1.0,-3.0,-7.0,4.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0732,1.0,1.0,1.0,27.0,-0.0,1.0,watch,growth,last 3 months -15% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0889,30.0,31.0,1.0,2.0,-9.0,11.0,watch,growth,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0492,66.0,65.0,-1.0,-1.0,-11.0,5.0,watch,decline,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0513,90.0,88.0,-1.0,-2.0,-17.0,14.0,watch,decline,last 3 months -9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0965,25.0,26.0,1.0,5.0,-7.0,8.0,watch,growth,last 3 months -2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0962,22.0,23.0,1.0,3.0,-7.0,8.0,watch,growth,last 3 months -9% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0979,28.0,29.0,1.0,4.0,-6.0,6.0,watch,growth,last 3 months -0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0984,28.0,26.0,-1.0,-5.0,-8.0,2.0,watch,decline,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0957,23.0,21.0,-1.0,-5.0,-7.0,6.0,watch,decline,last 3 months -18% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0958,21.0,22.0,1.0,3.0,-3.0,9.0,watch,growth,last 3 months -7% vs last year; next months: price per piece pushes down; latest month vs its 3-month average pushes up
+C-0890,27.0,28.0,1.0,3.0,-9.0,11.0,watch,growth,last 3 months +0% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0954,60.0,58.0,-1.0,-2.0,-24.0,17.0,watch,decline,last 3 months +34% vs last year; next months: trend last 6 months vs last year pushes down; seasonal pattern last year pushes up
+C-0243,130.0,129.0,-1.0,-1.0,-51.0,73.0,watch,decline,last 3 months +17% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes down
+C-0245,1.0,0.0,-1.0,-39.0,-1.0,-1.0,high,decline,last 3 months -96% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0246,45.0,44.0,-1.0,-3.0,-24.0,20.0,watch,decline,last 3 months -11% vs last year; next months: recent peak vs average pushes up; seasonal pattern last year pushes up
+C-0257,285.0,286.0,1.0,0.0,-156.0,54.0,watch,growth,last 3 months +26% vs last year; next months: recent level vs seasonal expectation pushes up; latest month vs its 3-month average pushes up
+C-0830,0.0,1.0,1.0,101.0,0.0,2.0,high,growth,last 3 months +48% vs last year; next months: 12-month average size pushes up; price per piece pushes down
+C-0831,30.0,29.0,-1.0,-3.0,-10.0,12.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0843,48.0,48.0,1.0,1.0,-13.0,9.0,watch,growth,last 3 months +15% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0154,49.0,50.0,1.0,2.0,-12.0,21.0,watch,growth,last 3 months -17% vs last year; next months: seasonal pattern last year pushes down; latest month vs its 3-month average pushes up
+C-0632,42.0,43.0,1.0,2.0,-7.0,12.0,watch,growth,last 3 months -8% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0541,60.0,59.0,-1.0,-2.0,-17.0,10.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0762,2.0,3.0,1.0,23.0,-1.0,3.0,watch,growth,last 3 months -15% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0765,33.0,34.0,1.0,2.0,-8.0,9.0,watch,growth,last 3 months +6% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0614,11.0,12.0,1.0,9.0,-4.0,2.0,watch,growth,last 3 months -8% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes up
+C-0743,45.0,45.0,-1.0,-1.0,-17.0,13.0,watch,decline,last 3 months +12% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0826,27.0,26.0,-1.0,-4.0,-9.0,9.0,watch,decline,last 3 months -13% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0855,25.0,25.0,1.0,2.0,-5.0,7.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0662,25.0,24.0,-1.0,-4.0,-12.0,10.0,watch,decline,last 3 months -5% vs last year; next months: recent level vs seasonal expectation pushes up; seasonal pattern last year pushes up
+C-0663,50.0,49.0,-1.0,-2.0,-12.0,3.0,watch,decline,last 3 months +5% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0232,164.0,165.0,1.0,1.0,-31.0,28.0,watch,growth,last 3 months -8% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0725,16.0,17.0,1.0,6.0,-11.0,9.0,watch,growth,last 3 months -37% vs last year; next months: latest month vs its 3-month average pushes up; 12-month average size pushes up
+C-0728,39.0,38.0,-1.0,-2.0,-8.0,4.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0691,4.0,5.0,1.0,17.0,-3.0,2.0,watch,growth,last 3 months -4% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes up
+C-0919,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0897,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0589,0.0,0.0,0.0,15.0,0.0,0.0,watch,growth,last 3 months -94% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0990,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0430,0.0,0.0,0.0,11.0,-0.0,0.0,watch,growth,last 3 months -98% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0928,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0420,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0357,100.0,99.0,-0.0,-0.0,-31.0,24.0,watch,decline,last 3 months -2% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0409,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0456,0.0,0.0,0.0,9.0,-0.0,0.0,watch,growth,last 3 months -32% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0085,0.0,0.0,0.0,13.0,-0.0,0.0,watch,growth,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0933,24.0,23.0,-0.0,-1.0,-5.0,2.0,watch,decline,last 3 months -4% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0991,1.0,1.0,0.0,13.0,-1.0,17.0,watch,growth,last 3 months +483% vs last year; next months: latest month vs its 3-month average pushes down; last month change pushes down
+C-0992,24.0,24.0,0.0,1.0,-7.0,15.0,watch,growth,last 3 months -19% vs last year; next months: recent level vs seasonal expectation pushes down; seasonal pattern last year pushes down
+C-0122,0.0,0.0,0.0,13.0,-0.0,0.0,watch,growth,last 3 months -64% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0900,24.0,24.0,0.0,1.0,-5.0,5.0,watch,growth,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0901,15.0,15.0,0.0,2.0,-6.0,4.0,watch,growth,last 3 months -23% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0904,0.0,0.0,0.0,13.0,-0.0,0.0,watch,growth,last 3 months -46% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0460,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0100,0.0,0.0,0.0,22.0,-0.0,0.0,watch,growth,last 3 months -16% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0819,0.0,0.0,0.0,21.0,-0.0,0.0,watch,growth,last 3 months -13% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0183,219.0,219.0,0.0,0.0,-39.0,18.0,watch,growth,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0561,1.0,0.0,-0.0,-21.0,-1.0,-0.0,high,decline,last 3 months -52% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0817,28.0,28.0,-0.0,-2.0,-21.0,11.0,watch,decline,last 3 months -15% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0811,34.0,33.0,-0.0,-1.0,-12.0,13.0,watch,decline,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0352,2.0,2.0,-0.0,-8.0,-2.0,2.0,watch,decline,last 3 months -96% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0846,29.0,29.0,-0.0,-0.0,-6.0,4.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0841,17.0,17.0,-0.0,-2.0,-9.0,9.0,watch,decline,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes down; seasonal pattern last year pushes down
+C-0836,32.0,32.0,-0.0,-0.0,-9.0,4.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0837,29.0,29.0,-0.0,-1.0,-8.0,4.0,watch,decline,last 3 months -1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0834,0.0,0.0,0.0,14.0,0.0,0.0,watch,growth,last 3 months -90% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0766,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0534,61.0,62.0,0.0,1.0,-11.0,6.0,watch,growth,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0383,0.0,0.0,0.0,13.0,-0.0,0.0,watch,growth,last 3 months -97% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0746,0.0,0.0,0.0,17.0,0.0,0.0,watch,growth,last 3 months -19% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0739,36.0,36.0,-0.0,-1.0,-7.0,3.0,watch,decline,last 3 months -3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0748,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0749,44.0,44.0,-0.0,-1.0,-24.0,12.0,watch,decline,last 3 months +5% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes down
+C-0754,48.0,48.0,0.0,1.0,-22.0,24.0,watch,growth,last 3 months +33% vs last year; next months: change the month before pushes down; recent level vs seasonal expectation pushes down
+C-0750,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0760,0.0,0.0,0.0,20.0,-0.0,0.0,watch,growth,last 3 months -71% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0757,33.0,32.0,-0.0,-1.0,-10.0,9.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0625,0.0,0.0,0.0,10.0,-0.0,0.0,watch,growth,last 3 months -94% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0337,103.0,102.0,-0.0,-0.0,-22.0,23.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0785,25.0,25.0,0.0,2.0,-6.0,7.0,watch,growth,last 3 months -10% vs last year; next months: seasonal pattern last year pushes down; recent level vs seasonal expectation pushes down
+C-0593,0.0,0.0,0.0,26.0,-0.0,0.0,watch,growth,last 3 months -8% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0605,36.0,36.0,0.0,0.0,-11.0,7.0,watch,growth,last 3 months +6% vs last year; next months: seasonal pattern last year pushes up; recent level vs seasonal expectation pushes down
+C-0291,0.0,0.0,0.0,2.0,-0.0,0.0,watch,growth,last 3 months -2% vs last year; next months: 12-month average size pushes up; price per piece pushes down
+C-0295,162.0,162.0,-0.0,-0.0,-77.0,51.0,watch,decline,last 3 months +12% vs last year; next months: recent level vs seasonal expectation pushes down; latest month vs its 3-month average pushes up
+C-0203,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0595,0.0,0.0,0.0,25.0,0.0,0.0,watch,growth,last 3 months -11% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0562,0.0,0.0,0.0,21.0,0.0,0.0,watch,growth,last 3 months -99% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0552,0.0,0.0,-0.0,-12.0,-0.0,0.0,watch,decline,last 3 months -19% vs last year; next months: 12-month average size pushes up; price per piece vs last year pushes down
+C-0241,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0710,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0237,244.0,243.0,-0.0,-0.0,-38.0,17.0,watch,decline,last 3 months -6% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0849,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0863,31.0,31.0,-0.0,-0.0,-10.0,10.0,watch,decline,last 3 months -1% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0290,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0276,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0641,46.0,46.0,-0.0,-1.0,-16.0,13.0,watch,decline,last 3 months +2% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0229,0.0,1.0,0.0,10.0,-0.0,0.0,watch,growth,last 3 months -6% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0697,0.0,0.0,0.0,6.0,-0.0,0.0,watch,growth,last 3 months -98% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0703,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0679,39.0,39.0,0.0,1.0,-11.0,9.0,watch,growth,last 3 months -3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0693,42.0,43.0,0.0,1.0,-11.0,9.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0302,0.0,0.0,0.0,30.0,-0.0,0.0,watch,growth,last 3 months -3% vs last year; next months: 12-month average size pushes up; customer size pushes up
+C-0305,96.0,96.0,-0.0,-0.0,-24.0,29.0,watch,decline,last 3 months -7% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0675,0.0,0.0,0.0,32.0,0.0,0.0,watch,growth,last 3 months -2% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0306,111.0,111.0,0.0,0.0,-24.0,10.0,watch,growth,last 3 months +3% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0848,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0661,51.0,51.0,-0.0,-0.0,-18.0,19.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0887,0.0,0.0,0.0,13.0,0.0,0.0,watch,growth,last 3 months -23% vs last year; next months: 12-month average size pushes up; seasonal pattern last year pushes down
+C-0644,39.0,39.0,-0.0,-1.0,-8.0,6.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes down
+C-0488,0.0,0.0,0.0,11.0,-0.0,0.0,watch,growth,last 3 months -88% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0891,0.0,0.0,0.0,28.0,-0.0,0.0,watch,growth,last 3 months -3% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0657,34.0,34.0,-0.0,-1.0,-12.0,11.0,watch,decline,last 3 months -11% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0656,40.0,39.0,-0.0,-0.0,-7.0,4.0,watch,decline,last 3 months +1% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0864,33.0,33.0,0.0,1.0,-9.0,9.0,watch,growth,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0871,31.0,30.0,-0.0,-1.0,-14.0,16.0,watch,decline,last 3 months +23% vs last year; next months: share in service level 1 pushes down; recent level vs seasonal expectation pushes up
+C-0878,24.0,24.0,0.0,2.0,-4.0,3.0,watch,growth,last 3 months +3% vs last year; next months: seasonal pattern last year pushes up; latest month vs its 3-month average pushes up
+C-0922,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0960,42.0,42.0,0.0,1.0,-24.0,11.0,watch,growth,last 3 months +15% vs last year; next months: latest month vs its 3-month average pushes up; recent level vs seasonal expectation pushes up
+C-0959,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0989,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0973,19.0,19.0,-0.0,-1.0,-6.0,6.0,watch,decline,last 3 months -21% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0964,0.0,0.0,0.0,27.0,0.0,0.0,watch,growth,last 3 months +0% vs last year; next months: 12-month average size pushes up; latest month vs its 3-month average pushes up
+C-0986,0.0,0.0,0.0,13.0,0.0,0.0,watch,growth,last 3 months -87% vs last year; next months: seasonal pattern last year pushes down; 12-month average size pushes up
+C-0997,21.0,21.0,0.0,2.0,-5.0,8.0,watch,growth,last 3 months -5% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up
+C-0977,24.0,25.0,0.0,2.0,-6.0,3.0,watch,growth,last 3 months +4% vs last year; next months: latest month vs its 3-month average pushes up; seasonal pattern last year pushes up

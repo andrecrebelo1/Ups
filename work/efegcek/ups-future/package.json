@@ -12,7 +12,9 @@
     "import": "node --env-file-if-exists=.env scripts/import.js",
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --watch --env-file-if-exists=.env server.js",
-    "test": "node --env-file-if-exists=.env scripts/selftest.js"
+    "test": "node --env-file-if-exists=.env scripts/selftest.js",
+    "radar": "node --env-file-if-exists=.env scripts/radar.js",
+    "radar:model": "node --env-file-if-exists=.env scripts/radar.js --model"
   },
   "dependencies": {
     "openai": "^7.69.0"

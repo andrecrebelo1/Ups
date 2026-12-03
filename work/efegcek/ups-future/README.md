@@ -26,6 +26,21 @@ npm test                       # vault, privacy, import, routing, tools and fore
 
 No data yet? `npm run seed -- --force` seals **simulated** demo data (120 fictional accounts C-0001…C-0120 + OTHER, Jan 2024 – Sep 2026). Without `--force` the seed script refuses to overwrite an existing vault, because that vault may hold your real data (with `--force` the old one is kept as `volume.vault.bak`). `npm test` never touches the vault; it builds the same simulated data in memory.
 
+## Radar v3 forecasting model (Sepehr)
+
+The app forecasts with **Radar v3** when `vault/radar.vault` exists, otherwise with the built-in Holt-Winters ensemble.
+
+```bash
+npm run radar          # seal the committed model output (radar/outputs/*.csv) into vault/radar.vault, no Python needed
+npm run radar:model    # or: re-run the Python model on ../../../data/cube.csv first (pip install numpy pandas lightgbm shap)
+npm start              # the console prints "Forecast model: Radar v3"
+```
+
+- **Model** (`radar/radar_v3.py`): one global LightGBM (Huber loss, 25 features, SHAP reasons) across ~1,000 customers, forecasting each customer's pieces/day 1–3 months ahead; after that each customer's predicted level × network seasonality, to Dec 2027. Split by service level and priced at each customer's recent rate per piece.
+- **Where it shows:** Home chart, Forecast view and chat forecasts (any customer / service level / total), customer profiles ("Radar outlook" with reasons) and the Risk view (predicted decliners and growers next 3 months, revenue at risk next quarter, accounts moving volume out of level 1).
+- **Accuracy (rolling backtest):** network total 4.2% (same-month-last-year 6.8%), service-level totals 6.3% / 4.0% / 5.2%, per customer 23.3% (same-month-last-year 41%). The 80% bands come from these errors.
+- **Not modelled per customer:** the OTHER long-tail bucket and brand-new customers. Totals add OTHER with Holt-Winters; the app says how much of each forecast that is.
+
 ## Engines
 - **Standard** (default): offline rules. Answers instantly; nothing leaves the machine.
 - **Advanced** (OpenAI, GPT-6.2 Sol by default): add `OPENAI_API_KEY=…` to `.env` and restart. The model can only call the analysis tools; it sees aggregated results, never raw rows. Real customer names are swapped for aliases like `CUST-007` before anything is sent (`PRIVACY_MODE=off` disables this); codes like `C-0001` are already anonymous. Requests use `store: false`, so OpenAI doesn't keep the conversation. If it errors, the app answers with Standard instead.

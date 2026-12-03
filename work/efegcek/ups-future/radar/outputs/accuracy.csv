@@ -1,0 +1,5 @@
+model,per_customer_wape_pct,total_monthly_wape_pct,total_bias_pct
+naive_same_month_last_year,41.0,6.8,-1.9
+naive_days_adjusted,40.1,4.4,-0.0
+naive_recent_pieces_per_day,28.8,13.0,1.2
+radar_ml,23.3,4.2,-1.8

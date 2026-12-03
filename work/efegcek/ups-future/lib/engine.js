@@ -13,6 +13,8 @@ import * as f from "./format.js";
 const OTHER_RE = /^(other|others|all other|rest|long tail)$/i;
 const sumRange = (arr, a, b) => { let s = 0; for (let i = Math.max(0, a); i < b; i++) s += arr[i]; return s; };
 const mean = (a) => a.reduce((s, v) => s + v, 0) / (a.length || 1);
+const Z80 = 1.2816;
+const SL_BACKTEST = { 1: 6.3, 2: 4.0, 3: 5.2 }; // Radar v3 rolling backtest, % WAPE per service-level total
 const WD = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 function weekdayCount(label, wd) {
@@ -62,6 +64,8 @@ export class Analyst {
     this.services = serviceNames(ds.services);
     this.customers = ds.customers.map((c, i) => ({ name: c.name, idx: i, isOther: OTHER_RE.test(c.name) }));
     this.accounts = this.customers.filter((c) => !c.isOther);
+    this.byName = new Map(this.customers.map((c) => [c.name, c]));
+    this.radar = null;
     this.other = this.customers.find((c) => c.isOther) ?? null;
     const sortedNames = this.accounts.map((c) => c.name).sort((x, y) => x.localeCompare(y, "en", { numeric: true }));
     this.firstCode = sortedNames[0];
@@ -239,6 +243,73 @@ export class Analyst {
     const fc = forecastSeries(rateSeries, this.labels, h, series === this.totalR ? this.seasonR : this.seasonP);
     const w = fc.labels.map(this.weeksOf);
     return { ...fc, weeks: w, values: fc.values.map((v, k) => v * w[k]), lo: fc.lo.map((v, k) => v * w[k]), hi: fc.hi.map((v, k) => v * w[k]) };
+  }
+
+  // ---------- Radar v3 (Python LightGBM model, see radar/) ----------
+  /** Attach sealed Radar v3 output. Returns { ok, why }. Without it every forecast uses Holt-Winters. */
+  attachRadar(rd) {
+    this.radar = null;
+    if (!rd || rd.schema !== "radar-1") return { ok: false, why: "not a Radar file" };
+    const expect = nextLabels(this.labels[this.nM - 1], 1)[0];
+    if (rd.months[0] !== expect) return { ok: false, why: `Radar forecasts start ${rd.months[0]} but the data ends ${this.labels[this.nM - 1]}; re-run npm run radar:model` };
+    const H = rd.months.length, S = this.services.length;
+    const RP = new Map(), RR = new Map();
+    for (const [name, bySl] of Object.entries(rd.forecast)) {
+      const c = this.byName.get(name);
+      if (!c || c.isOther) continue;
+      const p = Array.from({ length: S }, () => new Array(H).fill(0)), r = Array.from({ length: S }, () => new Array(H).fill(0));
+      for (const [code, v] of Object.entries(bySl)) {
+        const s = this.serviceCodes.indexOf(String(code));
+        if (s < 0) continue;
+        for (let k = 0; k < H; k++) { p[s][k] += v.pieces[k]; r[s][k] += v.revenue[k]; }
+      }
+      RP.set(c.idx, p); RR.set(c.idx, r);
+    }
+    if (!RP.size) return { ok: false, why: "no Radar customers match the vault" };
+    const rows = new Map(rd.radar.filter((r) => this.byName.has(r.customer)).map((r) => [r.customer, r]));
+    // Working days in the next 3 months, implied by the model itself (forecast pieces ÷ pieces per day).
+    let pcs3 = 0, ppd = 0;
+    for (const r of rows.values()) { const a = RP.get(this.byName.get(r.customer).idx); if (a && r.ppd_next_3m > 0) { ppd += r.ppd_next_3m; for (const arr of a) pcs3 += arr[0] + arr[1] + arr[2]; } }
+    this.radar = { model: rd.model, months: rd.months, H, RP, RR, rows, switchers: rd.switchers ?? [], acc: (rd.accuracy ?? []).find((a) => a.model === "radar_ml") ?? null, accuracy: rd.accuracy ?? [], days3: ppd > 0 ? pcs3 / ppd : 63 };
+    return { ok: true };
+  }
+
+  /** Radar forecast for a scope; the OTHER long tail (not modelled by Radar) is added with Holt-Winters. Null → caller falls back. */
+  radarForecast(metric, { customers, services } = {}, h = 6) {
+    const R = this.radar;
+    if (!R) return null;
+    const cs = customers ?? this.customers.map((c) => c.idx);
+    const ss = services ?? this.services.map((_, i) => i);
+    const covered = cs.filter((i) => R.RP.has(i));
+    if (!covered.length) return null;
+    const hh = Math.max(1, Math.min(h, R.H));
+    const cube = metric === "revenue" ? R.RR : R.RP;
+    const values = new Array(hh).fill(0);
+    for (const i of covered) { const arr = cube.get(i); for (const s of ss) for (let k = 0; k < hh; k++) values[k] += arr[s][k]; }
+    let other = null;
+    if (this.other && cs.includes(this.other.idx)) {
+      const os = this.series(metric, { customers: [this.other.idx], services: services ?? undefined });
+      if (os.some((v) => v)) { other = this.forecastMetric(os, hh); other.values.forEach((v, k) => { values[k] += v; }); }
+    }
+    const single = Boolean(customers) && covered.length === 1 && !other;
+    // Service-level totals were backtested separately with the same rolling setup (radar/README.md).
+    const slErr = !single && services?.length === 1 ? SL_BACKTEST[this.serviceCodes[services[0]]] : null;
+    const e = (slErr ?? (single ? R.acc?.per_customer_wape_pct : R.acc?.total_monthly_wape_pct) ?? (single ? 23.3 : 4.2)) / 100;
+    const labels = R.months.slice(0, hh);
+    const lo = [], hi = [];
+    values.forEach((v, k) => { const w = Math.min(0.95, Z80 * 1.25 * e * Math.sqrt(1 + 0.35 * k)); lo.push(Math.max(0, v * (1 - w))); hi.push(v * (1 + w)); });
+    const otherShare = other ? other.values.reduce((a, b) => a + b, 0) / (values.reduce((a, b) => a + b, 0) || 1) : 0;
+    return {
+      labels, values, lo, hi, weeks: labels.map(this.weeksOf), radar: true, otherShare,
+      method: `Radar v3: global LightGBM per customer (months 1–3), then each customer's predicted level × network seasonality${other ? "; OTHER long tail via Holt-Winters" : ""}`,
+      backtest: { months: 12, mape: e, accuracy: 1 - e, kind: single ? "per customer (WAPE), rolling backtest" : slErr ? "service-level total (WAPE), rolling backtest" : "network total (WAPE), rolling backtest 1–3 months ahead" },
+      note: hh < h ? `Radar v3 runs to ${f.month(labels[hh - 1])}, so the forecast stops there.` : null,
+    };
+  }
+
+  /** Radar when available, otherwise the built-in Holt-Winters ensemble. */
+  fcFor(metric, scope, series, h) {
+    return this.radarForecast(metric, scope, h) ?? this.forecastMetric(series, h);
   }
 
   lineChart({ title, subtitle, series, fc, months = 24, format = "money" }) {
@@ -425,7 +496,8 @@ export class Analyst {
     const n = this.nM, prior12 = sumRange(r, n - 15, n - 3);
     const stopped = last < n - 2 || (prior12 > 0 && sumRange(r, n - 2, n) <= (prior12 / 12) * 0.1);
     let lastReal = last; while (stopped && prior12 > 0 && lastReal > 0 && r[lastReal] < (prior12 / 12) * 0.1) lastReal--;
-    const fcR = this.forecastMetric(r, 6), fcP = this.forecastMetric(q, 6);
+    const fcR = this.fcFor("revenue", { customers: [c.idx] }, r, 6), fcP = this.fcFor("pieces", { customers: [c.idx] }, q, 6);
+    const rad = this.radar?.rows.get(c.name) ?? null;
     const fcRev = fcR.values.reduce((a, b) => a + b, 0);
     const mix = this.services.map((name, s) => {
       const rr = sumRange(this.R[c.idx][s], p.a, p.b), qq = sumRange(this.P[c.idx][s], p.a, p.b);
@@ -444,6 +516,7 @@ export class Analyst {
       service_mix: mix.map((m) => ({ service: m.name, revenue: Math.round(m.rev), pieces: Math.round(m.pcs), revenue_per_piece: m.yield, peer_revenue_per_piece: m.book })),
       revenue_bridge: bridge && { volume: Math.round(bridge.volume), service_mix: Math.round(bridge.mix), rate: Math.round(bridge.rate), invoice_weeks: Math.round(bridge.calendar), total: Math.round(bridge.total) },
       forecast_next6: { months: fcR.labels, revenue: fcR.values.map(Math.round), pieces: fcP.values.map(Math.round), revenue_total: Math.round(fcRev), method: fcR.method, backtest_accuracy: fcR.backtest?.accuracy ?? null, note: fcR.note ?? null },
+      radar_outlook: rad && { pieces_per_day_same_months_last_year: rad.ppd_last_year, pieces_per_day_next_3_months: rad.ppd_next_3m, change_pct: rad.change_pct / 100, direction: rad.direction, confidence: rad.confidence, why: rad.reasons },
     };
     const charts = [
       { type: "stats", items: [
@@ -452,7 +525,7 @@ export class Analyst {
         { label: "Revenue per piece", value: yld ?? "n/a", format: yld ? "rate" : "text", hint: ri ? `${f.pct(ri.index)} vs. peers, same mix` : undefined },
         { label: c.isOther ? "Share of revenue" : "Rank by revenue", value: c.isOther ? f.share(rev / total) : `#${c.rank}`, format: "text", hint: c.isOther ? "long-tail bucket" : `${c.band} · ${f.share(rev / total, 2)} of total` },
       ] },
-      this.lineChart({ title: `${c.name} · revenue`, subtitle: "Monthly, with 6-month forecast", series: [{ name: "Revenue", values: r }], fc: fcR }),
+      this.lineChart({ title: `${c.name} · revenue`, subtitle: fcR.radar ? "Monthly, with 6-month Radar v3 forecast" : "Monthly, with 6-month forecast", series: [{ name: "Revenue", values: r }], fc: fcR }),
     ];
     const mixItems = mix.filter((m) => m.rev !== 0 || m.pcs !== 0).map((m) => ({ label: m.name, value: m.rev, sub: `${f.rate(m.yield)}/pc · peers ${f.rate(m.book)}` }));
     if (mixItems.length) charts.push({ type: "bars", title: "Service mix", subtitle: `Last 12 months · revenue per piece vs. ${c.isOther ? "named accounts" : "similar-size accounts"}`, format: "money", items: mixItems });
@@ -464,6 +537,7 @@ export class Analyst {
       mom != null ? `- **Last 3 months:** ${f.pct(mom)} vs. the same months last year.` : null,
       yld != null && pcs >= 100 ? `- **Rate:** ${f.rate(yld)} per piece${ri ? `, **${f.pct(ri.index)}** vs. ${peerWord} on the same service mix${ri.uplift > 0 ? ` (${f.money(ri.uplift)} a year below peer rates)` : ""}` : ""}.` : null,
       bridge ? `- **Revenue change:** volume ${f.money(bridge.volume)}, rate ${f.money(bridge.rate)}, mix ${f.money(bridge.mix)}.` : null,
+      rad ? `- **Radar outlook (next 3 months):** ${f.int(rad.ppd_next_3m)} pieces/day vs ${f.int(rad.ppd_last_year)} a year earlier (**${f.pct(rad.change_pct / 100, 0)}**, ${rad.confidence === "high" ? "high confidence" : "watch"}). Why: ${rad.reasons}.` : null,
       status === "inactive" && /^Run-rate/.test(fcR.method) ? `- **Next 6 months:** about **${f.money(fcRev)}** at the current run-rate, unless the account comes back.` : `- **Next 6 months:** about **${f.money(fcRev)}** forecast.${fcR.note ? ` ${fcR.note}` : ""}`,
     ].filter(Boolean).join("\n");
     return { title: c.name, data, charts, narrative };
@@ -476,9 +550,10 @@ export class Analyst {
     const opt = { customers: c ? [c.idx] : undefined, services: ss ?? undefined };
     const r = c || ss ? this.series("revenue", opt) : this.totalR;
     const q = c || ss ? this.series("pieces", opt) : this.totalP;
-    const h = Math.max(1, Math.min(18, Math.round(Number(horizon) || 6)));
+    let h = Math.max(1, Math.min(18, Math.round(Number(horizon) || 6)));
     if (r.every((v) => !v) && q.every((v) => !v)) throw new Error(`${this.scopeLabel({ customer: c?.name, service })} has no revenue or pieces in the data, so there is nothing to forecast.`);
-    const fcR = this.forecastMetric(r, h), fcP = this.forecastMetric(q, h);
+    const fcR = this.fcFor("revenue", opt, r, h), fcP = this.fcFor("pieces", opt, q, h);
+    h = fcR.labels.length;
     const held = /^Run-rate/.test(fcR.method); // collapsed or too-short history: a flat run-rate, no seasonal shape
     const sum = (a) => a.reduce((x, y) => x + y, 0);
     const lyIdx = fcR.labels.map((l) => this.labels.indexOf(`${Number(l.slice(0, 4)) - 1}${l.slice(4)}`));
@@ -493,7 +568,9 @@ export class Analyst {
       revenue_total: Math.round(revT), revenue_range80: [Math.round(sum(fcR.lo)), Math.round(sum(fcR.hi))], revenue_vs_same_months_last_year: lyR ? revT / lyR - 1 : null,
       pieces_total: Math.round(pcsT), pieces_vs_same_months_last_year: lyP ? pcsT / lyP - 1 : null,
       implied_revenue_per_piece: pcsT > 0 ? revT / pcsT : null,
-      backtest: fcR.backtest ? { holdout_months: fcR.backtest.months, revenue_mape: fcR.backtest.mape, pieces_mape: fcP.backtest?.mape ?? null } : null,
+      backtest: fcR.radar ? { model: "Radar v3", kind: fcR.backtest.kind, error: fcR.backtest.mape, baseline_same_month_last_year: /service-level/.test(fcR.backtest.kind) ? null : this.radar.accuracy.find((a) => a.model === "naive_same_month_last_year")?.[/per customer/.test(fcR.backtest.kind) ? "per_customer_wape_pct" : "total_monthly_wape_pct"] / 100 || null }
+        : fcR.backtest ? { holdout_months: fcR.backtest.months, revenue_mape: fcR.backtest.mape, pieces_mape: fcP.backtest?.mape ?? null } : null,
+      other_long_tail_share_of_forecast: fcR.otherShare ?? null,
       five_week_months: fiveWeek, note: fcR.note ?? null,
     };
     const revChart = this.lineChart({ title: `${scope} · revenue forecast`, subtitle: `Next ${h} months · shaded band is the 80% range`, series: [{ name: "Revenue", values: r }], fc: fcR });
@@ -503,7 +580,7 @@ export class Analyst {
         { label: `Revenue · next ${h} mo`, value: revT, format: "money", delta: data.revenue_vs_same_months_last_year, deltaLabel: "vs. last year" },
         { label: "Pieces", value: pcsT, format: "compact", delta: data.pieces_vs_same_months_last_year, deltaLabel: "vs. last year" },
         { label: "Revenue per piece", value: data.implied_revenue_per_piece ?? "n/a", format: data.implied_revenue_per_piece ? "rate" : "text", hint: "implied" },
-        { label: "Backtest error", value: fcR.backtest ? f.share(fcR.backtest.mape, 1) : "n/a", format: "text", hint: fcR.backtest ? "6-month holdout (MAPE)" : "not enough history" },
+        { label: "Backtest error", value: fcR.backtest ? f.share(fcR.backtest.mape, 1) : "n/a", format: "text", hint: fcR.radar ? `Radar v3 · ${fcR.backtest.kind}` : fcR.backtest ? "6-month holdout (MAPE)" : "not enough history" },
       ] },
       ...(metric === "pieces" ? [pcsChart, revChart] : metric === "revenue" ? [revChart] : [revChart, pcsChart]),
     ];
@@ -513,7 +590,8 @@ export class Analyst {
       `- **80% range:** ${f.money(data.revenue_range80[0])} – ${f.money(data.revenue_range80[1])}.`,
       held ? null : `- **Peak month:** ${f.month(fcR.labels[peakK])} at ~${f.money(fcR.values[peakK])}${fcR.weeks[peakK] >= 5 ? " (5 invoice weeks)" : ""}.`,
       !held && fiveWeek.length && this.invoiceWeekday >= 0 ? `- **Calendar:** ${fiveWeek.map(f.month).join(", ")} ${fiveWeek.length > 1 ? "have" : "has"} five invoice weeks, so ${fiveWeek.length > 1 ? "they run" : "it runs"} about 25% above a 4-week month.` : null,
-      fcR.backtest ? `- **Accuracy:** on the last 6 known months this method was off by ${f.share(fcR.backtest.mape, 1)} on average (revenue).` : null,
+      fcR.radar ? `- **Model:** Radar v3 (LightGBM, one model across all customers). Rolling backtest error ${f.share(fcR.backtest.mape, 1)} (${fcR.backtest.kind})${data.backtest.baseline_same_month_last_year ? ` vs ${f.share(data.backtest.baseline_same_month_last_year, 1)} for same-month-last-year` : ""}.${fcR.otherShare > 0.005 ? ` The OTHER long tail (${f.share(fcR.otherShare, 0)} of this forecast) isn't modelled per customer and uses Holt-Winters.` : ""}`
+        : fcR.backtest ? `- **Accuracy:** on the last 6 known months this method was off by ${f.share(fcR.backtest.mape, 1)} on average (revenue).` : null,
       fcR.note ? `- **Note:** ${fcR.note}` : null,
     ].filter(Boolean).join("\n");
     return { title: `${scope} forecast`, data, charts, narrative };
@@ -638,14 +716,45 @@ export class Analyst {
     const newAccts = this.accounts.filter((c) => { const fi = this.CR[c.idx].findIndex((v) => v !== 0); return fi > n - 13 && fi >= 0; })
       .map((c) => ({ c, l3: sumRange(this.CR[c.idx], p3.a, p3.b) })).sort((a, b) => b.l3 - a.l3).slice(0, 5);
     const atRisk = risks.reduce((s, r) => s + r.annual, 0);
+    // Radar v3: who is *predicted* to move in the next 3 months (forward-looking), with SHAP reasons.
+    const R = this.radar;
+    let radarDown = [], radarUp = [], switchers = [];
+    if (R) {
+      const stopped = new Set(risks.filter((r) => r.signal === "stopped shipping").map((r) => r.c.name));
+      const rpp = (c) => { const q = sumRange(this.CP[c.idx], p3.a, p3.b); return q > 0 ? sumRange(this.CR[c.idx], p3.a, p3.b) / q : 0; };
+      const rows = [...R.rows.values()].map((r) => { const c = this.byName.get(r.customer); return { ...r, c, quarter: r.change_ppd * R.days3 * rpp(c) }; });
+      radarDown = rows.filter((r) => r.direction === "decline" && r.confidence === "high" && !stopped.has(r.customer) && r.quarter < -floor).sort((a, b) => a.quarter - b.quarter);
+      radarUp = rows.filter((r) => r.direction === "growth" && r.confidence === "high" && r.ppd_last_year > 0 && r.quarter > floor).sort((a, b) => b.quarter - a.quarter);
+      switchers = R.switchers.filter((s) => this.byName.has(s.customer) && s.revenue_effect_per_year < 0);
+    }
+    const radarAtRisk = -radarDown.reduce((s, r) => s + r.quarter, 0);
     const data = {
       as_of: this.labels[n - 1], basis: "last 3 months vs. the same 3 months a year earlier, per invoice week",
       accounts_flagged: risks.length, annualised_revenue_at_risk: Math.round(atRisk),
       at_risk: risks.slice(0, limit).map((r) => ({ customer: r.c.name, signal: r.signal, last3_revenue_yoy: r.g, annualised_revenue_at_risk: Math.round(r.annual), rate_change_yoy: r.yChange })),
       growing_fast: wins.slice(0, limit).map((r) => ({ customer: r.c.name, last3_revenue_yoy: r.g, quarterly_gain: Math.round(r.gain) })),
       new_accounts_last12: newAccts.map((x) => ({ customer: x.c.name, last3_revenue: Math.round(x.l3) })),
+      ...(R ? {
+        radar_model: "Radar v3: predicted pieces per day over the next 3 months vs the same months last year, one LightGBM model across all customers, reasons from SHAP. 'high' confidence = the P10–P90 band doesn't cross zero.",
+        radar_predicted_decline: radarDown.slice(0, limit).map((r) => ({ customer: r.customer, pieces_per_day_change: r.change_ppd, change_pct: r.change_pct / 100, revenue_at_risk_next_quarter: Math.round(-r.quarter), why: r.reasons })),
+        radar_predicted_decline_total_next_quarter: Math.round(radarAtRisk),
+        radar_predicted_growth: radarUp.slice(0, limit).map((r) => ({ customer: r.customer, pieces_per_day_change: r.change_ppd, change_pct: r.change_pct / 100, revenue_gain_next_quarter: Math.round(r.quarter), why: r.reasons })),
+        leaving_service_level_1: switchers.slice(0, limit).map((s) => ({ customer: s.customer, level1_share_before: s.l1_share_before, level1_share_now: s.l1_share_now, revenue_effect_per_year: s.revenue_effect_per_year })),
+      } : {}),
     };
+    const radarCharts = R ? [
+      { type: "stats", items: [
+        { label: "Predicted to decline", value: radarDown.length, format: "int", hint: "Radar v3 · next 3 months" },
+        { label: "Revenue at risk", value: radarAtRisk, format: "money", hint: "next quarter, predicted" },
+        { label: "Predicted to grow", value: radarUp.length, format: "int", hint: "Radar v3 · next 3 months" },
+        { label: "Leaving level 1", value: switchers.length, format: "int", hint: `${f.money(-switchers.reduce((s, x) => s + x.revenue_effect_per_year, 0))} a year` },
+      ] },
+      { type: "list", radar: true, title: "Predicted to decline", subtitle: "Radar v3 · next 3 months vs same months last year · revenue at risk next quarter", format: "money", rows: radarDown.slice(0, limit).map((r) => ({ label: r.customer, sub: `${f.pct(r.change_pct / 100, 0)} pieces/day · ${r.reasons.replace(/^.*next months: /, "")}`, value: -r.quarter, ask: `Tell me about ${r.customer}` })) },
+      ...(radarUp.length ? [{ type: "list", title: "Predicted to grow", subtitle: "Radar v3 · next 3 months · revenue gain next quarter", format: "money", rows: radarUp.slice(0, 5).map((r) => ({ label: r.customer, sub: r.ppd_last_year >= 20 ? `${f.pct(r.change_pct / 100, 0)} pieces/day` : `new volume · ${f.int(r.ppd_next_3m)} pieces/day`, value: r.quarter, ask: `Tell me about ${r.customer}` })) }] : []),
+      ...(switchers.length ? [{ type: "list", title: "Moving volume out of level 1", subtitle: "Share of pieces in level 1, last 3 months vs the 12 before · revenue effect a year", format: "money", rows: switchers.slice(0, 5).map((s) => ({ label: s.customer, sub: `${f.share(s.l1_share_before, 0)} → ${f.share(s.l1_share_now, 0)} in level 1`, value: s.revenue_effect_per_year, ask: `Tell me about ${s.customer}` })) }] : []),
+    ] : [];
     const charts = [
+      ...radarCharts,
       { type: "stats", items: [
         { label: "Accounts flagged", value: risks.length, format: "int" },
         { label: "Revenue at risk", value: atRisk, format: "money", hint: "annualised" },
@@ -656,6 +765,15 @@ export class Analyst {
       ...(wins.length ? [{ type: "list", title: "Growing fast", subtitle: "Last 3 months vs. a year ago", format: "money", rows: wins.slice(0, 5).map((r) => ({ label: r.c.name, sub: f.pct(r.g), value: r.gain * 4, ask: `Tell me about ${r.c.name}` })) }] : []),
     ];
     const narrative = [
+      ...(R ? [
+        radarDown.length ? `**Radar v3 predicts ${radarDown.length} accounts will ship less** over the next 3 months than a year earlier, about **${f.money(radarAtRisk)}** of revenue next quarter.` : "**Radar v3 predicts no significant declines** in the next 3 months.",
+        "",
+        ...radarDown.slice(0, 4).map((r) => `- **${r.customer}**: ${f.pct(r.change_pct / 100, 0)} pieces/day, ~${f.money(-r.quarter)} next quarter. ${r.reasons.replace(/^.*next months: /, "Drivers: ")}.`),
+        radarUp.length ? `\n**Predicted to grow:** ${radarUp.slice(0, 4).map((r) => `${r.customer} (${r.ppd_last_year >= 20 ? f.pct(r.change_pct / 100, 0) : "new volume"})`).join(", ")}.` : "",
+        switchers.length ? `**Moving out of level 1:** ${switchers.slice(0, 3).map((s) => s.customer).join(", ")} (${f.money(-switchers.reduce((s, x) => s + x.revenue_effect_per_year, 0))} a year in total).` : "",
+        "",
+        "**Already visible in the data:**",
+      ] : []),
       risks.length ? `**${risks.length} accounts** show warning signs, worth about **${f.money(atRisk)} a year** in revenue (${f.share(atRisk / total12, 1)} of the total).` : "**No accounts are flashing red** right now.",
       "",
       ...risks.slice(0, 5).map((r) => `- **${r.c.name}**: ${r.signal}${r.g != null ? ` (${f.pct(r.g)} last 3 months)` : ""}, ~${f.money(r.annual)} a year`),
@@ -711,7 +829,7 @@ export class Analyst {
 
   home() {
     const ov = this.overview({ period: "last12" });
-    const fcR = this.forecastMetric(this.totalR, 6);
+    const fcR = this.fcFor("revenue", {}, this.totalR, 6);
     const p = this.period("last12");
     const top = this.accountRows(p).sort((a, b) => b.rev - a.rev).slice(0, 6);
     const risk = this.risk_scan({ limit: 6 });
@@ -719,9 +837,9 @@ export class Analyst {
       period: p.range,
       asOf: this.labels[this.nM - 1],
       stats: ov.charts[0],
-      revenue: this.lineChart({ title: "Revenue", subtitle: "Monthly · next 6 months forecast", series: [{ name: "Revenue", values: this.totalR }], fc: fcR, months: this.nM }),
+      revenue: this.lineChart({ title: "Revenue", subtitle: fcR.radar ? "Monthly · next 6 months Radar v3 forecast" : "Monthly · next 6 months forecast", series: [{ name: "Revenue", values: this.totalR }], fc: fcR, months: this.nM }),
       top: { type: "list", title: "Largest accounts", subtitle: "Revenue, last 12 months", format: "money", rows: top.map((r) => ({ label: r.c.name, sub: r.growth != null ? f.pct(r.growth) : "new", value: r.rev, ask: `Tell me about ${r.c.name}` })) },
-      attention: risk.charts.find((c) => c.title === "Needs attention"),
+      attention: risk.charts.find((c) => c.radar) ?? risk.charts.find((c) => c.title === "Needs attention"),
     };
   }
 

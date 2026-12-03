@@ -17,6 +17,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(root, "public");
 const VAULT_FILE = path.join(root, "vault", "volume.vault");
 const AUDIT_FILE = path.join(root, "vault", "audit.log");
+const RADAR_FILE = path.join(root, "vault", "radar.vault");
 const HOST = "127.0.0.1";
 const PORT = Number(process.env.PORT || 4317);
 const PRIVACY = (process.env.PRIVACY_MODE ?? "on") !== "off";
@@ -30,6 +31,12 @@ let analyst, privacy, vaultInfo, homeCache;
 function loadVault() {
   const { dataset, info } = readVault(VAULT_FILE, process.env.VAULT_PASSPHRASE);
   analyst = new Analyst(dataset, info);
+  if (fs.existsSync(RADAR_FILE)) {
+    try {
+      const r = analyst.attachRadar(readVault(RADAR_FILE, process.env.VAULT_PASSPHRASE).dataset);
+      console.log(r.ok ? "Forecast model: Radar v3 (vault/radar.vault)" : `Radar v3 not used (${r.why}); forecasting with Holt-Winters.`);
+    } catch (e) { console.error(`Radar v3 not loaded: ${e.message}`); }
+  } else console.log("Forecast model: Holt-Winters (run npm run radar to use Radar v3).");
   // Pseudonymised data (C-0001…) has nothing to mask; real names are masked before anything reaches OpenAI.
   privacy = new Privacy(analyst.customers, PRIVACY && !analyst.pseudonymised);
   homeCache = null;
@@ -97,6 +104,7 @@ function meta() {
       services: cov.services,
       invoiceWeekday: cov.invoiceWeekday,
       pseudonymised: analyst.pseudonymised,
+      forecastModel: analyst.radar ? "Radar v3 (LightGBM)" : "Holt-Winters ensemble",
       privacy: privacy.enabled,
       binding: `${HOST}:${PORT}`,
     },

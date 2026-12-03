@@ -4,7 +4,7 @@
 // month may be YYYY-MM, YYYY-MM-DD (rolled up to its month) or MM/DD/YYYY.
 // Credits (negative revenue) are kept as booked.
 
-function parseCSV(text) {
+export function parseCSV(text) {
   const rows = [];
   let row = [], field = "", q = false;
   for (let i = 0; i < text.length; i++) {
