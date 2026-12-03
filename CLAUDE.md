@@ -57,7 +57,7 @@ Real UPS data, monthly, **2024-01 to 2026-09**, about 125,000 accounts, already 
 - **Attribution is accounting, not causality.** Say "associated with", never "caused by".
 - **Never print or guess real account names.** `customer_map.csv` (C-id to real name) does not exist in this repo and must never be asked for, built or committed. Show `C-0007`, not a name.
 - **Do not add raw files, transcripts, recordings, screenshots, `.xlsx`, `.pdf` or decks to the repo.** The only data in git is `team-data/` and `data/` (`raw.xlsx`, `clean/`); never add more. The repo is **private**: do not make it public, do not paste data into chats, issues, artifacts or other services.
-- **Do not create pull requests.** Work and push on the branch `claude/gracious-cannon-6tw8np` (the leader will tell you if your team has its own branch). Pull before you push: `git pull --rebase`.
+- **Do not create pull requests.** Work on your **team branch** `team-t1`, `team-t2` or `team-t3` (create it once: `git switch -c team-tN`) and push only there: `git add teams/tN`, `git commit`, `git push -u origin team-tN`. Never `git add -A`, never force-push, never push to another team's branch or to `claude/gracious-cannon-6tw8np` (leader only). Get leader updates with `git fetch origin claude/gracious-cannon-6tw8np` then `git merge origin/claude/gracious-cannon-6tw8np`. Full guide, including no-Git and web routes: `docs/13-connect-claude-and-upload.md`. Also write `teams/tN/RESULT.md` (template in that guide).
 - **Edit only your own folder** (`teams/tN/`). Never edit `starter/` (copy the module into your folder and change it there). `models/`, `insights/`, `app/`, `pitch/`, `STATUS.md`, `TEAM.md` and `docs/` belong to the leader.
 - Commit messages end with:
   ```
@@ -96,6 +96,7 @@ The user runs Windows/PowerShell: give PowerShell-friendly commands when you giv
 | `docs/10` | the "Watchtower" product idea |
 | `docs/11` | the 3-team bake-off and how each part is judged |
 | `docs/12` | the clean data, rules, caveats |
+| `docs/13` | connect your Claude to GitHub, push your work, `RESULT.md` template |
 | `starter/` | the tested shared engine (`run_all.py`, `customer_forecast.py`, `customer_analysis.py`, `customer_briefs.py`, `holdout.py`, `calendar_days.py`, `clean_data.py`) |
 | `prototype/` | a clickable design target (built on SIMULATED data) |
 | `teams/_template/run.py` | the working starting point for a team |

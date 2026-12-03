@@ -45,10 +45,10 @@ Who is in which group: [TEAM.md](TEAM.md). Full plan and timeline: [docs/09-acti
 
 ## 6. The daily loop (details in [GIT-CHEATSHEET.md](GIT-CHEATSHEET.md))
 ```bash
-git pull --rebase                 # get everyone's latest
+git fetch origin claude/gracious-cannon-6tw8np && git merge origin/claude/gracious-cannon-6tw8np   # leader's latest (once on your team branch: git switch -c team-tN)
 # ... work ONLY in your folder ...
-git add -A && git commit -m "A: short message"
-git pull --rebase && git push
+git add teams/tN && git commit -m "TN: short message"      # only YOUR folder, never git add -A
+git push -u origin team-tN                                   # your team branch; full guide: docs/13-connect-claude-and-upload.md
 ```
 
 ## Team rules

@@ -79,8 +79,8 @@ python starter/holdout.py score outputs/tN_self/forecast.csv --holdout outputs/s
 
 Stuck more than 10 minutes: tell your captain. A data problem you found helps everyone: tell the leader at once.
 
-## 7. Using Git (optional) and where things are
-If you use Git: [GETTING-STARTED.md](GETTING-STARTED.md), [GIT-CHEATSHEET.md](GIT-CHEATSHEET.md). Branch `claude/gracious-cannon-6tw8np`. **Never** add raw files, screenshots, transcripts or decks to the repo.
+## 7. Connect your Claude, upload your work, where things are
+**How to connect your Claude to the GitHub repo and upload your result (with and without Git): [docs/13-connect-claude-and-upload.md](docs/13-connect-claude-and-upload.md).** Short version: accept the GitHub invite, `git clone -b claude/gracious-cannon-6tw8np https://github.com/andrecrebelo1/Ups.git`, `cd Ups`, run `claude`, then push only your folder to your team branch `team-tN`. Other docs: [GETTING-STARTED.md](GETTING-STARTED.md), [GIT-CHEATSHEET.md](GIT-CHEATSHEET.md). **Never** add raw files, screenshots, transcripts or decks to the repo.
 
 | Path | What |
 |---|---|

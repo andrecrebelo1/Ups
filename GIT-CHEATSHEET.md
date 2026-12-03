@@ -6,8 +6,8 @@ You only need **four commands**. Do them in this order, every time you want to s
 |---|---|---|
 | 1. Get the latest | `git pull --rebase` | Downloads everyone else's work and puts yours on top |
 | 2. Check what you changed | `git status` | Lists changed files (should be only in **your** folder) |
-| 3. Save a snapshot | `git add -A` then `git commit -m "A: what I did"` | Start the message with your group letter |
-| 4. Share it | `git pull --rebase` then `git push` | Uploads your snapshot |
+| 3. Save a snapshot | `git add teams/tN` (your folder only) then `git commit -m "A: what I did"` | Start the message with your group letter |
+| 4. Share it | `git push -u origin team-tN` | Uploads your snapshot |
 
 ## If something goes wrong
 

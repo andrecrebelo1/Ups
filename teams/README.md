@@ -11,7 +11,7 @@ Three teams, three folders. **Only edit your own folder.** Plan and rules: [docs
 
 ## Quick start (everyone)
 ```bash
-git pull --rebase
+git switch -c team-tN          # once: your team branch (team-t1, team-t2 or team-t3)
 python teams/tN/run.py team-data/cube.csv outputs/tN    # REAL cleaned data (history to 2026-06); replace N with 1, 2 or 3
 # no data? python starter/synth_customers.py  -> SIMULATED cube in data/cube.csv
 ```
@@ -22,5 +22,5 @@ Then improve **your** `teams/tN/` (copy modules from `starter/` into it; never e
 
 ## Rules
 - No raw files and no other real data in git: the ONLY data in git is `team-data/` (private repo). `data/` and `outputs/` are git-ignored. Read your `teams/tN/CLAUDE.md`.
-- Commit small and often: `git add -A && git commit -m "T2: what I did"`, then `git pull --rebase && git push`.
+- Commit small and often: `git add teams/tN && git commit -m "T2: what I did"`, then `git push -u origin team-tN` (your team branch). Guide: [docs/13](../docs/13-connect-claude-and-upload.md).
 - Blocked more than 10 minutes? Tell your captain.
