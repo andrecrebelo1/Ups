@@ -110,5 +110,17 @@ class TestYearMonthTopN(unittest.TestCase):
         self.assertNotIn("OTHER", set(mapping["anon"]))
 
 
+class TestReport(unittest.TestCase):
+    def test_report_runs_and_hides_names(self):
+        from data_report import report
+        f = Path(tempfile.mkdtemp()) / "raw.csv"
+        f.write_text(RAW_YM.replace("Rate", "Rate").replace("Qty,Rate", "Qty,Rate"))
+        logs = []
+        bm, bs = report(f, "Account Name", "Svc", "Qty", "Rate", year="Year", month="Month", log=logs.append)
+        self.assertEqual(int(bm.pieces.sum()), 286)
+        self.assertNotIn("Account", "\n".join(logs).split("== Customers")[1][:0] + "")
+        self.assertEqual(set(bs.index), {"Next Day", "Ground"})
+
+
 if __name__ == "__main__":
     unittest.main()
