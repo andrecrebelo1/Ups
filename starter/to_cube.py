@@ -46,17 +46,29 @@ def _frames(path: Path, cols: list[str], sep, encoding, chunksize):
         yield from pd.read_csv(path, sep=sep, encoding=encoding, usecols=cols, dtype=str, chunksize=chunksize, low_memory=False)
 
 
-def build_cube(path, date, customer, level, pieces, revenue, sep=",", encoding="utf-8", decimal=".", thousands=None, dayfirst=False,
-               level_map=None, anonymize=True, drop_last_month=False, chunksize=500_000, log=print):
+def build_cube(path, date=None, customer=None, level=None, pieces=None, revenue=None, sep=",", encoding="utf-8", decimal=".", thousands=None,
+               dayfirst=False, level_map=None, anonymize=True, drop_last_month=False, chunksize=500_000, log=print,
+               year=None, month=None, top=None, revenue_is_rate=False):
+    """date OR (year AND month) gives the month. top=N keeps the N largest customers and groups the rest as OTHER.
+    revenue_is_rate=True means the revenue column is a rate per piece, so revenue = rate x pieces."""
     path = Path(path)
-    cols = [date, customer, level, pieces, revenue]
+    if not date and not (year and month):
+        raise SystemExit("Give --date, or --year and --month.")
+    date_cols = [date] if date else [year, month]
+    cols = date_cols + [customer, level, pieces, revenue]
     parts, stats = [], {"rows": 0, "bad_date": 0, "bad_level": 0, "bad_num": 0}
     bad_levels: dict[str, int] = {}
     for df in _frames(path, cols, sep, encoding, chunksize):
         stats["rows"] += len(df)
-        d = pd.to_datetime(df[date], errors="coerce", dayfirst=dayfirst)
+        if date:
+            d = pd.to_datetime(df[date], errors="coerce", dayfirst=dayfirst)
+        else:
+            d = pd.to_datetime(pd.DataFrame({"year": pd.to_numeric(df[year], errors="coerce"), "month": pd.to_numeric(df[month], errors="coerce"),
+                                             "day": 1}), errors="coerce")
         lv = _levels(df[level], level_map)
         pc, rv = _num(df[pieces], decimal, thousands), _num(df[revenue], decimal, thousands)
+        if revenue_is_rate:
+            rv = rv * pc
         bad_date, bad_level, bad_num = d.isna(), ~lv.isin([1, 2, 3]), pc.isna() | rv.isna()
         stats["bad_date"] += int(bad_date.sum()); stats["bad_level"] += int(bad_level.sum()); stats["bad_num"] += int(bad_num.sum())
         for v, n in df.loc[bad_level & ~bad_date, level].astype(str).value_counts().head(8).items():
@@ -68,6 +80,9 @@ def build_cube(path, date, customer, level, pieces, revenue, sep=",", encoding="
         parts.append(g)
     if not parts:
         raise SystemExit("No rows were read. Check --sep and --encoding.")
+    if stats["rows"] >= 1_040_000 and path.suffix.lower() in (".xlsx", ".xls"):
+        log("  WARNING: this Excel file has about 1,048,576 rows, which is Excel's maximum. Rows beyond that limit may have been cut off when the "
+            "file was made: check that the last months are complete.")
     cube = pd.concat(parts).groupby(["month", "customer", "service_level"], as_index=False)[["pieces", "revenue"]].sum()
     log(f"\nRead {stats['rows']:,} rows. Dropped: {stats['bad_date']:,} with an unreadable date, {stats['bad_level']:,} with a service level "
         f"that is not 1/2/3, {stats['bad_num']:,} with unreadable numbers.")
@@ -93,12 +108,22 @@ def build_cube(path, date, customer, level, pieces, revenue, sep=",", encoding="
         cube = cube[cube["month"] < cube["month"].max()]
         log(f"  Dropped the last month. Data now ends {cube['month'].max():%Y-%m}.")
 
+    n_customers = cube["customer"].nunique()
+    if top and n_customers > top:
+        big = cube.groupby("customer")["pieces"].sum().nlargest(top)
+        share = big.sum() / cube["pieces"].sum() * 100
+        cube["customer"] = cube["customer"].where(cube["customer"].isin(big.index), "OTHER")
+        cube = cube.groupby(["month", "customer", "service_level"], as_index=False)[["pieces", "revenue"]].sum()
+        log(f"  Kept the {top:,} largest of {n_customers:,} customers ({share:.0f}% of all pieces). The other {n_customers - top:,} are grouped as OTHER.")
+
     mapping = None
     if anonymize:
-        order = cube.groupby("customer")["pieces"].sum().sort_values(ascending=False).index
+        order = cube.loc[cube["customer"] != "OTHER"].groupby("customer")["pieces"].sum().sort_values(ascending=False).index
         w = max(3, len(str(len(order))))
         mapping = pd.DataFrame({"customer": order, "anon": [f"C-{i + 1:0{w}d}" for i in range(len(order))]})
-        cube = cube.merge(mapping, on="customer").drop(columns="customer").rename(columns={"anon": "customer"})
+        cube = cube.merge(mapping, on="customer", how="left")
+        cube["customer"] = cube["anon"].fillna("OTHER")
+        cube = cube.drop(columns="anon")
     cube = cube[["month", "customer", "service_level", "pieces", "revenue"]].sort_values(["month", "customer", "service_level"]).reset_index(drop=True)
     return cube, mapping
 
@@ -113,8 +138,13 @@ def summary(cube: pd.DataFrame, log=print):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path", type=Path)
-    for a in ("date", "customer", "level", "pieces", "revenue"):
+    for a in ("customer", "level", "pieces", "revenue"):
         ap.add_argument(f"--{a}", required=True, help=f"name of the {a} column")
+    ap.add_argument("--date", default=None, help="name of the date column (or use --year and --month)")
+    ap.add_argument("--year", default=None, help="name of a year column")
+    ap.add_argument("--month", default=None, help="name of a month (1-12) column")
+    ap.add_argument("--top", type=int, default=None, help="keep the N largest customers, group the rest as OTHER (recommended with 1,000s of customers)")
+    ap.add_argument("--revenue-is-rate", action="store_true", help="revenue column is a rate per piece: revenue = rate x pieces")
     ap.add_argument("--sep", default=",")
     ap.add_argument("--encoding", default="utf-8")
     ap.add_argument("--decimal", default=".")
@@ -130,7 +160,8 @@ if __name__ == "__main__":
     lmap = dict(kv.split("=", 1) for kv in a.level_map.split(",")) if a.level_map else None
     lmap = {k.strip(): int(v) for k, v in lmap.items()} if lmap else None
     cube, mapping = build_cube(a.path, a.date, a.customer, a.level, a.pieces, a.revenue, a.sep, a.encoding, a.decimal, a.thousands, a.dayfirst,
-                               lmap, not a.no_anonymize, a.drop_last_month)
+                               lmap, not a.no_anonymize, a.drop_last_month, year=a.year, month=a.month, top=a.top,
+                               revenue_is_rate=a.revenue_is_rate)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     cube.to_csv(a.out, index=False)
     summary(cube)

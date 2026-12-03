@@ -37,7 +37,7 @@ Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted
 
 ## Open questions (answers go here)
 1. Data: granularity (daily/monthly), months, anonymised?, meaning of levels 1/2/3, revenue definition → _unanswered_
-2. Accuracy target and "worth watching" threshold → _unanswered_
+2. Accuracy target and "worth watching" threshold → **partly answered:** today's human forecasting is about **3-5% error** (relayed by the leader). **Not yet known:** at which level (total? per customer?), which horizon (next month? full year?), which metric (WAPE, MAPE, bias). "Worth watching" threshold still unanswered. Do NOT compare our 15% per-customer error to this 3-5% until the level is confirmed.
 3. How a service switch shows in their data → _unanswered_
 
 ## Watch-outs

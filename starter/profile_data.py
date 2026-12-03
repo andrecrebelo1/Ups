@@ -17,12 +17,14 @@ from pathlib import Path
 
 import pandas as pd
 
+# Order matters: the first role whose pattern matches wins.
 ROLES = {
-    "date": r"date|month|period|day|datum|maand|dt\b",
-    "customer": r"customer|client|account|acct|shipper|klant|debtor|company|bill",
-    "level": r"service|level|priority|product|tier|class|svc|sl\b",
-    "pieces": r"piece|pcs|package|parcel|pkg|volume|qty|quantity|count|units|stuks|colli|shipments",
-    "revenue": r"revenue|rev\b|amount|charge|price|sales|turnover|omzet|eur|usd|income|billing",
+    "year": r"^year$|^jaar$|^yr$",
+    "date": r"date|month|period|datum|maand|^day$",
+    "customer": r"customer|client|account|acct|shipper|klant|debtor|company",
+    "level": r"serv|commit|level|priority|tier|svc|\bsl\b",
+    "pieces": r"piece|pcs|quantity|qty|count|units|stuks|colli|shipments|parcel|volume",
+    "revenue": r"revenue|\brev\b|amount|charge|price|sales|turnover|omzet|income|billing|rpp|eur|usd|jpy|cny|[¥€$£]",
 }
 EURO_NUM = re.compile(r"^-?\d{1,3}(\.\d{3})*,\d+$|^-?\d+,\d+$")
 
@@ -79,25 +81,73 @@ def profile(path: Path, sep=",", encoding="utf-8", nrows=200_000):
                     flags["euro"] = True
                     info = "numbers stored as text with decimal comma (European format)"
         if not info and pd.api.types.is_numeric_dtype(s):
-            info = f"min {s.min():,.2f}  max {s.max():,.2f}"
+            info = (f"values: {[x.item() if hasattr(x, 'item') else x for x in sorted(s.dropna().unique())[:12]]}" if 0 < nun <= 12 else f"min {s.min():,.2f}  max {s.max():,.2f}")
         elif not info:
-            short = s.dropna().astype(str).str.len().max() <= 8 if nun else False
-            show = nun <= 30 and (role == "level" or short) and role != "customer"
-            info = "values: " + ", ".join(map(str, sorted(s.dropna().unique(), key=str)[:12])) if show else "<masked text>"
+            show = 0 < nun <= 30 and role != "customer"
+            info = "values: " + ", ".join(map(str, sorted(s.dropna().unique(), key=str)[:30])) if show else "<masked text>"
         rows.append({"column": c, "type": str(s.dtype), "empty%": round(s.isna().mean() * 100, 1), "distinct": nun, "role guess": role, "info": info})
     out = pd.DataFrame(rows)
     pd.set_option("display.width", 220, "display.max_colwidth", 90)
     print(out.to_string(index=False))
+    extras(df, out, flags)
     return out, flags
 
+
+
+def _to_num(s: pd.Series) -> pd.Series:
+    if pd.api.types.is_numeric_dtype(s):
+        return s.astype(float)
+    t = s.astype(str).str.strip()
+    if t.head(2000).map(lambda v: bool(EURO_NUM.match(v))).mean() > 0.5:
+        t = t.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+    return pd.to_numeric(t, errors="coerce")
+
+
+def extras(df: pd.DataFrame, out: pd.DataFrame, flags: dict):
+    """Checks that decide how the file must be read. Shows no customer names."""
+    col = lambda role: next((r["column"] for _, r in out.iterrows() if r["role guess"] == role), None)  # noqa: E731
+    yc, dc, lc, pc, rc, cc = col("year"), col("date"), col("level"), col("pieces"), col("revenue"), col("customer")
+    print("\n--- Checks ---")
+    if yc and dc and pd.api.types.is_numeric_dtype(df[dc]) and df[dc].dropna().between(1, 12).all():
+        flags["year_month"] = (yc, dc)
+        ym = df.groupby([yc, dc]).size()
+        print(f"Dates are split into a Year column ('{yc}') and a Month column ('{dc}') -> the data is MONTHLY.")
+        print(f"Months in this sample: {', '.join(f'{int(a)}-{int(b):02d}' for a, b in ym.index)}  (rows per month: {int(ym.min()):,} to {int(ym.max()):,})")
+        print("  The sample is only the FIRST rows of the file. If the file is sorted by date it covers the early months only.")
+    if cc:
+        print(f"Customers in this sample: {df[cc].nunique():,}. A cube with this many customers is huge: use to_cube --top N (the long tail is grouped as OTHER).")
+    if pc:
+        q = _to_num(df[pc])
+        print(f"Quantity column '{pc}': {int((q < 0).sum()):,} rows are negative (credits/returns), {int((q == 0).sum()):,} are zero.")
+    if lc:
+        vc = df.groupby(lc)[pc].sum() if pc else df[lc].value_counts()
+        vc = _to_num(vc) if pc else vc
+        vc = vc.sort_values(ascending=False)
+        print(f"\nService column '{lc}': {len(vc)} distinct values (these are NOT 1/2/3, they need a mapping). Share of {'quantity' if pc else 'rows'} in the sample:")
+        for v, n in vc.items():
+            print(f"   {n / vc.sum() * 100:5.1f}%  {v}")
+    if pc and rc:
+        q, r = _to_num(df[pc]), _to_num(df[rc])
+        ok = (q > 0) & r.notna()
+        if ok.sum() > 10:
+            corr = float(q[ok].corr(r[ok]))
+            ratio = float((r[ok] / q[ok]).median())
+            kind = ("looks like TOTAL revenue for the row (it grows with quantity)" if corr > 0.5
+                    else "looks like a RATE per piece (it does not grow with quantity)")
+            print(f"\nRevenue column '{rc}' vs quantity '{pc}': correlation {corr:.2f}, median revenue/quantity {ratio:.2f} -> {kind}.")
+            print("  Confirm with UPS before using revenue numbers. If it is a rate, revenue = rate x quantity (use --revenue-is-rate).")
 
 def suggest(path: Path, out: pd.DataFrame, flags: dict, sep, encoding):
     pick = lambda role: next((r["column"] for _, r in out.iterrows() if r["role guess"] == role), "<COLUMN>")  # noqa: E731
     extra = (f' --sep "{sep}"' if sep != "," else "") + (f" --encoding {encoding}" if encoding != "utf-8" else "")
     extra += ' --decimal "," --thousands "."' if flags["euro"] else ""
     extra += " --dayfirst" if flags["dayfirst"] else ""
+    if int(out.loc[out["role guess"] == "customer", "distinct"].max() or 0) > 2000:
+        extra += " --top 1000"
     print("\nNext step (CHECK the column names, then run):")
-    print(f'  python starter/to_cube.py "{path}" --date "{pick("date")}" --customer "{pick("customer")}" --level "{pick("level")}" '
+    ym = flags.get("year_month")
+    datearg = f'--year "{ym[0]}" --month "{ym[1]}"' if ym else f'--date "{pick("date")}"'
+    print(f'  python starter/to_cube.py "{path}" {datearg} --customer "{pick("customer")}" --level "{pick("level")}" '
           f'--pieces "{pick("pieces")}" --revenue "{pick("revenue")}"{extra}')
     print('Add --level-map "A=1,B=2,C=3" if the service levels are not 1/2/3.')
 
