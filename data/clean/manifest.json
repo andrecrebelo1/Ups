@@ -1,0 +1,81 @@
+{
+  "params": {
+    "top": 1000,
+    "recent_top": 500,
+    "level_map": {
+      "SL01": 1,
+      "SL02": 3,
+      "SL03": 1,
+      "SL04": 1,
+      "SL05": 2,
+      "SL06": 3,
+      "SL07": 3,
+      "SL08": 2,
+      "SL09": 1,
+      "SL10": 2,
+      "SL11": 3,
+      "SL12": 3,
+      "SL13": 3,
+      "SL14": 2,
+      "SL15": 1,
+      "SL16": 1,
+      "SL17": 2,
+      "SL18": 3,
+      "SL19": 1,
+      "SL20": 1,
+      "SL21": 2
+    },
+    "level_map_is_proxy": true,
+    "partial_share": 0.7,
+    "spike_min": 50000,
+    "spike_factor": 10,
+    "spike_window": 6,
+    "rate_reversal": -5000,
+    "reversal_revenue": -1000000
+  },
+  "effects": {
+    "rows_in": 1203119,
+    "unreadable_rows_dropped": 0,
+    "partial_month": {
+      "month": "2026-10",
+      "rows": 18670,
+      "rows_typical": 36317.0,
+      "pieces": 1138534.0
+    },
+    "spikes": {
+      "rows": 1,
+      "pieces_removed": 464870.0,
+      "candidates_checked": 227
+    },
+    "reversal_rows": {
+      "rows": 1,
+      "revenue_removed": -6254197.88999989
+    },
+    "rate_rows_kept_as_given": {
+      "rate_zero": 1915,
+      "rate_negative_not_reversal": 1948,
+      "rate_above_5000": 874
+    },
+    "rows_out": 1184449,
+    "pieces_out": 162395923.0,
+    "revenue_out": 3013343131.007947
+  },
+  "rows": {
+    "cube.csv": 73431,
+    "cube_codes.csv": 155843,
+    "totals_monthly.csv": 33,
+    "customer_map.csv": 1000
+  },
+  "months": [
+    "2024-01",
+    "2026-09"
+  ],
+  "kept_accounts": 1000,
+  "kept_pieces_pct": 89.99,
+  "kept_revenue_pct": 78.8,
+  "sha256": {
+    "cube.csv": "cf99956b54499f0afbba411869e8c03d63e99662e79be49385ddf60e28c3c5a5",
+    "cube_codes.csv": "357509e4da71be1010bae7f68ce0e0dfa992939dd7ebc669c1faf61b0fbb5270",
+    "totals_monthly.csv": "168481f3f22659b72912335708f3a3f775a12c343f11f5ee4bad23fd4e0b8554"
+  }
+}

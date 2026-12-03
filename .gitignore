@@ -32,6 +32,13 @@ raw/
 # customer_map.csv (C-id -> real account name) and holdout_secret.csv must NEVER be added. starter/make_team_pack.py builds this folder.
 !team-data/
 !team-data/*.csv
+# EXCEPTION 2 (leader decision, private repo): the RAW Excel file and the FULL cleaned files (to 2026-09) live in data/ in git.
+# data/data.csv (142 MB, above GitHub's 100 MB limit) is NOT in git: rebuild it with  python starter/xlsx_to_csv.py data/raw.xlsx
+!data/raw.xlsx
+!data/clean/
+!data/clean/*.csv
+!data/clean/*.json
+!data/clean/*.txt
 customer_map*
 holdout_secret*
 train_cube*

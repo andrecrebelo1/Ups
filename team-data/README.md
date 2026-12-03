@@ -13,13 +13,13 @@ Read first: [../CLAUDE.md](../CLAUDE.md) and [../docs/12-clean-data.md](../docs/
 | `cleaning_report.txt` | each cleaning rule and its effect |
 | `PACK.json` | history window and sha256 of every file |
 
-**History stops at 2026-06 on purpose.** The last 3 months are hidden for the blind scoring of the three teams. Full data goes to 2026-09 and stays with the leader.
+**History stops at 2026-06 on purpose**: it is the training window for the bake-off. The full data (to 2026-09) is also in git under `../data/clean/`, so the scoring is an **honour system**: build your forecast from this folder only.
 
 Check your copy is intact: compare the sha256 in `PACK.json`.
 ```bash
 python -c "import hashlib,json;p=json.load(open('team-data/PACK.json'))['files'];print({n:hashlib.sha256(open('team-data/'+n,'rb').read()).hexdigest()==v['sha256'] for n,v in p.items()})"
 ```
 
-Never here, never in git: `customer_map.csv` (key to real account names), the hidden months.
+Never in git: `customer_map.csv` (key to real account names).
 
 Rebuilt by the leader with `python starter/make_team_pack.py`.

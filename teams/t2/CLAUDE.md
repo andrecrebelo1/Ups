@@ -8,13 +8,13 @@ A **global ML model** across all customers x service levels (LightGBM, optionall
 ## Your files
 Edit only `teams/t2/`. Start: `python teams/t2/run.py team-data/cube.csv outputs/t2` (works, shared baseline). Keep the contract outputs identical. **Smoke-test `pip install lightgbm` in the first 10 minutes**; if it fails, switch to improving a statistical model with shrinkage and tell your captain. Installs are untested here.
 
-## Self-test (you cannot see the hidden months, so make your own)
+## Self-test (the official months are Jul to Sep 2026: do not use them for your model; make your own hold-out)
 ```bash
 python starter/holdout.py make team-data/cube.csv --months 3 --out-dir outputs/selftest       # hides Apr to Jun 2026 for YOUR test only
 python teams/t2/run.py outputs/selftest/train_cube.csv outputs/t2_self
 python starter/holdout.py score outputs/t2_self/forecast.csv --holdout outputs/selftest/holdout_secret.csv --train outputs/selftest/train_cube.csv
 ```
-Never use `--out-dir data`. The official test hides Jul to Sep 2026.
+Never use `--out-dir data`. The official test is Jul to Sep 2026: your model must not have seen it (they are in `data/clean/`; do not use them).
 
 ## The facts that decide whether ML works here (REAL data)
 - Only **30 months** of history (2024-01 to 2026-06). Seasonality has **at most 2 full cycles**. Many sparse series. ML overfits easily: **shrink toward the baseline**.

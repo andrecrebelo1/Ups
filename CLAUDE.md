@@ -36,7 +36,11 @@ Real UPS data, monthly, **2024-01 to 2026-09**, about 125,000 accounts, already 
 | `calendar.csv` | working days per month (including 2027) |
 | `PACK.json`, `cleaning_report.txt` | checksums, every cleaning rule and its effect |
 
-**The history stops at 2026-06 on purpose**: the last 3 months (Jul to Sep 2026) are hidden for the blind scoring. Do not try to get them. Everything else is in place.
+**`team-data/` stops at 2026-06 on purpose**: it is the training window of the bake-off (the scored months are Jul to Sep 2026).
+
+**Also in git (leader decision, private repo):** `data/raw.xlsx` (the UPS Excel file, pseudonymised) and `data/clean/` (the full cleaned files to 2026-09; same format). `data/data.csv` (142 MB) is not in git: `python starter/xlsx_to_csv.py data/raw.xlsx` rebuilds it.
+
+**HONOUR RULE for the bake-off:** the full data (to 2026-09) and the raw Excel are also in `data/` in this repo, so the Jul to Sep 2026 months are NOT hidden any more. **Your forecast must be built from `team-data/cube.csv` only** (history to 2026-06). Reading Jul to Sep 2026 from `data/` for your model voids your score and the leader will say so on stage. `data/clean/` is for exploration and for the final full-cube run after the checkpoint.
 
 ### Facts you must know (they change what you may claim)
 1. **Revenue = RPP x pieces.** RPP is a rate per piece. The currency is unconfirmed: write "currency units", not "$".
@@ -52,7 +56,7 @@ Real UPS data, monthly, **2024-01 to 2026-09**, about 125,000 accounts, already 
 - **Say SIMULATED or REAL on every number, chart and slide.** Never present simulated accuracy as UPS accuracy. Never invent UPS numbers.
 - **Attribution is accounting, not causality.** Say "associated with", never "caused by".
 - **Never print or guess real account names.** `customer_map.csv` (C-id to real name) does not exist in this repo and must never be asked for, built or committed. Show `C-0007`, not a name.
-- **Do not add raw files, transcripts, recordings, screenshots, `.xlsx`, `.pdf` or decks to the repo.** The only data allowed in git is `team-data/`. The repo is **private**: do not make it public, do not paste data into chats, issues, artifacts or other services.
+- **Do not add raw files, transcripts, recordings, screenshots, `.xlsx`, `.pdf` or decks to the repo.** The only data in git is `team-data/` and `data/` (`raw.xlsx`, `clean/`); never add more. The repo is **private**: do not make it public, do not paste data into chats, issues, artifacts or other services.
 - **Do not create pull requests.** Work and push on the branch `claude/gracious-cannon-6tw8np` (the leader will tell you if your team has its own branch). Pull before you push: `git pull --rebase`.
 - **Edit only your own folder** (`teams/tN/`). Never edit `starter/` (copy the module into your folder and change it there). `models/`, `insights/`, `app/`, `pitch/`, `STATUS.md`, `TEAM.md` and `docs/` belong to the leader.
 - Commit messages end with:
@@ -100,7 +104,7 @@ The user runs Windows/PowerShell: give PowerShell-friendly commands when you giv
 | When | What |
 |---|---|
 | now to 13:45 | build your bet on `team-data/cube.csv` |
-| **13:45** | **merge checkpoint**: the leader scores each team on the hidden months and watches each 90-second demo |
+| **13:45** | **merge checkpoint**: the leader scores each team on Jul to Sep 2026 (built from `team-data/` only) and watches each 90-second demo |
 | 13:45 to 14:10 | integrate the winners |
 | **14:10** | **freeze**: no new features |
 | 14:10 to 15:00 | rehearse; record a backup video |

@@ -1,7 +1,7 @@
 # 12 — The clean data: ONE version for every sub-team
 
 > **REAL data** (UPS file, pseudonymised, UPS confirmed it may be used and shared with the team). Built by `starter/clean_data.py`, checked by independent re-computation from the raw file.
-> **Team copy in git:** `team-data/` (private repo), history **cut at 2026-06** so the last 3 months stay hidden for the blind bake-off. The full files (to 2026-09), the raw file and `customer_map.csv` are NOT in git; the code that makes them is here, so anyone with the raw file can rebuild byte-identical copies.
+> **Team copy in git:** `team-data/` (private repo), history **cut at 2026-06** so the last 3 months stay hidden for the blind bake-off. The full files (to 2026-09) are in `data/clean/` and the raw Excel in `data/raw.xlsx` (both in git, private repo; `data/data.csv` is too big for GitHub, rebuild it with `xlsx_to_csv.py`). `customer_map.csv` is NOT in git; the code that makes them is here, so anyone with the raw file can rebuild byte-identical copies.
 > Nothing below is simulated. **What is our assumption** is marked **PROXY** or **INFERENCE**.
 
 ## 1. Use it in 30 seconds
