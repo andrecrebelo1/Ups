@@ -30,6 +30,8 @@ python teams/tN/run.py data/cube.csv outputs/tN     # your team's version (repla
 Then double-click **`prototype/index.html`** to see the clickable design target.
 When UPS gives the real file, put it in `data/` (it is **never** uploaded to Git) and run `python starter/run_all.py data/your_file.csv`.
 
+**Using the REAL data:** read [docs/12-clean-data.md](docs/12-clean-data.md). Put the shared `cube.csv` in `data/` and run `python starter/run_all.py`. Do not clean the raw file yourself.
+
 ## 5. Find your group
 
 | Group | Folder | What you build | Read |

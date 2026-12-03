@@ -18,6 +18,9 @@ Forecast **2027 per customer and service level (1/2/3)**; **who grows or decline
 - [x] **3-team bake-off:** `teams/` workspaces, `run.py` contract, `starter/holdout.py` blind hold-out scorer
 - [x] 39 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
 
+## REAL data is ready: read [docs/12-clean-data.md](docs/12-clean-data.md) first
+One cleaned version for everyone (`cube.csv`, `cube_codes.csv`, `totals_monthly.csv`, `calendar.csv`), shared on the private channel, rebuilt with `python starter/clean_data.py data/data.csv`. **Levels are a PROXY** (21 codes `SL01..SL21`, UPS has not mapped them). Data ends **2026-09** (Oct 2026 partial, dropped). Revenue = rate x pieces. **Our current engine loses to "same month last year" on real data** (total 10.5% vs 6.6%): retune before claiming anything. Realistic total-level error is about 3.6-5% with the day-count method; per customer 19-46%.
+
 ## Results so far (SIMULATED data: shows the machinery, not UPS accuracy)
 | | Model | Naive (same month last year) |
 |---|---|---|
@@ -36,7 +39,7 @@ Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted
 | Leader + volunteer | Shared cube and hold-out | in progress | `profile_data.py` then `to_cube.py` then `holdout.py make` |
 
 ## Open questions (answers go here)
-1. Data: granularity (daily/monthly), months, anonymised?, meaning of levels 1/2/3, revenue definition → _unanswered_
+1. Data: **monthly, Jan 2024 to Oct 2026 (Oct partial), pseudonymised** (from the file). Still unanswered: meaning of the 21 service codes vs levels 1/2/3, what the new format from Dec 2025 includes, currency. See docs/12 section 6
 2. Accuracy target and "worth watching" threshold → **partly answered:** today's human forecasting is about **3-5% error** (relayed by the leader). **Not yet known:** at which level (total? per customer?), which horizon (next month? full year?), which metric (WAPE, MAPE, bias). "Worth watching" threshold still unanswered. Do NOT compare our 15% per-customer error to this 3-5% until the level is confirmed.
 3. How a service switch shows in their data → _unanswered_
 
