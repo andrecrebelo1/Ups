@@ -14,7 +14,9 @@ Forecast **2027 per customer and service level (1/2/3)**; **who grows or decline
 - [x] **Customer engine** (`starter/`): simulated customers, absolute-pieces movers + percent trap, service-switch detection, exact revenue bridge (volume · switching · rate), top-down monthly forecast to Dec 2027, 12-month backtest, monthly correction loop, watchlist, department briefs with number check
 - [x] `python starter/run_all.py` writes `outputs/forecast.csv`, `accuracy.csv`, `signals.json`
 - [x] **Clickable prototype v2** (`prototype/index.html`), the design target for Dash. Opens with the idea in one sentence and has a built-in 6-step **demo guide** (Next button or arrow keys)
-- [x] 32 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
+- [x] **Local ingest tools:** `starter/profile_data.py` (inspect a raw file without exposing names) and `starter/to_cube.py` (chunked converter, anonymises customers)
+- [x] **3-team bake-off:** `teams/` workspaces, `run.py` contract, `starter/holdout.py` blind hold-out scorer
+- [x] 39 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
 
 ## Results so far (SIMULATED data: shows the machinery, not UPS accuracy)
 | | Model | Naive (same month last year) |
@@ -25,13 +27,13 @@ Forecast **2027 per customer and service level (1/2/3)**; **who grows or decline
 
 Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted stories (we planted them).
 
-## Group status (captains update this table via the leader)
-| Group | Status | Next |
-|---|---|---|
-| A. Data & Forecast | not started | Get the UPS file; build `cube.csv`; beat the baseline |
-| B. Signals | not started | Review rules and thresholds with UPS answers |
-| C. Dashboard | not started | Dash app from the prototype, reading `outputs/` |
-| D. Pitch | not started | Ask the top 3 questions (`docs/10`); deck and script |
+## Team status (captains update this via the leader). Plan: [docs/11](docs/11-three-teams-bakeoff.md)
+| Team | Main bet | Status | Next |
+|---|---|---|---|
+| T1 Statistics | Best classical forecast | not started | Check data, tune baseline |
+| T2 ML | Global ML model | not started | Smoke-test lightgbm, build features |
+| T3 Signals & product | Best signals + clearest demo | not started | Validate signals on real data, tighten the demo |
+| Leader + volunteer | Shared cube and hold-out | in progress | `profile_data.py` then `to_cube.py` then `holdout.py make` |
 
 ## Open questions (answers go here)
 1. Data: granularity (daily/monthly), months, anonymised?, meaning of levels 1/2/3, revenue definition → _unanswered_

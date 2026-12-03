@@ -1,5 +1,7 @@
 # Getting started (5 minutes)
 
+> **We are 9 people in 3 parallel teams (T1, T2, T3).** Find your team in [TEAM.md](TEAM.md), your folder is `teams/tN/`, and the plan is [docs/11-three-teams-bakeoff.md](docs/11-three-teams-bakeoff.md). The older 4-group table below is superseded.
+
 **Goal of the day:** a customer-level volume forecast for 2027 with signals, service-level switching and revenue effects, shown in a dashboard. Read [docs/08-ups-requirements.md](docs/08-ups-requirements.md) first (2 minutes): it says what UPS asked for.
 
 ## 1. Get access
@@ -23,6 +25,7 @@ pip install -r requirements-app.txt        # dash + plotly (dashboard group only
 ```bash
 python starter/synth_customers.py          # writes data/cube.csv  (SIMULATED customers)
 python starter/run_all.py                  # writes outputs/forecast.csv, accuracy.csv, signals.json
+python teams/tN/run.py data/cube.csv outputs/tN     # your team's version (replace N with 1, 2 or 3)
 ```
 Then double-click **`prototype/index.html`** to see the clickable design target.
 When UPS gives the real file, put it in `data/` (it is **never** uploaded to Git) and run `python starter/run_all.py data/your_file.csv`.
