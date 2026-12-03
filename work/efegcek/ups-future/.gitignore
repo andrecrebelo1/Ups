@@ -7,3 +7,5 @@ vault/audit.log
 !samples/*.csv
 vault/*.tmp
 .claude/settings.local.json
+!radar/calendar.csv
+!radar/outputs/*.csv
