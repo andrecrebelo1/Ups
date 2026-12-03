@@ -45,6 +45,8 @@ Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted
 - **UPS said to ignore columns D, G, H and J** (constant placeholder values: they only invite shortcuts). I (OC CD) is also constant. `to_cube` already reads only the columns we name, so nothing to change.
 - Monthly data (Year + Month). Service is **19 text values, not 1/2/3** (mapping to 1/2/3 still unanswered). Tens of thousands of accounts (use `--top N`). Negative quantities = credits. `RPP ¥` looks like total revenue, currency yen/yuan (to confirm). `ADV` probably average daily volume (to confirm).
 
+- **Data sharing:** UPS confirmed (via the leader) that the data may be used and shared with the team. Share on a PRIVATE channel (OneDrive/Teams/Drive), never in the repo. Share one cube built by the leader, not 8 different cubes. `customer_map.csv` stays with the leader.
+
 ## Watch-outs
 - **No raw material and no real UPS data in the repo.** `data/` and `outputs/` are git-ignored.
 - Per-customer error is several times the total error: report both.
