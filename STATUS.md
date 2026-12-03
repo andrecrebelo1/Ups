@@ -38,6 +38,11 @@ Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted
 2. Accuracy target and "worth watching" threshold → **partly answered:** today's human forecasting is about **3-5% error** (relayed by the leader). **Not yet known:** at which level (total? per customer?), which horizon (next month? full year?), which metric (WAPE, MAPE, bias). "Worth watching" threshold still unanswered. Do NOT compare our 15% per-customer error to this 3-5% until the level is confirmed.
 3. How a service switch shows in their data → _unanswered_
 
+## What the real file looks like (from the profile, leader-confirmed with UPS)
+- Columns A-L: Year, Month, Account Name, Cd, Package Quantity, ADV, Package Actual Weight, Package Billed Weight, OC CD, Distance, RPP ¥, Billing Serv Commitment Typ Desc.
+- **UPS said to ignore columns D, G, H and J** (constant placeholder values: they only invite shortcuts). I (OC CD) is also constant. `to_cube` already reads only the columns we name, so nothing to change.
+- Monthly data (Year + Month). Service is **19 text values, not 1/2/3** (mapping to 1/2/3 still unanswered). Tens of thousands of accounts (use `--top N`). Negative quantities = credits. `RPP ¥` looks like total revenue, currency yen/yuan (to confirm). `ADV` probably average daily volume (to confirm).
+
 ## Watch-outs
 - **No raw material and no real UPS data in the repo.** `data/` and `outputs/` are git-ignored.
 - Per-customer error is several times the total error: report both.
