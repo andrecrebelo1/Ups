@@ -28,6 +28,9 @@ Prep kit for the **UPS partner challenge** at the Data & AI Summit (Microsoft): 
 | 6 | [docs/06-pitch-script.md](docs/06-pitch-script.md) | 3-minute script, slide list, jury Q&A, rehearsal checklist |
 | 7 | [docs/07-five-ideas-ranked.md](docs/07-five-ideas-ranked.md) | **5 ideas compared and ranked** for the real schedule, industry/paper evidence, clock plan, data decision |
 
+## Front-end prototype (`prototype/`)
+A clickable design target built from the real engine output (simulated data). Open `prototype/index.html`; see `prototype/README.md`.
+
 ## Starter kit (`starter/`)
 
 A tested, dependency-light head start (**numpy + pandas only**).
@@ -42,7 +45,7 @@ A tested, dependency-light head start (**numpy + pandas only**).
 | `adapters.py` | Schema validation + Online Retail II → standard schema (untested on the real file) |
 | `explain.py` | Facts JSON → LLM prompt → **number verifier** (rejects ungrounded numbers). LLM client is injected |
 | `demo.py` | End-to-end offline demo; accepts a real CSV: `python -I starter/demo.py data.csv` |
-| `test_starter.py`, `test_attribution.py` | 17 tests: bridge identities, pure-price / pure-mix, sign convention, antisymmetry, new cells, change-point recovery, guardrail, adapters |
+| `test_starter.py`, `test_attribution.py` | 19 tests: bridge identities, pure-price / pure-mix, sign convention, antisymmetry, new cells, change-point recovery, guardrail, adapters |
 
 ```bash
 python -I starter/demo.py                                        # run the pipeline on synthetic data

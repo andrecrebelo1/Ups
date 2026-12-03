@@ -68,6 +68,33 @@ def rpp_shapley(df: pd.DataFrame, by: list[str], p0: tuple, p1: tuple) -> pd.Dat
     return out.sort_values("contribution", key=abs, ascending=False)
 
 
+def aggregate_by(t: pd.DataFrame, level: str) -> pd.DataFrame:
+    """Roll a finest-grain rpp_shapley table up to ONE dimension (sum of cell rate/mix).
+
+    Use this instead of calling rpp_shapley on a single dimension when you show several
+    dimensions side by side: it keeps 'rate' = pure within-cell price for every view, so all
+    views sum to the same totals. (Computing rate/mix on a coarse dimension silently moves
+    cross-segment mix into 'rate'.)
+    """
+    g = t.groupby(level=level)
+    out = pd.DataFrame(
+        {
+            "pieces0": g["pieces0"].sum(), "pieces1": g["pieces1"].sum(),
+            "share0": g["share0"].sum(), "share1": g["share1"].sum(),
+            "rate": g["rate"].sum(), "mix": g["mix"].sum(),
+        }
+    )
+    w0 = (t["pieces0"] * t["rpp0"]).groupby(level=level).sum()
+    w1 = (t["pieces1"] * t["rpp1"]).groupby(level=level).sum()
+    out["rpp0"] = (w0 / out["pieces0"].where(out["pieces0"] > 0)).fillna(0.0)
+    out["rpp1"] = (w1 / out["pieces1"].where(out["pieces1"] > 0)).fillna(0.0)
+    out["contribution"] = out["rate"] + out["mix"]
+    total = t.attrs["total"]
+    out["explained_share"] = out["contribution"] / total if total != 0 else np.nan
+    out.attrs.update(t.attrs)
+    return out.sort_values("contribution", key=abs, ascending=False)
+
+
 def revenue_shapley(df: pd.DataFrame, by: list[str], p0: tuple, p1: tuple) -> pd.DataFrame:
     """Per-cell revenue change split into volume and rate effects (order-independent)."""
     a, b, pr0, pr1 = _aligned(df, by, p0, p1)
@@ -99,10 +126,12 @@ def rank_drivers(df, dims: list[str], p0: tuple, p1: tuple, top_k=3, coverage=0.
 
     Elements are taken by |contribution| until `coverage` of the total absolute movement is
     reached (succinctness) or `top_k` elements. Dimensions are returned most 'surprising' first.
+    Every dimension is aggregated from the SAME finest-grain cells, so rate/mix totals match across dimensions.
     """
+    full = rpp_shapley(df, list(dims), p0, p1)  # finest grain: rate = pure within-cell price
     results = []
     for d in dims:
-        t = rpp_shapley(df, [d], p0, p1)
+        t = aggregate_by(full, d)
         absum = t["contribution"].abs().sum()
         picked, run = [], 0.0
         for name, r in t.iterrows():

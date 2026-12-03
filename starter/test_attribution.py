@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import pandas as pd
 
 from adapters import online_retail_to_standard, validate_schema
-from attribution import rank_drivers, revenue_shapley, rpp_shapley
+from attribution import aggregate_by, rank_drivers, revenue_shapley, rpp_shapley
 from synth_data import make_synthetic
 
 P0, P1 = ("2024-01-01", "2024-12-31"), ("2025-01-01", "2025-12-31")
@@ -77,6 +77,23 @@ class TestRankDrivers(unittest.TestCase):
             self.assertLessEqual(len(r["elements"]), 2)
             mags = [abs(e["contribution"]) for e in r["elements"]]
             self.assertEqual(mags, sorted(mags, reverse=True))
+
+
+class TestConsistencyAcrossDimensions(unittest.TestCase):
+    def test_rate_and_mix_totals_match_for_every_dimension(self):
+        df = make_synthetic(start="2024-01-01", end="2025-12-31")
+        full = rpp_shapley(df, ["segment", "service"], P0, P1)
+        for lvl in ("segment", "service"):
+            a = aggregate_by(full, lvl)
+            self.assertAlmostEqual(a["rate"].sum(), full["rate"].sum(), places=9)
+            self.assertAlmostEqual(a["mix"].sum(), full["mix"].sum(), places=9)
+            self.assertAlmostEqual(a["contribution"].sum(), full.attrs["total"], places=9)
+
+    def test_rank_drivers_rate_sums_agree_across_dimensions(self):
+        df = make_synthetic(start="2024-01-01", end="2025-12-31")
+        res = rank_drivers(df, ["segment", "service"], P0, P1, top_k=10, coverage=1.0)
+        rates = [sum(e["rate"] for e in r["elements"]) for r in res]
+        self.assertAlmostEqual(rates[0], rates[1], places=9)
 
 
 class TestAdapters(unittest.TestCase):

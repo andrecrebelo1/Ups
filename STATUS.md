@@ -13,7 +13,8 @@
 - [x] Starter kit: synthetic data, forecast + backtest, PVM/RPP bridge, change-points, verified-LLM layer
 - [x] **Order-independent (Shapley) RPP/revenue attribution + Adtributor-style driver ranking** (`starter/attribution.py`)
 - [x] Public-dataset adapter (Online Retail II → standard schema) (`starter/adapters.py`) — *untested on the real file*
-- [x] 17 tests passing: `python -I -m unittest discover -s starter -p 'test_*.py'`
+- [x] 19 tests passing: `python -I -m unittest discover -s starter -p 'test_*.py'`
+- [x] **Clickable front-end prototype** (`prototype/`): Why engine · Forecast · RPP radar · Digest + scenario button. Open `prototype/index.html`
 - [x] UPS Q3 2026 headline numbers cross-checked across several sources (see `docs/02` §A1b)
 
 ## Recommended decision (needs team confirmation)
@@ -25,7 +26,7 @@
 - [ ] Confirm idea + roles (A data/model · B app/UI · C insights · D story)
 - [ ] Ask UPS Q1–Q3 (`docs/03`); write down their exact words
 - [ ] Decide data path (UPS sample → synthetic → Online Retail II) — `docs/07` §6
-- [ ] Streamlit app with 3 screens (Cockpit · Radar · Why Engine)
+- [ ] Streamlit app with 3 screens (Cockpit · Radar · Why Engine) — **use `prototype/` as the design target; call the same `starter/` functions**
 - [ ] Hook up an LLM (Azure OpenAI if provided) with the verifier + template fallback
 - [ ] Record backup video after freeze; rehearse twice (≤ 3:30)
 
@@ -35,6 +36,9 @@
 - Optional installs (`streamlit`, `plotly`, `lightgbm`, Chronos-2) are **not tested** — install and smoke-test early.
 - UPS numbers are from search snippets; confirm in the SEC 8-K / UPS press release before quoting on stage.
 - Event/Soapbox judging criteria unknown → ask organizers.
+
+## Fixed along the way
+- Per-dimension rate/mix was inconsistent (cross-segment mix leaked into "rate"). `attribution.aggregate_by` + `rank_drivers` now roll up the same finest-grain cells, so every view sums to the same totals (tests added).
 
 ## How to run
 ```bash
