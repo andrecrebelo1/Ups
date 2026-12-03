@@ -1,49 +1,55 @@
-# STATUS — live log for teammates
+# STATUS: live log for everyone
 
-> Check this file first. Updated by the Claude session that prepared the repo; commit history shows every change.
-> Branch: `claude/gracious-cannon-6tw8np`
+> Check this first. Branch: `claude/gracious-cannon-6tw8np`. New here? [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## Schedule (Dec 3, Microsoft Schiphol)
-10:30–12:00 ideation/build · 12:10–13:00 lunch (build ~35 min) · 13:00–15:00 prototype + pitch prep · 15:00–16:30 pitches (**3.5 min + 3.5 min Q&A**) · 16:30 awards.
-**Freeze code at 14:10.**
+Lunch to 13:00 · prototype 13:00-15:00 · **freeze code 14:10** · pitches from 15:00 (**3.5 min + 3.5 min Q&A**) · awards 16:30.
 
-## Done ✅
-- [x] Challenge breakdown, research, UPS questions, ideas, event plan, pitch script (`docs/01`–`06`)
-- [x] **Five ideas compared and ranked for the real schedule** (`docs/07-five-ideas-ranked.md`)
-- [x] Starter kit: synthetic data, forecast + backtest, PVM/RPP bridge, change-points, verified-LLM layer
-- [x] **Order-independent (Shapley) RPP/revenue attribution + Adtributor-style driver ranking** (`starter/attribution.py`)
-- [x] Public-dataset adapter (Online Retail II → standard schema) (`starter/adapters.py`) — *untested on the real file*
-- [x] 19 tests passing: `python -I -m unittest discover -s starter -p 'test_*.py'`
-- [x] **Clickable front-end prototype** (`prototype/`): Why engine · Forecast · RPP radar · Digest + scenario button. Open `prototype/index.html`
-- [x] UPS Q3 2026 headline numbers cross-checked across several sources (see `docs/02` §A1b)
+## What UPS wants (summary in [docs/08](docs/08-ups-requirements.md))
+Forecast **2027 per customer and service level (1/2/3)**; **who grows or declines in absolute pieces**; **who switches level and the revenue effect**; **monthly forecast-vs-actual loop with signals**; views for **Operations, Engineering, Finance, Marketing**; a dashboard (Dash).
 
-## Recommended decision (needs team confirmation)
-**Build "UPS Volume & Revenue Copilot"**: Idea 1 *Why Engine* as the spine + Idea 2 *Cockpit* (forecast tab) + Idea 3 *RPP Radar* (entry flags). What-if only if everything else is frozen and green.
+## Done
+- [x] Research and methods (`docs/01-07`), UPS requirements, action plan for 4 groups, round-2 questions (`docs/08-10`)
+- [x] Onboarding: `GETTING-STARTED`, `GIT-CHEATSHEET`, `TEAM`, a README per group folder; `.gitignore` blocks real data and raw files
+- [x] **Customer engine** (`starter/`): simulated customers, absolute-pieces movers + percent trap, service-switch detection, exact revenue bridge (volume · switching · rate), top-down monthly forecast to Dec 2027, 12-month backtest, monthly correction loop, watchlist, department briefs with number check
+- [x] `python starter/run_all.py` writes `outputs/forecast.csv`, `accuracy.csv`, `signals.json`
+- [x] **Clickable prototype v2** (`prototype/index.html`), the design target for Dash
+- [x] 32 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
 
-**Wow layer (see `docs/07` §10):** (1) live "shock injection" button → instant re-explanation, (2) headline metric "price vs mix" share of the RPP rise, (3) Monday-digest preview. Why Engine alone is the safest bet, not the highest-ceiling one.
+## Results so far (SIMULATED data: shows the machinery, not UPS accuracy)
+| | Model | Naive (same month last year) |
+|---|---|---|
+| Total error | 2.2% | 6.1% |
+| Per customer | **15.0%** | 20.5% |
+| Per customer × level | 18.5% | 26.1% |
 
-## To do at the event ⏳
-- [ ] Confirm idea + roles (A data/model · B app/UI · C insights · D story)
-- [ ] Ask UPS Q1–Q3 (`docs/03`); write down their exact words
-- [ ] Decide data path (UPS sample → synthetic → Online Retail II) — `docs/07` §6
-- [ ] Streamlit app with 3 screens (Cockpit · Radar · Why Engine) — **use `prototype/` as the design target; call the same `starter/` functions**
-- [ ] Hook up an LLM (Azure OpenAI if provided) with the verifier + template fallback
-- [ ] Record backup video after freeze; rehearse twice (≤ 3:30)
+Correction loop: per-customer error 15.4% → 12.6%. Engine found 8 of 8 planted stories (we planted them).
 
-## Known issues / watch-outs ⚠️
-- Change-point detector shows a couple of false positives on synthetic data → tune threshold or use `ruptures`.
-- Synthetic-data accuracy is circular (model fits the same structure) → don't present it as UPS accuracy.
-- Optional installs (`streamlit`, `plotly`, `lightgbm`, Chronos-2) are **not tested** — install and smoke-test early.
-- UPS numbers are from search snippets; confirm in the SEC 8-K / UPS press release before quoting on stage.
-- Event/Soapbox judging criteria unknown → ask organizers.
+## Group status (captains update this table via the leader)
+| Group | Status | Next |
+|---|---|---|
+| A. Data & Forecast | not started | Get the UPS file; build `cube.csv`; beat the baseline |
+| B. Signals | not started | Review rules and thresholds with UPS answers |
+| C. Dashboard | not started | Dash app from the prototype, reading `outputs/` |
+| D. Pitch | not started | Ask the top 3 questions (`docs/10`); deck and script |
 
-## Fixed along the way
-- Per-dimension rate/mix was inconsistent (cross-segment mix leaked into "rate"). `attribution.aggregate_by` + `rank_drivers` now roll up the same finest-grain cells, so every view sums to the same totals (tests added).
+## Open questions (answers go here)
+1. Data: granularity (daily/monthly), months, anonymised?, meaning of levels 1/2/3, revenue definition → _unanswered_
+2. Accuracy target and "worth watching" threshold → _unanswered_
+3. How a service switch shows in their data → _unanswered_
 
-## How to run
+## Watch-outs
+- **No raw material and no real UPS data in the repo.** `data/` and `outputs/` are git-ignored.
+- Per-customer error is several times the total error: report both.
+- New and lost customers are not predicted ("existing customers only").
+- Optional installs (`dash`, `plotly`, `lightgbm`, Chronos-2) are **not tested** here: smoke-test early.
+- The simulated data was built with the stories the engine finds: do not claim real accuracy.
+- Judging criteria unknown: ask the organizers.
+
+## Commands
 ```bash
-python -I starter/demo.py                      # synthetic end-to-end
-python -I starter/demo.py path/to/file.csv     # your data (standard schema) or Online Retail II .xlsx/.csv
-python -I -m unittest discover -s starter -p 'test_*.py'
+python starter/synth_customers.py      # simulated cube -> data/cube.csv
+python starter/run_all.py              # forecast, accuracy, signals -> outputs/
+python starter/run_all.py data/your_file.csv
+python -I prototype/build_data.py && python -I prototype/assemble.py
 ```
-Standard schema: `date, segment, service, pieces, revenue` (daily, one row per date × segment × service).

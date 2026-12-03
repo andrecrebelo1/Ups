@@ -1,8 +1,8 @@
-"""Runs the tested starter engine and exports everything the prototype UI shows to data.json.
+"""v2: customer-level prototype data. Runs the tested engine in starter/ on SIMULATED customers and writes data.json.
 
-Usage (repo root):  python -I prototype/build_data.py && python -I prototype/assemble.py
-All numbers come from starter/ (synthetic data, NOT UPS data). The briefing text is a deterministic
-TEMPLATE (no LLM) and is checked with explain.verify_numbers, exactly like the LLM path would be.
+    python -I prototype/build_data.py && python -I prototype/assemble.py     # then open prototype/index.html
+
+Everything the page shows (rankings, bridge, forecast, accuracy, briefs) is computed here; the page only draws it.
 """
 from __future__ import annotations
 
@@ -16,175 +16,96 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "starter"))
 
-from attribution import aggregate_by, revenue_shapley, rpp_shapley  # noqa: E402
-from changepoint import detect_mean_shifts  # noqa: E402
-from explain import _numbers, verify_numbers  # noqa: E402
-from forecast import calendar_ols, daily_series, rolling_backtest, seasonal_naive  # noqa: E402
-from synth_data import make_synthetic  # noqa: E402
-
-H = 28
-SHOCKS = [0, 10, 20, 30]  # "largest account cuts X% from today" (scenario on the forecast)
-PLANTED = [
-    ("2024-01-01", "Annual rate increase"), ("2025-01-01", "Annual rate increase"),
-    ("2025-03-01", "Fuel-surcharge shock starts"), ("2025-10-01", "Fuel-surcharge shock ends"),
-    ("2026-01-01", "Annual rate increase"),
-]
-LABEL = {"large_account": "Large accounts", "smb": "Small business", "healthcare": "Healthcare", "b2c_other": "Other B2C",
-         "ground": "Ground", "air": "Air", "ground_saver": "Ground Saver"}
-
-
-def r(x, n=2):
-    return round(float(x), n)
+from customer_analysis import operating_days  # noqa: E402
+from customer_forecast import _by_customer, price_per_cell, wape, wide  # noqa: E402
+from run_all import compute  # noqa: E402
+from synth_customers import PLANTED_STORIES, make_customers  # noqa: E402
 
 
 def main():
-    df = make_synthetic()
-    end = df["date"].max()
-    horizon = pd.date_range(end + pd.Timedelta(days=1), periods=H)
-    ly_start, ly_end = horizon[0] - pd.Timedelta(days=364), horizon[-1] - pd.Timedelta(days=364)
+    cube = make_customers()
+    r = compute(cube)
+    origin, br, fc = r["origin"], r["br"], r["forecast"]
+    months = pd.date_range("2024-01-01", f"{origin.year + 1}-12-01", freq="MS")
+    n_act = int((months <= origin).sum())
+    days = operating_days(months)
 
-    # ---- forecasts per segment (bottom-up) ----
-    seg_daily = daily_series(df, ["segment"])
-    seg_fc = {s: calendar_ols(g.set_index("date")["pieces"], horizon) for s, g in seg_daily.groupby("segment")}
+    Y = wide(cube)
+    Fw = fc.pivot_table(index="month", columns=["customer", "service_level"], values="pieces", aggfunc="sum")
+    full = pd.concat([Y, Fw]).reindex(months).fillna(0.0)
+    full.columns = pd.MultiIndex.from_tuples([(c, int(l)) for c, l in full.columns])
+    Rw = wide(cube, "revenue")
+    rev_fc = fc.groupby("month")["revenue"].sum()
+    rev_total = pd.concat([Rw.sum(axis=1), rev_fc]).reindex(months).fillna(0.0)
+    price = price_per_cell(cube, origin)
 
-    # ---- honest backtest on TOTAL daily volume + weekly error ratios for the band ----
-    y = daily_series(df).set_index("date")["pieces"]
-    bt = rolling_backtest(y, {"seasonal_naive": seasonal_naive, "calendar_model": calendar_ols}, horizon=H, n_folds=12)
-    wape = bt.groupby("model")["wape"].mean().round(2).to_dict()
-    bias = bt.groupby("model")["bias"].mean().round(2).to_dict()
-    ratios = []
-    for k in range(12, 0, -1):
-        cut = len(y) - H - (k - 1) * H
-        tr, te = y.iloc[:cut], y.iloc[cut:cut + H]
-        p = calendar_ols(tr, te.index)
-        ratios += [te.values[i * 7:(i + 1) * 7].sum() / p.values[i * 7:(i + 1) * 7].sum() for i in range(4)]
-    q10, q90 = np.quantile(ratios, [0.10, 0.90])
-    covered = float(np.mean([(q10 <= x <= q90) for x in ratios]))
-
-    # ---- cell structure from the last 28 days (service split + RPP held constant: stated assumption) ----
-    last = df[df["date"] > end - pd.Timedelta(days=H)].groupby(["segment", "service"])[["pieces", "revenue"]].sum()
-    rpp_cell = last["revenue"] / last["pieces"]
-    share_cell = last["pieces"] / last.groupby(level=0)["pieces"].transform("sum")
-    df_ly = df[(df["date"] >= ly_start) & (df["date"] <= ly_end)]
-
-    # ---- history in 7-day buckets (26 weeks) ----
-    hist = []
-    for i in range(25, -1, -1):
-        b1 = end - pd.Timedelta(days=7 * i)
-        b0 = b1 - pd.Timedelta(days=6)
-        hist.append({"label": b0.strftime("%b %d"), "pieces": float(y[b0:b1].sum())})
-
-    scenarios = {}
-    for s in SHOCKS:
-        rows = []
-        pt_total = np.zeros(H)
-        for seg, fc in seg_fc.items():
-            f = fc * (1 - s / 100) if seg == "large_account" else fc
-            pt_total += f.values
-            for svc in ["ground", "air", "ground_saver"]:
-                pcs = f * share_cell[(seg, svc)]
-                rows.append(pd.DataFrame({"date": horizon, "segment": seg, "service": svc, "pieces": pcs.values,
-                                          "revenue": (pcs * rpp_cell[(seg, svc)]).values}))
-        fut = pd.concat(rows, ignore_index=True)
-        comb = pd.concat([df_ly, fut], ignore_index=True)
-        p0, p1 = (ly_start, ly_end), (horizon[0], horizon[-1])
-        rpp_t = rpp_shapley(comb, ["segment", "service"], p0, p1)
-        rev_t = revenue_shapley(comb, ["segment", "service"], p0, p1)
-        V0, V1 = rpp_t["pieces0"].sum(), rpp_t["pieces1"].sum()
-        rpp_ly, rpp_fc, d_rpp = rpp_t.attrs["rpp0"], rpp_t.attrs["rpp1"], rpp_t.attrs["total"]
-        rate, mix = rpp_t["rate"].sum(), rpp_t["mix"].sum()
-        vol_pct = (V1 / V0 - 1) * 100
-        rev_d = rev_t["delta"].sum()
-        dims = {}
-        for dim in ["segment", "service"]:
-            t = aggregate_by(rpp_t, dim)  # same finest-grain cells -> every view sums to the same rate/mix
-            dims[dim] = [{"name": LABEL[i], "key": i, "rate": r(x.rate, 3), "mix": r(x.mix, 3), "contribution": r(x.contribution, 3),
-                          "pieces0": r(x.pieces0, 0), "pieces1": r(x.pieces1, 0), "rpp0": r(x.rpp0), "rpp1": r(x.rpp1),
-                          "vol_pct": r((x.pieces1 / x.pieces0 - 1) * 100, 1) if x.pieces0 > 0 else None}
-                         for i, x in t.iterrows()]
-        segs = dims["segment"]
-        top2 = segs[:2]
-        decl = min(segs, key=lambda e: e["vol_pct"])
-        grow = max(segs, key=lambda e: e["vol_pct"])
-        price_share = rate / d_rpp * 100 if d_rpp else 0
-        mix_share = mix / d_rpp * 100 if d_rpp else 0
-        facts = {
-            "horizon_days": H, "volume_change_pct": r(vol_pct, 1), "rpp_ly": r(rpp_ly), "rpp_fc": r(rpp_fc), "rpp_delta": r(d_rpp),
-            "price_share_pct": round(price_share), "mix_share_pct": round(mix_share),
-            "top1_contribution": r(top2[0]["contribution"]), "top2_contribution": r(top2[1]["contribution"]),
-            "rev_delta_musd": r(rev_d / 1e6, 1), "rev_volume_musd": r(rev_t["volume_effect"].sum() / 1e6, 1),
-            "rev_rate_musd": r(rev_t["rate_effect"].sum() / 1e6, 1),
-            "decl_vol_pct": r(decl["vol_pct"], 1), "grow_vol_pct": r(grow["vol_pct"], 1), "grow_rpp": r(grow["rpp1"]),
+    fc27 = fc[fc["month"].dt.year == origin.year + 1].groupby("customer")["pieces"].sum()
+    fc27_rev = fc[fc["month"].dt.year == origin.year + 1].groupby("customer")["revenue"].sum()
+    customers = {}
+    for c in br.index:
+        row = br.loc[c]
+        series = {str(l): [int(round(v)) for v in full[(c, l)].values] if (c, l) in full.columns else [0] * len(months) for l in (1, 2, 3)}
+        customers[c] = {
+            "ppd0": round(float(row.ppd0), 1), "ppd1": round(float(row.ppd1), 1), "d_ppd": round(float(row.d_ppd), 1),
+            "pct": None if pd.isna(row.pct) else round(float(row.pct), 1),
+            "rev0": round(float(row.rev0)), "rev1": round(float(row.rev1)), "d_rev": round(float(row.d_rev)),
+            "sh0": [round(float(row[f"l{k}_share0"]) * 100, 1) for k in (1, 2, 3)], "sh1": [round(float(row[f"l{k}_share1"]) * 100, 1) for k in (1, 2, 3)],
+            "shift": round(float(row.level_shift), 2), "moved_ppd": round(float(row.moved_ppd)), "sw_month": round(float(row.switch_effect_month)),
+            "vol_eff": round(float(row.volume_effect)), "sw_eff": round(float(row.switch_effect)), "rate_eff": round(float(row.rate_effect)),
+            "series": series, "price": {str(l): round(float(price.get((c, l), np.nan)), 2) if (c, l) in price.index and not np.isnan(price.get((c, l), np.nan)) else None for l in (1, 2, 3)},
+            "fc_pieces": round(float(fc27.get(c, 0))), "fc_rev": round(float(fc27_rev.get(c, 0))), "last12": round(float(row.pieces1)),
         }
-        direction = "more" if vol_pct >= 0 else "fewer"
-        briefing = (
-            f"Over the next {H} days we expect {abs(facts['volume_change_pct'])}% {direction} pieces than the same days last year, "
-            f"while revenue per piece moves {facts['rpp_delta']:+.2f} to ${facts['rpp_fc']:.2f} (from ${facts['rpp_ly']:.2f}). "
-            f"Of that change in revenue per piece, {facts['price_share_pct']}% is price (the same services earning more) and "
-            f"{facts['mix_share_pct']}% is mix (volume shifting between segments and services). "
-            f"The biggest movers are {top2[0]['name']} ({facts['top1_contribution']:+.2f} per piece) and {top2[1]['name']} ({facts['top2_contribution']:+.2f} per piece). "
-            f"Revenue is expected to change by {facts['rev_delta_musd']:+.1f} $M: volume {facts['rev_volume_musd']:+.1f} $M and rate {facts['rev_rate_musd']:+.1f} $M."
-        )
-        actions = [
-            {"owner": "Operations",
-             "action": f"Plan for {abs(facts['decl_vol_pct'])}% {'fewer' if decl['vol_pct'] < 0 else 'more'} pieces from {decl['name']} over the next {H} days; review sort and route capacity where that volume sits.",
-             "trigger": "Re-plan if weekly volume stays below the lower edge of the band for two weeks."},
-            {"owner": "Finance",
-             "action": f"Treat the {facts['mix_share_pct']}% mix-driven part of the revenue-per-piece change as fragile; count the {facts['price_share_pct']}% price-driven part as durable only after checking customer response.",
-             "trigger": "Review when the share of volume in the lowest-yield service moves by more than a few points."},
-            {"owner": "Marketing",
-             "action": f"{grow['name']} volume is {facts['grow_vol_pct']:+.1f}% at ${facts['grow_rpp']:.2f} per piece: prioritise acquisition and retention there.",
-             "trigger": "Revisit when its volume growth fades or its revenue per piece falls below the network average."},
-        ]
-        text = briefing + " " + " ".join(a["action"] for a in actions)
-        bad = verify_numbers(text, facts)
-        # weekly forecast buckets
-        weeks = []
-        base_wk = [float(sum(seg_fc[k].values[i * 7:(i + 1) * 7].sum() for k in seg_fc)) for i in range(4)]
-        for i in range(4):
-            pt = float(pt_total[i * 7:(i + 1) * 7].sum())
-            weeks.append({"label": horizon[i * 7].strftime("%b %d"), "point": pt, "lo": pt * q10, "hi": pt * q90, "baseline": base_wk[i]})
-        scenarios[str(s)] = {
-            "shock": s, "facts": facts, "briefing": briefing, "actions": actions,
-            "verify": {"numbers_checked": len(_numbers(text)), "ungrounded": bad},
-            "waterfall": {"start": r(rpp_ly), "rate": r(rate), "mix": r(mix), "end": r(rpp_fc)},
-            "revenue_bridge_musd": {"volume": facts["rev_volume_musd"], "rate": facts["rev_rate_musd"], "delta": facts["rev_delta_musd"]},
-            "dims": dims, "weeks": weeks, "volume_change_pct": facts["volume_change_pct"],
-            "total_pieces": {"ly": r(V0, 0), "fc": r(V1, 0)},
-        }
+    order = list(br["d_ppd"].abs().sort_values(ascending=False).index)
+    by_level = {str(l): [int(round(v)) for v in full.T.groupby(level=1).sum().loc[l].values] for l in (1, 2, 3)}
 
-    # ---- RPP radar: weekly RPP, change points, per-flag price/mix split, planted-event check ----
-    w = df.set_index("date").groupby(pd.Grouper(freq="W"))[["pieces", "revenue"]].sum()
-    rpp_w = (w["revenue"] / w["pieces"]).dropna()
-    cps = detect_mean_shifts(rpp_w, min_size=8)
-    flags = []
-    for c in cps:
-        d = c["date"]
-        a0, a1 = d - pd.Timedelta(days=62), d - pd.Timedelta(days=7)
-        b0, b1 = d - pd.Timedelta(days=6), d - pd.Timedelta(days=6) + pd.Timedelta(days=55)
-        t = rpp_shapley(df, ["segment", "service"], (a0, a1), (b0, b1))
-        ts = rpp_shapley(df, ["segment"], (a0, a1), (b0, b1))
-        top = ts.iloc[0]
-        flags.append({"date": (d - pd.Timedelta(days=6)).strftime("%Y-%m-%d"), "idx": int(list(rpp_w.index).index(d)),
-                      "change_pct": r(c["change_pct"], 1), "rate": r(t["rate"].sum(), 3), "mix": r(t["mix"].sum(), 3),
-                      "total": r(t.attrs["total"], 3), "top_segment": LABEL[ts.index[0]], "top_contribution": r(top["contribution"], 3)})
+    # backtest: frozen forecast made 12 months before the last actual month, with the monthly correction
+    bt, adj = r["bt"], r["adj"]
+    A_c, F_c, J_c = _by_customer(bt["A"]), _by_customer(bt["F"]), _by_customer(adj)
+    top10 = list(A_c.sum().nlargest(10).index)
+    cust_err = []
+    for c in top10:
+        a = A_c[c].iloc[1:].sum()
+        cust_err.append({"id": c, "actual": round(float(a)), "frozen_err": round(float((F_c[c].iloc[1:].sum() / a - 1) * 100), 1),
+                         "adjusted_err": round(float((J_c[c].iloc[1:].sum() / a - 1) * 100), 1),
+                         "frozen_wape": round(wape(A_c[c].iloc[1:], F_c[c].iloc[1:]), 1), "adjusted_wape": round(wape(A_c[c].iloc[1:], J_c[c].iloc[1:]), 1)})
+    backtest = {"months": [m.strftime("%Y-%m") for m in bt["months"]], "origin": bt["origin"].strftime("%Y-%m"),
+                "actual": [round(float(v)) for v in bt["A"].sum(axis=1)], "frozen": [round(float(v)) for v in bt["F"].sum(axis=1)],
+                "adjusted": [round(float(v)) for v in adj.sum(axis=1)], "customers": cust_err}
 
+    # did the engine surface the stories we planted? (we planted them, so this shows the machinery works, not accuracy on real data)
+    mv, sw = r["movers"], r["switchers"]
+    g3, d3 = list(mv["growers"].index[:3]), list(mv["decliners"].index[:3])
+    detected = [
+        {"id": "C-01", "story": PLANTED_STORIES["C-01"], "found": "C-01" in g3, "how": "Top grower in pieces per day"},
+        {"id": "C-02", "story": PLANTED_STORIES["C-02"], "found": "C-02" in d3, "how": "Top-3 decliner in pieces per day"},
+        {"id": "C-03", "story": PLANTED_STORIES["C-03"], "found": bool(len(sw) and sw.index[0] == "C-03" and abs(br.loc["C-03", "d_ppd"]) < 0.02 * br.loc["C-03", "ppd0"]), "how": "Costliest service switch, volume flat"},
+        {"id": "C-04", "story": PLANTED_STORIES["C-04"], "found": "C-04" in list(mv["pct_trap"].index), "how": "Flagged as a percent trap"},
+        {"id": "C-05", "story": PLANTED_STORIES["C-05"], "found": bool("C-05" in sw.index and sw.loc["C-05", "direction"] == "upgrade"), "how": "Listed as an upgrade"},
+        {"id": "C-06", "story": PLANTED_STORIES["C-06"], "found": bool("C-06" in sw.index and sw.loc["C-06", "direction"] == "downgrade"), "how": "Listed as a downgrade"},
+        {"id": "C-07", "story": PLANTED_STORIES["C-07"], "found": "C-07" in g3, "how": "Top-3 grower (new customer)"},
+        {"id": "C-08", "story": PLANTED_STORIES["C-08"], "found": "C-08" in d3, "how": "Top-3 decliner (churn)"},
+    ]
+
+    f = r["facts"]
+    total_pieces = [int(round(v)) for v in full.sum(axis=1).values]
     data = {
-        "meta": {"data_end": end.strftime("%Y-%m-%d"), "horizon_days": H, "rows": int(len(df)),
-                 "ly_window": [ly_start.strftime("%b %d"), ly_end.strftime("%b %d")]},
-        "backtest": {"wape": wape, "bias": bias, "folds": 12, "horizon_days": H, "band": "80%", "band_coverage_in_sample": r(covered * 100, 0)},
-        "history": hist, "scenarios": scenarios,
-        "radar": {"labels": [d.strftime("%Y-%m-%d") for d in rpp_w.index], "rpp": [r(v, 3) for v in rpp_w.values], "flags": flags,
-                  "planted": [{"date": d, "name": n} for d, n in PLANTED]},
+        "meta": {"origin": origin.strftime("%Y-%m"), "fc_year": f["fc_year"], "n_actual": n_act,
+                 "prev": [r["p0"][0].strftime("%b %Y"), r["p0"][1].strftime("%b %Y")], "last": [r["p1"][0].strftime("%b %Y"), r["p1"][1].strftime("%b %Y")],
+                 "customers": int(len(br)), "rows": int(len(cube))},
+        "months": [m.strftime("%Y-%m") for m in months], "days": [int(d) for d in days],
+        "total": {"pieces": total_pieces, "revenue": [round(float(v)) for v in rev_total.values], "band": round(r["band"], 4)},
+        "levels": by_level, "customers": customers, "order": order,
+        "movers": {"growers": list(mv["growers"].index), "decliners": list(mv["decliners"].index), "trap": list(mv["pct_trap"].index),
+                   "by_pct": list(mv["by_pct"].index), "net_pct": round(mv["net_change_pct"], 1), "abs_ppd": round(mv["total_abs_change_ppd"])},
+        "switchers": list(sw.index), "watch": r["watch"], "facts": f, "briefs": r["briefs"], "check": r["verify"],
+        "accuracy": json.loads(r["accuracy"].to_json(orient="records")), "loop": r["loop"], "backtest": backtest,
+        "bridge": {k: round(float(br[k].sum())) for k in ("volume_effect", "switch_effect", "rate_effect")} | {"d_rev": round(float(br["d_rev"].sum()))},
+        "detected": detected,
     }
     out = Path(__file__).parent / "data.json"
-    out.write_text(json.dumps(data, separators=(",", ":")))
-    print("wrote", out, f"{out.stat().st_size/1024:.1f} KB")
-    for k, v in scenarios.items():
-        print(f"shock {k:>2}%: vol {v['facts']['volume_change_pct']:+.1f}%  RPP {v['facts']['rpp_ly']:.2f}->{v['facts']['rpp_fc']:.2f} "
-              f"(price {v['facts']['price_share_pct']}% / mix {v['facts']['mix_share_pct']}%)  verify={v['verify']}")
-    print("backtest WAPE", wape, "bias", bias, "| band in-sample coverage", r(covered * 100, 0))
-    print("flags:", [(f["date"], f["change_pct"], f["rate"], f["mix"], f["top_segment"]) for f in flags])
+    out.write_text(json.dumps(data, separators=(",", ":"), default=str))
+    print("wrote", out, f"{out.stat().st_size / 1024:.0f} KB |", "planted stories found:", sum(d["found"] for d in detected), "of", len(detected))
+    print("brief check:", r["verify"], "| loop:", r["loop"])
 
 
 if __name__ == "__main__":

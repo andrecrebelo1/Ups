@@ -1,5 +1,7 @@
 # 07 — Five ideas, compared and ranked (for the REAL schedule)
 
+> **Update (after the UPS briefing):** the product is now **customer-level** (see [08-ups-requirements.md](08-ups-requirements.md) and [09-action-plan-4-groups.md](09-action-plan-4-groups.md)). The global "volume vs revenue per piece" framing below is superseded; the research and methods still apply.
+
 > Built from 4 parallel research passes (industry practice · papers · feasibility/data · pitch + UPS facts) on top of `docs/02`.
 > **Scores are my judgment**, not measurements. Research was done on search snippets only (page fetching was blocked), so treat links as leads and verify what you put on a slide.
 
@@ -241,3 +243,26 @@ My own scoring in §3 gave the Why Engine a 5 on demo impact. That was generous;
 - **One continuous path:** open on the headline metric → click the shock button → watch it re-explain → show the 3 actions.
 - **A working simple demo beats a broken impressive one.** Freeze at 14:10 and rehearse.
 - Say "synthetic / sample data" in the first 20 seconds.
+
+
+---
+
+## 11. Re-ranking after the UPS briefing (customer-level)
+
+UPS said the global total is not the point. They want **customers in absolute pieces**, **service levels 1/2/3 and switching with its revenue effect**, a **2027 forecast**, and a **monthly forecast-vs-actual loop with signals** (details in [08](08-ups-requirements.md)).
+
+| Before | After | Why |
+|---|---|---|
+| 1. Why Engine (price vs mix headline) | **1. Customer Watchtower** = forecast per customer × level + movers + switching + feedback loop + department views | It is literally what they described. The Why Engine's bridge survives as the **revenue bridge** (customer volume · service switching · rate) |
+| 3. RPP Radar | **Merged into the switching view** | "Revenue per piece falls when a customer downgrades" is the service-switching effect, now per customer |
+| 2. Segment Cockpit | **Forecast screen**, but per customer and level | Same idea at the right granularity |
+| 4. What-if | **Small add-on:** "what if customer X moves N% of level 1 to level 3" | Directly relevant to their question about high-volume downgrades |
+| 5. Chat agent | Still skip | |
+
+**What was built (see `prototype/`, `starter/`):** customer × level cube, absolute-pieces movers with the "percent trap", service-switch detection with revenue effect, an exact three-part revenue bridge, a top-down monthly forecast to Dec 2027, a 12-month backtest, the monthly correction loop, a watchlist, and four department briefs with the number check.
+
+**Honest results (simulated data, so they show the machinery, not UPS accuracy):**
+- Error at **total** level 2.2%, but **per customer 15.0%** and per customer × level 18.5%, against 6.1 / 20.5 / 26.1% for a "same month last year" guess. Customer-level error is several times the total error: say it out loud.
+- The monthly correction cut customer-level error from 15.4% to 12.6% and left the total unchanged (2.3%). The strength was tested on the same data, so expect to retune.
+- **Design lesson:** forecasting every service level separately re-extrapolated a *finished* downgrade (a flat customer showed +35%). Forecasting the customer total and splitting by its recent level mix fixed it (+0.2%) at similar accuracy. Mention this: it shows judgment.
+- The engine surfaced **8 of 8** stories we planted. We planted them, so this proves the method works, not that real data will behave.

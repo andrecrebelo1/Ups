@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body>
+<title>Volume &amp; Revenue Copilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout concept: a planner's console. One persistent headline (the "why" in one sentence), a scenario control that
+   re-runs everything, then four working screens. Price = teal, mix = amber, alerts = red; those three never change meaning. */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#E8EEF2; --line:#D3DCE3;
+  --fg:#13202B; --muted:#566676; --price:#0B7683; --mix:#BF6A12; --alert:#C23B52;
+  --good:#1B7F4B; --bad:#B4372F; --focus:#1C5FD1; --grid:#E1E8ED;
+  --font-display:'Space Grotesk','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-text:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E161D; --surface:#16212A; --surface-2:#1E2C37; --line:#2B3B48;
+    --fg:#E6EDF3; --muted:#97A8B7; --price:#38B6C2; --mix:#EFA24B; --alert:#F27B8D;
+    --good:#4CC38A; --bad:#F0867D; --focus:#7AA7FF; --grid:#22313C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E161D; --surface:#16212A; --surface-2:#1E2C37; --line:#2B3B48;
+  --fg:#E6EDF3; --muted:#97A8B7; --price:#38B6C2; --mix:#EFA24B; --alert:#F27B8D;
+  --good:#4CC38A; --bad:#F0867D; --focus:#7AA7FF; --grid:#22313C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-text);font-size:15px;line-height:1.5;margin:0;
+  padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:17px}
+.badge{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted);background:var(--surface)}
+
+.headline{display:flex;flex-direction:column;gap:12px;padding-block:6px 4px}
+.headline h1{font-size:clamp(24px,4.2vw,38px);line-height:1.12;font-weight:700;max-width:26ch}
+.headline .sub{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:60ch}
+.headline .sub b{color:var(--fg);font-weight:600}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--surface-2);max-width:640px}
+.split i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c,var(--muted));vertical-align:-1px}
+
+.scenario{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.scenario .t{font-family:var(--font-display);font-weight:700;font-size:16px}
+.scenario .c{font-size:13px;color:var(--muted);max-width:52ch}
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:10px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:7px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+
+@media (max-width:560px){.seg{width:100%}.seg button{flex:1;padding:8px 4px}}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:transparent;padding:10px 14px;font-weight:600;font-size:14.5px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--price)}
+
+.panel{display:flex;flex-direction:column;gap:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h2{font-size:17px;margin-bottom:2px}
+.card .hint{font-size:13px;color:var(--muted);margin-bottom:10px}
+.chart{width:100%;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--font-text);fill:var(--muted);font-size:11.5px}
+svg .val{fill:var(--fg);font-weight:600}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--line);stroke-width:1}
+
+.briefing p{font-size:16px;max-width:68ch}
+.verified{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--good);background:var(--surface-2);border-radius:8px;padding:6px 10px}
+.fine{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:70ch}
+
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.actions{grid-template-columns:minmax(0,1fr)}}
+.action{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.action .who{font-family:var(--font-display);font-weight:700;font-size:15px}
+.action .re{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.tscroll{overflow-x:auto}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor}
+.chip.up{color:var(--good)} .chip.down{color:var(--bad)} .chip.flat{color:var(--muted)}
+
+.bt{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.bt .row{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13.5px}
+.bt .bar{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.bt .bar i{display:block;height:100%;background:var(--price)}
+.bt .bar i.naive{background:var(--muted)}
+
+.slider{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.slider input{flex:1 1 220px;min-width:0;accent-color:var(--alert)}
+.score{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}
+.score b{font-family:var(--font-display);font-size:22px;font-weight:700}
+.alerts{display:flex;flex-direction:column;gap:10px}
+.alert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--alert);border-radius:10px;background:var(--surface)}
+.alert .d{font-weight:600}
+.alert .p{font-family:var(--font-display);font-weight:700;color:var(--alert)}
+.alert .x{grid-column:1 / -1;font-size:13.5px;color:var(--muted)}
+
+.msg{max-width:620px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.msg .from{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.msg h3{font-size:19px}
+.msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.msg .btns{display:flex;gap:8px;flex-wrap:wrap}
+.msg .btns span{opacity:.65;border:1px dashed var(--line);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;max-width:90ch}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="12" width="5" height="11" rx="1.5" fill="var(--price)"/><rect x="10.5" y="6" width="5" height="17" rx="1.5" fill="var(--mix)"/><rect x="18" y="2" width="5" height="21" rx="1.5" fill="var(--fg)"/></svg>
+      Volume &amp; Revenue Copilot
+    </div>
+    <span class="badge">Prototype &middot; simulated data</span>
+  </header>
+
+  <section class="headline" aria-live="polite" id="headline"></section>
+
+  <section class="scenario" aria-label="Scenario">
+    <div>
+      <div class="t">What if the largest account cuts volume?</div>
+      <div class="c">A simulated change applied to the forecast from today. Everything below, including the briefing, recomputes.</div>
+    </div>
+    <div class="seg" role="group" aria-label="Largest account volume change" id="seg"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Screens" id="tabs"></nav>
+
+  <section class="panel" id="p-why" role="tabpanel" hidden></section>
+  <section class="panel" id="p-forecast" role="tabpanel" hidden></section>
+  <section class="panel" id="p-radar" role="tabpanel" hidden></section>
+  <section class="panel" id="p-digest" role="tabpanel" hidden></section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+const DATA = {"meta":{"data_end":"2026-06-30","horizon_days":28,"rows":15324,"ly_window":["Jul 02","Jul 29"]},"backtest":{"wape":{"calendar_model":1.8,"seasonal_naive":3.45},"bias":{"calendar_model":-0.48,"seasonal_naive":-0.03},"folds":12,"horizon_days":28,"band":"80%","band_coverage_in_sample":79.0},"history":[{"label":"Dec 31","pieces":10420692.0},{"label":"Jan 07","pieces":10250165.0},{"label":"Jan 14","pieces":10283232.0},{"label":"Jan 21","pieces":10373358.0},{"label":"Jan 28","pieces":10276597.0},{"label":"Feb 04","pieces":10275221.0},{"label":"Feb 11","pieces":10370616.0},{"label":"Feb 18","pieces":10474771.0},{"label":"Feb 25","pieces":10491543.0},{"label":"Mar 04","pieces":10417297.0},{"label":"Mar 11","pieces":10520410.0},{"label":"Mar 18","pieces":10511261.0},{"label":"Mar 25","pieces":10541202.0},{"label":"Apr 01","pieces":10614513.0},{"label":"Apr 08","pieces":10691350.0},{"label":"Apr 15","pieces":10698926.0},{"label":"Apr 22","pieces":10790760.0},{"label":"Apr 29","pieces":10782008.0},{"label":"May 06","pieces":10824929.0},{"label":"May 13","pieces":10909014.0},{"label":"May 20","pieces":10880119.0},{"label":"May 27","pieces":10911488.0},{"label":"Jun 03","pieces":10839026.0},{"label":"Jun 10","pieces":10862533.0},{"label":"Jun 17","pieces":10872993.0},{"label":"Jun 24","pieces":10866766.0}],"scenarios":{"0":{"shock":0,"facts":{"horizon_days":28,"volume_change_pct":-3.9,"rpp_ly":13.18,"rpp_fc":13.54,"rpp_delta":0.36,"price_share_pct":16,"mix_share_pct":84,"top1_contribution":0.17,"top2_contribution":0.15,"rev_delta_musd":-7.7,"rev_volume_musd":-10.3,"rev_rate_musd":2.6,"decl_vol_pct":-17.4,"grow_vol_pct":11.8,"grow_rpp":19.15},"briefing":"Over the next 28 days we expect 3.9% fewer pieces than the same days last year, while revenue per piece moves +0.36 to $13.54 (from $13.18). Of that change in revenue per piece, 16% is price (the same services earning more) and 84% is mix (volume shifting between segments and services). The biggest movers are Large accounts (+0.17 per piece) and Small business (+0.15 per piece). Revenue is expected to change by -7.7 $M: volume -10.3 $M and rate +2.6 $M.","actions":[{"owner":"Operations","action":"Plan for 17.4% fewer pieces from Large accounts over the next 28 days; review sort and route capacity where that volume sits.","trigger":"Re-plan if weekly volume stays below the lower edge of the band for two weeks."},{"owner":"Finance","action":"Treat the 84% mix-driven part of the revenue-per-piece change as fragile; count the 16% price-driven part as durable only after checking customer response.","trigger":"Review when the share of volume in the lowest-yield service moves by more than a few points."},{"owner":"Marketing","action":"Healthcare volume is +11.8% at $19.15 per piece: prioritise acquisition and retention there.","trigger":"Revisit when its volume growth fades or its revenue per piece falls below the network average."}],"verify":{"numbers_checked":18,"ungrounded":[]},"waterfall":{"start":13.18,"rate":0.06,"mix":0.31,"end":13.54},"revenue_bridge_musd":{"volume":-10.3,"rate":2.6,"delta":-7.7},"dims":{"segment":[{"name":"Large accounts","key":"large_account","rate":0.014,"mix":0.153,"contribution":0.167,"pieces0":17766768.0,"pieces1":14681734.0,"rpp0":9.98,"rpp1":9.93,"vol_pct":-17.4},{"name":"Small business","key":"smb","rate":0.022,"mix":0.126,"contribution":0.148,"pieces0":11524021.0,"pieces1":12358667.0,"rpp0":17.31,"rpp1":17.42,"vol_pct":7.2},{"name":"Healthcare","key":"healthcare","rate":0.007,"mix":0.071,"contribution":0.078,"pieces0":3360442.0,"pieces1":3758279.0,"rpp0":19.04,"rpp1":19.15,"vol_pct":11.8},{"name":"Other B2C","key":"b2c_other","rate":0.015,"mix":-0.043,"contribution":-0.028,"pieces0":12707265.0,"pieces1":12768856.0,"rpp0":12.35,"rpp1":12.29,"vol_pct":0.5}],"service":[{"name":"Ground","key":"ground","rate":0.035,"mix":0.255,"contribution":0.289,"pieces0":31746587.0,"pieces1":30049950.0,"rpp0":11.64,"rpp1":12.03,"vol_pct":-5.3},{"name":"Air","key":"air","rate":0.017,"mix":0.091,"contribution":0.108,"pieces0":4508915.0,"pieces1":4298920.0,"rpp0":36.05,"rpp1":37.31,"vol_pct":-4.7},{"name":"Ground Saver","key":"ground_saver","rate":0.006,"mix":-0.039,"contribution":-0.033,"pieces0":9102994.0,"pieces1":9218666.0,"rpp0":7.21,"rpp1":7.38,"vol_pct":1.3}]},"weeks":[{"label":"Jul 01","point":10913884.315324068,"lo":10686269.504250702,"hi":11135530.557170775,"baseline":10913884.315324068},{"label":"Jul 08","point":10912383.671418536,"lo":10684800.157064943,"hi":11133999.437215434,"baseline":10912383.671418536},{"label":"Jul 15","point":10891580.013501808,"lo":10664430.370401522,"hi":11112773.285119668,"baseline":10891580.013501808},{"label":"Jul 22","point":10849688.331452046,"lo":10623412.361465732,"hi":11070030.83961826,"baseline":10849688.331452046}],"volume_change_pct":-3.9,"total_pieces":{"ly":45358496.0,"fc":43567536.0}},"10":{"shock":10,"facts":{"horizon_days":28,"volume_change_pct":-7.2,"rpp_ly":13.18,"rpp_fc":13.67,"rpp_delta":0.49,"price_share_pct":12,"mix_share_pct":88,"top1_contribution":0.25,"top2_contribution":0.19,"rev_delta_musd":-22.3,"rev_volume_musd":-24.8,"rev_rate_musd":2.5,"decl_vol_pct":-25.6,"grow_vol_pct":11.8,"grow_rpp":19.15},"briefing":"Over the next 28 days we expect 7.2% fewer pieces than the same days last year, while revenue per piece moves +0.49 to $13.67 (from $13.18). Of that change in revenue per piece, 12% is price (the same services earning more) and 88% is mix (volume shifting between segments and services). The biggest movers are Large accounts (+0.25 per piece) and Small business (+0.19 per piece). Revenue is expected to change by -22.3 $M: volume -24.8 $M and rate +2.5 $M.","actions":[{"owner":"Operations","action":"Plan for 25.6% fewer pieces from Large accounts over the next 28 days; review sort and route capacity where that volume sits.","trigger":"Re-plan if weekly volume stays below the lower edge of the band for two weeks."},{"owner":"Finance","action":"Treat the 88% mix-driven part of the revenue-per-piece change as fragile; count the 12% price-driven part as durable only after checking customer response.","trigger":"Review when the share of volume in the lowest-yield service moves by more than a few points."},{"owner":"Marketing","action":"Healthcare volume is +11.8% at $19.15 per piece: prioritise acquisition and retention there.","trigger":"Revisit when its volume growth fades or its revenue per piece falls below the network average."}],"verify":{"numbers_checked":18,"ungrounded":[]},"waterfall":{"start":13.18,"rate":0.06,"mix":0.43,"end":13.67},"revenue_bridge_musd":{"volume":-24.8,"rate":2.5,"delta":-22.3},"dims":{"segment":[{"name":"Large accounts","key":"large_account","rate":0.013,"mix":0.237,"contribution":0.251,"pieces0":17766768.0,"pieces1":13213560.0,"rpp0":9.98,"rpp1":9.93,"vol_pct":-25.6},{"name":"Small business","key":"smb","rate":0.023,"mix":0.163,"contribution":0.186,"pieces0":11524021.0,"pieces1":12358667.0,"rpp0":17.31,"rpp1":17.42,"vol_pct":7.2},{"name":"Healthcare","key":"healthcare","rate":0.007,"mix":0.087,"contribution":0.095,"pieces0":3360442.0,"pieces1":3758279.0,"rpp0":19.04,"rpp1":19.15,"vol_pct":11.8},{"name":"Other B2C","key":"b2c_other","rate":0.015,"mix":-0.055,"contribution":-0.04,"pieces0":12707265.0,"pieces1":12768856.0,"rpp0":12.35,"rpp1":12.29,"vol_pct":0.5}],"service":[{"name":"Ground","key":"ground","rate":0.035,"mix":0.331,"contribution":0.366,"pieces0":31746587.0,"pieces1":29045658.0,"rpp0":11.64,"rpp1":12.14,"vol_pct":-8.5},{"name":"Air","key":"air","rate":0.017,"mix":0.126,"contribution":0.143,"pieces0":4508915.0,"pieces1":4155430.0,"rpp0":36.05,"rpp1":37.65,"vol_pct":-7.8},{"name":"Ground Saver","key":"ground_saver","rate":0.006,"mix":-0.024,"contribution":-0.018,"pieces0":9102994.0,"pieces1":8898275.0,"rpp0":7.21,"rpp1":7.44,"vol_pct":-2.2}]},"weeks":[{"label":"Jul 01","point":10544310.83995228,"lo":10324403.67854278,"hi":10758451.543941366,"baseline":10913884.315324068},{"label":"Jul 08","point":10544066.457654411,"lo":10324164.392966567,"hi":10758202.198569274,"baseline":10912383.671418536},{"label":"Jul 15","point":10525152.874995494,"lo":10305645.263045032,"hi":10738904.506605633,"baseline":10891580.013501808},{"label":"Jul 22","point":10485832.7725687,"lo":10267145.202083465,"hi":10698785.866034204,"baseline":10849688.331452046}],"volume_change_pct":-7.2,"total_pieces":{"ly":45358496.0,"fc":42099363.0}},"20":{"shock":20,"facts":{"horizon_days":28,"volume_change_pct":-10.4,"rpp_ly":13.18,"rpp_fc":13.8,"rpp_delta":0.63,"price_share_pct":9,"mix_share_pct":91,"top1_contribution":0.34,"top2_contribution":0.23,"rev_delta_musd":-36.9,"rev_volume_musd":-39.4,"rev_rate_musd":2.5,"decl_vol_pct":-33.9,"grow_vol_pct":11.8,"grow_rpp":19.15},"briefing":"Over the next 28 days we expect 10.4% fewer pieces than the same days last year, while revenue per piece moves +0.63 to $13.80 (from $13.18). Of that change in revenue per piece, 9% is price (the same services earning more) and 91% is mix (volume shifting between segments and services). The biggest movers are Large accounts (+0.34 per piece) and Small business (+0.23 per piece). Revenue is expected to change by -36.9 $M: volume -39.4 $M and rate +2.5 $M.","actions":[{"owner":"Operations","action":"Plan for 33.9% fewer pieces from Large accounts over the next 28 days; review sort and route capacity where that volume sits.","trigger":"Re-plan if weekly volume stays below the lower edge of the band for two weeks."},{"owner":"Finance","action":"Treat the 91% mix-driven part of the revenue-per-piece change as fragile; count the 9% price-driven part as durable only after checking customer response.","trigger":"Review when the share of volume in the lowest-yield service moves by more than a few points."},{"owner":"Marketing","action":"Healthcare volume is +11.8% at $19.15 per piece: prioritise acquisition and retention there.","trigger":"Revisit when its volume growth fades or its revenue per piece falls below the network average."}],"verify":{"numbers_checked":18,"ungrounded":[]},"waterfall":{"start":13.18,"rate":0.06,"mix":0.57,"end":13.8},"revenue_bridge_musd":{"volume":-39.4,"rate":2.5,"delta":-36.9},"dims":{"segment":[{"name":"Large accounts","key":"large_account","rate":0.013,"mix":0.331,"contribution":0.344,"pieces0":17766768.0,"pieces1":11745387.0,"rpp0":9.98,"rpp1":9.93,"vol_pct":-33.9},{"name":"Small business","key":"smb","rate":0.023,"mix":0.202,"contribution":0.225,"pieces0":11524021.0,"pieces1":12358667.0,"rpp0":17.31,"rpp1":17.42,"vol_pct":7.2},{"name":"Healthcare","key":"healthcare","rate":0.007,"mix":0.104,"contribution":0.112,"pieces0":3360442.0,"pieces1":3758279.0,"rpp0":19.04,"rpp1":19.15,"vol_pct":11.8},{"name":"Other B2C","key":"b2c_other","rate":0.015,"mix":-0.07,"contribution":-0.055,"pieces0":12707265.0,"pieces1":12768856.0,"rpp0":12.35,"rpp1":12.29,"vol_pct":0.5}],"service":[{"name":"Ground","key":"ground","rate":0.035,"mix":0.412,"contribution":0.448,"pieces0":31746587.0,"pieces1":28041365.0,"rpp0":11.64,"rpp1":12.26,"vol_pct":-11.7},{"name":"Air","key":"air","rate":0.017,"mix":0.163,"contribution":0.18,"pieces0":4508915.0,"pieces1":4011940.0,"rpp0":36.05,"rpp1":38.02,"vol_pct":-11.0},{"name":"Ground Saver","key":"ground_saver","rate":0.006,"mix":-0.008,"contribution":-0.002,"pieces0":9102994.0,"pieces1":8577884.0,"rpp0":7.21,"rpp1":7.52,"vol_pct":-5.8}]},"weeks":[{"label":"Jul 01","point":10174737.364580495,"lo":9962537.85283486,"hi":10381372.530711956,"baseline":10913884.315324068},{"label":"Jul 08","point":10175749.243890285,"lo":9963528.628868192,"hi":10382404.959923115,"baseline":10912383.671418536},{"label":"Jul 15","point":10158725.736489182,"lo":9946860.155688541,"hi":10365035.728091598,"baseline":10891580.013501808},{"label":"Jul 22","point":10121977.213685354,"lo":9910878.042701196,"hi":10327540.892450145,"baseline":10849688.331452046}],"volume_change_pct":-10.4,"total_pieces":{"ly":45358496.0,"fc":40631190.0}},"30":{"shock":30,"facts":{"horizon_days":28,"volume_change_pct":-13.7,"rpp_ly":13.18,"rpp_fc":13.95,"rpp_delta":0.77,"price_share_pct":8,"mix_share_pct":92,"top1_contribution":0.45,"top2_contribution":0.27,"rev_delta_musd":-51.5,"rev_volume_musd":-53.9,"rev_rate_musd":2.5,"decl_vol_pct":-42.2,"grow_vol_pct":11.8,"grow_rpp":19.15},"briefing":"Over the next 28 days we expect 13.7% fewer pieces than the same days last year, while revenue per piece moves +0.77 to $13.95 (from $13.18). Of that change in revenue per piece, 8% is price (the same services earning more) and 92% is mix (volume shifting between segments and services). The biggest movers are Large accounts (+0.45 per piece) and Small business (+0.27 per piece). Revenue is expected to change by -51.5 $M: volume -53.9 $M and rate +2.5 $M.","actions":[{"owner":"Operations","action":"Plan for 42.2% fewer pieces from Large accounts over the next 28 days; review sort and route capacity where that volume sits.","trigger":"Re-plan if weekly volume stays below the lower edge of the band for two weeks."},{"owner":"Finance","action":"Treat the 92% mix-driven part of the revenue-per-piece change as fragile; count the 8% price-driven part as durable only after checking customer response.","trigger":"Review when the share of volume in the lowest-yield service moves by more than a few points."},{"owner":"Marketing","action":"Healthcare volume is +11.8% at $19.15 per piece: prioritise acquisition and retention there.","trigger":"Revisit when its volume growth fades or its revenue per piece falls below the network average."}],"verify":{"numbers_checked":18,"ungrounded":[]},"waterfall":{"start":13.18,"rate":0.06,"mix":0.71,"end":13.95},"revenue_bridge_musd":{"volume":-53.9,"rate":2.5,"delta":-51.5},"dims":{"segment":[{"name":"Large accounts","key":"large_account","rate":0.012,"mix":0.436,"contribution":0.448,"pieces0":17766768.0,"pieces1":10277214.0,"rpp0":9.98,"rpp1":9.93,"vol_pct":-42.2},{"name":"Small business","key":"smb","rate":0.023,"mix":0.242,"contribution":0.265,"pieces0":11524021.0,"pieces1":12358667.0,"rpp0":17.31,"rpp1":17.42,"vol_pct":7.2},{"name":"Healthcare","key":"healthcare","rate":0.008,"mix":0.122,"contribution":0.13,"pieces0":3360442.0,"pieces1":3758279.0,"rpp0":19.04,"rpp1":19.15,"vol_pct":11.8},{"name":"Other B2C","key":"b2c_other","rate":0.016,"mix":-0.088,"contribution":-0.072,"pieces0":12707265.0,"pieces1":12768856.0,"rpp0":12.35,"rpp1":12.29,"vol_pct":0.5}],"service":[{"name":"Ground","key":"ground","rate":0.036,"mix":0.5,"contribution":0.536,"pieces0":31746587.0,"pieces1":27037073.0,"rpp0":11.64,"rpp1":12.39,"vol_pct":-14.8},{"name":"Air","key":"air","rate":0.017,"mix":0.202,"contribution":0.22,"pieces0":4508915.0,"pieces1":3868450.0,"rpp0":36.05,"rpp1":38.41,"vol_pct":-14.2},{"name":"Ground Saver","key":"ground_saver","rate":0.006,"mix":0.01,"contribution":0.016,"pieces0":9102994.0,"pieces1":8257494.0,"rpp0":7.21,"rpp1":7.59,"vol_pct":-9.3}]},"weeks":[{"label":"Jul 01","point":9805163.889208706,"lo":9600672.027126936,"hi":10004293.517482543,"baseline":10913884.315324068},{"label":"Jul 08","point":9807432.030126158,"lo":9602892.864769816,"hi":10006607.721276952,"baseline":10912383.671418536},{"label":"Jul 15","point":9792298.59798287,"lo":9588075.048332052,"hi":9991166.949577564,"baseline":10891580.013501808},{"label":"Jul 22","point":9758121.654802006,"lo":9554610.883318925,"hi":9956295.918866085,"baseline":10849688.331452046}],"volume_change_pct":-13.7,"total_pieces":{"ly":45358496.0,"fc":39163016.0}}},"radar":{"labels":["2023-01-01","2023-01-08","2023-01-15","2023-01-22","2023-01-29","2023-02-05","2023-02-12","2023-02-19","2023-02-26","2023-03-05","2023-03-12","2023-03-19","2023-03-26","2023-04-02","2023-04-09","2023-04-16","2023-04-23","2023-04-30","2023-05-07","2023-05-14","2023-05-21","2023-05-28","2023-06-04","2023-06-11","2023-06-18","2023-06-25","2023-07-02","2023-07-09","2023-07-16","2023-07-23","2023-07-30","2023-08-06","2023-08-13","2023-08-20","2023-08-27","2023-09-03","2023-09-10","2023-09-17","2023-09-24","2023-10-01","2023-10-08","2023-10-15","2023-10-22","2023-10-29","2023-11-05","2023-11-12","2023-11-19","2023-11-26","2023-12-03","2023-12-10","2023-12-17","2023-12-24","2023-12-31","2024-01-07","2024-01-14","2024-01-21","2024-01-28","2024-02-04","2024-02-11","2024-02-18","2024-02-25","2024-03-03","2024-03-10","2024-03-17","2024-03-24","2024-03-31","2024-04-07","2024-04-14","2024-04-21","2024-04-28","2024-05-05","2024-05-12","2024-05-19","2024-05-26","2024-06-02","2024-06-09","2024-06-16","2024-06-23","2024-06-30","2024-07-07","2024-07-14","2024-07-21","2024-07-28","2024-08-04","2024-08-11","2024-08-18","2024-08-25","2024-09-01","2024-09-08","2024-09-15","2024-09-22","2024-09-29","2024-10-06","2024-10-13","2024-10-20","2024-10-27","2024-11-03","2024-11-10","2024-11-17","2024-11-24","2024-12-01","2024-12-08","2024-12-15","2024-12-22","2024-12-29","2025-01-05","2025-01-12","2025-01-19","2025-01-26","2025-02-02","2025-02-09","2025-02-16","2025-02-23","2025-03-02","2025-03-09","2025-03-16","2025-03-23","2025-03-30","2025-04-06","2025-04-13","2025-04-20","2025-04-27","2025-05-04","2025-05-11","2025-05-18","2025-05-25","2025-06-01","2025-06-08","2025-06-15","2025-06-22","2025-06-29","2025-07-06","2025-07-13","2025-07-20","2025-07-27","2025-08-03","2025-08-10","2025-08-17","2025-08-24","2025-08-31","2025-09-07","2025-09-14","2025-09-21","2025-09-28","2025-10-05","2025-10-12","2025-10-19","2025-10-26","2025-11-02","2025-11-09","2025-11-16","2025-11-23","2025-11-30","2025-12-07","2025-12-14","2025-12-21","2025-12-28","2026-01-04","2026-01-11","2026-01-18","2026-01-25","2026-02-01","2026-02-08","2026-02-15","2026-02-22","2026-03-01","2026-03-08","2026-03-15","2026-03-22","2026-03-29","2026-04-05","2026-04-12","2026-04-19","2026-04-26","2026-05-03","2026-05-10","2026-05-17","2026-05-24","2026-05-31","2026-06-07","2026-06-14","2026-06-21","2026-06-28","2026-07-05"],"rpp":[10.489,10.524,10.549,10.573,10.53,10.569,10.557,10.56,10.556,10.55,10.524,10.562,10.55,10.582,10.574,10.626,10.59,10.594,10.622,10.607,10.624,10.655,10.652,10.655,10.633,10.658,10.642,10.63,10.634,10.63,10.685,10.7,10.718,10.721,10.697,10.717,10.751,10.714,10.737,10.737,10.729,10.762,10.729,10.742,10.758,10.777,10.776,10.78,10.785,10.736,10.823,10.782,10.793,11.4,11.41,11.416,11.429,11.399,11.395,11.424,11.4,11.45,11.458,11.452,11.473,11.469,11.463,11.495,11.508,11.496,11.52,11.523,11.522,11.524,11.505,11.516,11.568,11.563,11.563,11.565,11.559,11.568,11.555,11.615,11.594,11.6,11.605,11.634,11.599,11.58,11.582,11.629,11.643,11.634,11.654,11.678,11.636,11.681,11.668,11.671,11.666,11.671,11.705,11.718,11.691,12.165,12.467,12.418,12.453,12.477,12.463,12.485,12.484,12.572,13.068,13.064,13.081,13.094,13.102,13.066,13.105,13.127,13.118,13.115,13.109,13.141,13.105,13.132,13.152,13.137,13.157,13.15,13.175,13.213,13.154,13.198,13.23,13.199,13.213,13.253,13.252,13.229,13.222,13.241,12.879,12.737,12.741,12.743,12.73,12.72,12.731,12.741,12.753,12.757,12.763,12.792,12.788,13.046,13.378,13.44,13.417,13.393,13.456,13.431,13.383,13.422,13.45,13.464,13.465,13.475,13.509,13.458,13.476,13.454,13.486,13.466,13.489,13.475,13.528,13.56,13.492,13.499,13.518,13.501],"flags":[{"date":"2023-07-24","idx":30,"change_pct":1.5,"rate":0.007,"mix":0.063,"total":0.071,"top_segment":"Large accounts","top_contribution":0.039},{"date":"2024-01-01","idx":53,"change_pct":6.7,"rate":0.588,"mix":0.04,"total":0.628,"top_segment":"Large accounts","top_contribution":0.244},{"date":"2024-06-10","idx":76,"change_pct":1.4,"rate":0.005,"mix":0.05,"total":0.055,"top_segment":"Small business","top_contribution":0.025},{"date":"2024-12-30","idx":105,"change_pct":7.0,"rate":0.693,"mix":0.05,"total":0.743,"top_segment":"Small business","top_contribution":0.307},{"date":"2025-03-03","idx":114,"change_pct":4.8,"rate":0.555,"mix":0.056,"total":0.611,"top_segment":"Large accounts","top_contribution":0.205},{"date":"2026-01-05","idx":158,"change_pct":3.3,"rate":0.6,"mix":0.024,"total":0.624,"top_segment":"Small business","top_contribution":0.217}],"planted":[{"date":"2024-01-01","name":"Annual rate increase"},{"date":"2025-01-01","name":"Annual rate increase"},{"date":"2025-03-01","name":"Fuel-surcharge shock starts"},{"date":"2025-10-01","name":"Fuel-surcharge shock ends"},{"date":"2026-01-01","name":"Annual rate increase"}]}};
+const SC = DATA.scenarios;
+let cur = '0';
+const TABS = [['why','Why engine'],['forecast','Forecast'],['radar','RPP radar'],['digest','Digest']];
+let tab = TABS.some(t => '#'+t[0] === location.hash) ? location.hash.slice(1) : 'why';
+let thr = 3;
+
+const $ = (s, el = document) => el.querySelector(s);
+const sgn = x => x > 0 ? '+' : x < 0 ? '−' : '';
+const F = {
+  pct: (x, d = 1) => sgn(x) + Math.abs(x).toFixed(d) + '%',
+  usd: (x, d = 2) => sgn(x) + '$' + Math.abs(x).toFixed(d),
+  abs: (x, d = 2) => '$' + x.toFixed(d),
+  mm: (x, d = 1) => (x / 1e6).toFixed(d),
+  sm: (x, d = 1) => sgn(x) + '$' + Math.abs(x).toFixed(d) + 'M',
+  sg: (x, d = 2) => Math.abs(x) < 0.5 * Math.pow(10, -d) ? (0).toFixed(d) : sgn(x) + Math.abs(x).toFixed(d),
+};
+const mi = s => s.replace(/-(?=\d)/g, '−');   // typographic minus for text coming from the engine
+
+function renderHeadline() {
+  const s = SC[cur], f = s.facts;
+  const volWord = f.volume_change_pct < 0 ? 'down' : 'up';
+  const rppWord = f.rpp_delta < 0 ? 'down' : 'up';
+  const conj = (f.volume_change_pct < 0) !== (f.rpp_delta < 0) ? 'yet' : 'and';
+  const p = f.price_share_pct, m = f.mix_share_pct, ok = p >= 0 && m >= 0 && p <= 100 && m <= 100;
+  $('#headline').innerHTML = `
+    <div class="eyebrow">Next ${f.horizon_days} days vs the same days last year</div>
+    <h1>Volume is ${volWord} ${Math.abs(f.volume_change_pct).toFixed(1)}%, ${conj} revenue per piece is ${rppWord} ${F.abs(Math.abs(f.rpp_delta))}.</h1>
+    <p class="sub">${ok ? `${p < 50 ? 'Only ' : ''}<b>${p}%</b> of that change is price. <b>${m}%</b> is mix: volume moving between segments and services.` :
+      `Price and mix pull in opposite directions: price ${p}%, mix ${m}%.`}</p>
+    ${ok ? `<div class="split" role="img" aria-label="Price ${p} percent, mix ${m} percent"><i style="width:${p}%;background:var(--price)"></i><i style="width:${m}%;background:var(--mix)"></i></div>` : ''}
+    <div class="legend"><span style="--c:var(--price)">Price: same service earns more</span><span style="--c:var(--mix)">Mix: volume shifts between segments and services</span></div>`;
+}
+
+function renderControls() {
+  $('#seg').innerHTML = Object.keys(SC).map(k =>
+    `<button type="button" data-s="${k}" aria-pressed="${k === cur}">${k === '0' ? 'No change' : '−' + k + '%'}</button>`).join('');
+  $('#seg').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.s; renderControls(); renderHeadline(); renderActive(); };
+  $('#tabs').innerHTML = TABS.map(([id, label]) =>
+    `<button type="button" role="tab" id="t-${id}" aria-selected="${id === tab}" aria-controls="p-${id}" data-t="${id}">${label}</button>`).join('');
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; setTab(b.dataset.t); };
+}
+function setTab(id) {
+  tab = id;
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  TABS.forEach(([t]) => { $('#p-' + t).hidden = t !== id; $('#t-' + t).setAttribute('aria-selected', t === id); });
+  renderActive();
+}
+function renderActive() { ({ why: renderWhy, forecast: renderForecast, radar: renderRadar, digest: renderDigest })[tab](); }
+
+/* ---------- charts (plain SVG, sized to the container) ---------- */
+function waterfall(el, w) {
+  const W = el.clientWidth; if (!W) return;
+  const H = 250, m = { l: 8, r: 8, t: 28, b: 40 };
+  const mid = w.start + w.rate, d = Math.abs(w.end - w.start);
+  const lo = Math.min(w.start, w.end, mid) - Math.max(0.2, d * 0.9), hi = Math.max(w.start, w.end, mid) + Math.max(0.05, d * 0.3);
+  const y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  const items = [
+    { l: 'Same days last year', a: lo, b: w.start, t: F.abs(w.start), c: 'var(--muted)' },
+    { l: 'Price', a: w.start, b: mid, t: F.usd(w.rate), c: 'var(--price)' },
+    { l: 'Mix', a: mid, b: w.end, t: F.usd(w.mix), c: 'var(--mix)' },
+    { l: 'Forecast', a: lo, b: w.end, t: F.abs(w.end), c: 'var(--fg)' },
+  ];
+  const cw = (W - m.l - m.r) / items.length, bw = Math.min(70, cw * 0.58);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue per piece bridge: ${F.abs(w.start)} to ${F.abs(w.end)}">`;
+  items.forEach((it, i) => {
+    const x = m.l + cw * i + (cw - bw) / 2, top = y(Math.max(it.a, it.b)), bot = y(Math.min(it.a, it.b));
+    s += `<rect x="${x}" y="${top}" width="${bw}" height="${Math.max(2, bot - top)}" rx="3" fill="${it.c}"/>`;
+    s += `<text class="val num" x="${x + bw / 2}" y="${top - 7}" text-anchor="middle">${it.t}</text>`;
+    s += `<text x="${x + bw / 2}" y="${H - m.b + 17}" text-anchor="middle">${it.l}</text>`;
+    if (i < 3) { const lv = i === 0 ? w.start : i === 1 ? mid : w.end; s += `<line x1="${x + bw}" x2="${x + cw}" y1="${y(lv)}" y2="${y(lv)}" stroke="var(--line)" stroke-dasharray="3 3"/>`; }
+  });
+  s += `<text x="${m.l}" y="${H - 4}" style="font-size:11px">Axis starts at ${F.abs(lo, 2)}</text></svg>`;
+  el.innerHTML = s;
+}
+
+function drivers(el, dims) {
+  const W = el.clientWidth; if (!W) return;
+  const groups = [['By segment', dims.segment], ['By service', dims.service]];
+  const rows = []; groups.forEach(([g, list]) => { rows.push({ g }); list.forEach(e => rows.push(e)); });
+  let pos = 0.001, neg = 0.001;
+  rows.filter(r => !r.g).forEach(r => { const p = Math.max(0, r.rate) + Math.max(0, r.mix), n = Math.min(0, r.rate) + Math.min(0, r.mix); pos = Math.max(pos, p); neg = Math.min(neg, n); });
+  neg = Math.abs(neg);
+  const lw = Math.min(150, W * 0.36), vw = 52, area = W - lw - vw - 8;
+  const zx = lw + area * (neg / (pos + neg)), sc = area / (pos + neg);
+  let y = 6, s = '';
+  rows.forEach(r => {
+    if (r.g) { s += `<text x="0" y="${y + 12}" style="font-weight:600;letter-spacing:.06em;font-size:11px">${r.g.toUpperCase()}</text>`; y += 24; return; }
+    const cy = y + 10; s += `<text x="0" y="${cy + 4}" style="fill:var(--fg)">${r.name}</text>`;
+    s += `<text x="0" y="${cy + 17}" style="font-size:10.5px">${r.vol_pct == null ? '' : F.pct(r.vol_pct) + ' volume'}</text>`;
+    let px = zx, nx = zx;
+    [['rate', 'var(--price)'], ['mix', 'var(--mix)']].forEach(([k, c]) => {
+      const v = r[k], wv = Math.abs(v) * sc;
+      if (v >= 0) { s += `<rect x="${px}" y="${cy - 8}" width="${wv}" height="18" fill="${c}" rx="2"/>`; px += wv; }
+      else { nx -= wv; s += `<rect x="${nx}" y="${cy - 8}" width="${wv}" height="18" fill="${c}" rx="2"/>`; }
+    });
+    s += `<text class="val num" x="${Math.max(px, zx) + 6}" y="${cy + 5}">${F.sg(r.contribution)}</text>`;
+    y += 38;
+  });
+  s += `<line class="axis" x1="${zx}" x2="${zx}" y1="0" y2="${y}"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${y + 2}" role="img" aria-label="Contribution to the change in revenue per piece, by segment and by service">${s}</svg>`;
+}
+
+function forecastChart(el, sc) {
+  const W = el.clientWidth; if (!W) return;
+  const H = Math.round(Math.min(300, Math.max(220, W * 0.42))), m = { l: 44, r: 14, t: 14, b: 26 };
+  const hist = DATA.history, wk = sc.weeks, n = hist.length + wk.length;
+  const all = [...hist.map(h => h.pieces), ...wk.flatMap(w => [w.lo, w.hi, w.baseline])];
+  const lo = Math.floor(Math.min(...all) / 5e5) * 5e5 - 5e5, hi = Math.ceil(Math.max(...all) / 5e5) * 5e5 + 5e5;
+  const x = i => m.l + (W - m.l - m.r) * i / (n - 1), y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly volume, 26 weeks of history and a 4 week forecast with an 80 percent band">`;
+  for (let v = Math.ceil(lo / 5e5) * 5e5; v <= hi; v += 5e5) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" class="num">${F.mm(v, 1)}M</text>`;
+  const labels = [...hist.map(h => h.label), ...wk.map(w => w.label)];
+  labels.forEach((l, i) => { if (i % 5 === 0 || i === n - 1) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
+  const t0 = hist.length - 1;
+  s += `<line x1="${x(t0)}" x2="${x(t0)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${x(t0) - 6}" y="${m.t + 10}" text-anchor="end">history</text><text x="${x(t0) + 6}" y="${m.t + 10}">forecast</text>`;
+  const up = wk.map((w, i) => `${x(t0 + 1 + i)},${y(w.hi)}`), dn = wk.map((w, i) => `${x(t0 + 1 + i)},${y(w.lo)}`).reverse();
+  s += `<polygon points="${x(t0)},${y(hist[t0].pieces)} ${up.join(' ')} ${dn.join(' ')}" fill="var(--price)" opacity=".16"/>`;
+  s += `<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="${hist.map((h, i) => `${x(i)},${y(h.pieces)}`).join(' ')}"/>`;
+  if (sc.shock > 0) s += `<polyline fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" points="${x(t0)},${y(hist[t0].pieces)} ${wk.map((w, i) => `${x(t0 + 1 + i)},${y(w.baseline)}`).join(' ')}"/>`;
+  s += `<polyline fill="none" stroke="var(--price)" stroke-width="2.5" points="${x(t0)},${y(hist[t0].pieces)} ${wk.map((w, i) => `${x(t0 + 1 + i)},${y(w.point)}`).join(' ')}"/>`;
+  const last = wk[wk.length - 1];
+  s += `<circle cx="${x(n - 1)}" cy="${y(last.point)}" r="4.5" fill="var(--price)"/><text class="val num" x="${x(n - 1) - 8}" y="${y(last.point) - 10}" text-anchor="end">${F.mm(last.point, 2)}M / week</text></svg>`;
+  el.innerHTML = s;
+}
+
+function radarChart(el) {
+  const W = el.clientWidth; if (!W) return;
+  const R = DATA.radar, H = 260, m = { l: 44, r: 14, t: 14, b: 40 }, n = R.rpp.length;
+  const lo = Math.floor(Math.min(...R.rpp) - 0.3), hi = Math.ceil(Math.max(...R.rpp) + 0.3);
+  const x = i => m.l + (W - m.l - m.r) * i / (n - 1), y = v => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+  const idxOf = d => { let b = 0, bd = 1e18; R.labels.forEach((l, i) => { const k = Math.abs(Date.parse(l) - Date.parse(d)); if (k < bd) { bd = k; b = i; } }); return b; };
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly revenue per piece with flagged shifts and planted events">`;
+  for (let v = lo; v <= hi; v += 2) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" class="num">$${v}</text>`;
+  let yr = '';
+  R.labels.forEach((l, i) => { if (l.slice(0, 4) !== yr) { yr = l.slice(0, 4); s += `<text x="${x(i)}" y="${H - m.b + 14}">${yr}</text>`; } });
+  s += `<polyline fill="none" stroke="var(--fg)" stroke-width="1.8" points="${R.rpp.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>`;
+  R.planted.forEach(p => { const i = idxOf(p.date), cx = x(i), cy = H - m.b + 28; s += `<path d="M${cx},${cy - 6} l5,10 h-10 z" fill="var(--muted)"><title>Planted: ${p.name} (${p.date})</title></path>`; });
+  R.flags.filter(f => Math.abs(f.change_pct) >= thr).forEach(f => {
+    const i = idxOf(f.date); s += `<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--alert)" stroke-width="1" stroke-dasharray="3 3"/><circle cx="${x(i)}" cy="${y(R.rpp[i])}" r="5.5" fill="var(--alert)"><title>${f.date}: ${F.pct(f.change_pct)}</title></circle>`;
+  });
+  s += `<text x="${m.l}" y="${H - 2}" style="font-size:11px">Triangles mark events planted in the simulated data</text></svg>`;
+  el.innerHTML = s;
+}
+
+/* ---------- screens ---------- */
+function renderWhy() {
+  const s = SC[cur], f = s.facts, el = $('#p-why');
+  el.innerHTML = `
+    <div class="grid2">
+      <div class="card"><h2>Why revenue per piece moves</h2><p class="hint">Bridge from the same days last year to the forecast.</p><div class="chart" id="c-wf"></div></div>
+      <div class="card"><h2>Who moved it</h2><p class="hint">Contribution to the change per piece: <b style="color:var(--price)">price</b> + <b style="color:var(--mix)">mix</b>. Every row adds up to the same total.</p><div class="chart" id="c-dr"></div></div>
+    </div>
+    <div class="card briefing"><div class="eyebrow">Briefing</div><p style="margin-top:8px">${mi(s.briefing)}</p>
+      <div class="verified" role="status">&#10003; Checked: ${s.verify.numbers_checked} numbers in this briefing and the actions, ${s.verify.ungrounded.length} not traceable to the data</div>
+      <p class="fine">Written from a template here. In the full build an LLM writes it from the same verified facts, and the same check rejects any number it cannot trace.</p></div>
+    <div><div class="eyebrow" style="margin-bottom:10px">Recommended actions</div>
+      <div class="actions">${s.actions.map(a => `<div class="action"><div class="who">${a.owner}</div><div>${mi(a.action)}</div><div class="re"><b>Re-check:</b> ${a.trigger}</div></div>`).join('')}</div></div>`;
+  waterfall($('#c-wf'), s.waterfall); drivers($('#c-dr'), s.dims);
+}
+
+function renderForecast() {
+  const s = SC[cur], B = DATA.backtest, el = $('#p-forecast'), mx = Math.max(B.wape.seasonal_naive, B.wape.calendar_model);
+  const chip = v => v > 3 ? '<span class="chip up">Growing</span>' : v < -3 ? '<span class="chip down">Declining</span>' : '<span class="chip flat">Stable</span>';
+  el.innerHTML = `
+    <div class="card"><h2>Weekly volume, next ${DATA.meta.horizon_days} days</h2>
+      <p class="hint">${s.shock ? `Dashed line: baseline. Solid teal line: with the largest account ${'−'}${s.shock}%. ` : ''}Shaded: 80% range from past forecast errors. Axis does not start at zero.</p><div class="chart" id="c-fc"></div></div>
+    <div class="grid2">
+      <div class="card"><h2>Growth and decline by segment</h2><p class="hint">Next ${DATA.meta.horizon_days} days vs the same days last year.</p>
+        <div class="tscroll"><table><thead><tr><th>Segment</th><th>Pieces</th><th>vs last year</th><th>Rev / piece</th><th>Status</th></tr></thead><tbody>
+        ${s.dims.segment.slice().sort((a, b) => b.pieces1 - a.pieces1).map(e => `<tr><td>${e.name}</td><td class="num">${F.mm(e.pieces1)}M</td><td class="num">${F.pct(e.vol_pct)}</td><td class="num">${F.abs(e.rpp1)}</td><td>${chip(e.vol_pct)}</td></tr>`).join('')}
+        </tbody></table></div></div>
+      <div class="card"><h2>Does it beat a naive guess?</h2><p class="hint">${B.folds} rolling back-tests of ${B.horizon_days} days on total daily volume. Lower is better (error, %).</p>
+        <div class="bt">
+          <div class="row"><span>Repeat last week</span><div class="bar"><i class="naive" style="width:${B.wape.seasonal_naive / mx * 100}%"></i></div><b class="num">${B.wape.seasonal_naive.toFixed(1)}%</b></div>
+          <div class="row"><span>This model</span><div class="bar"><i style="width:${B.wape.calendar_model / mx * 100}%"></i></div><b class="num">${B.wape.calendar_model.toFixed(1)}%</b></div>
+        </div>
+        <p class="fine">The 80% range held in ${B.band_coverage_in_sample}% of past weeks. Simulated data was built with similar seasonality, so this shows the method works, not how accurate it is on real shipments.</p></div>
+    </div>`;
+  forecastChart($('#c-fc'), s);
+}
+
+function radarScore() {
+  const R = DATA.radar, days = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
+  const vis = R.flags.filter(f => Math.abs(f.change_pct) >= thr);
+  return { vis, found: R.planted.filter(p => vis.some(f => days(f.date, p.date) <= 21)).length, total: R.planted.length,
+           fa: vis.filter(f => !R.planted.some(p => days(f.date, p.date) <= 21)).length };
+}
+function renderRadar() {
+  const el = $('#p-radar');
+  el.innerHTML = `
+    <div class="card"><h2>Weekly revenue per piece</h2><p class="hint">Red markers are shifts the detector flags. Each alert says how much was price and how much was mix.</p>
+      <div class="slider"><label for="thr"><b>Smallest shift to flag:</b> <span class="num" id="thrv"></span></label><input id="thr" type="range" min="0" max="8" step="0.5" value="${thr}"></div>
+      <div class="chart" id="c-rd" style="margin-top:8px"></div>
+      <div class="score" id="score" style="margin-top:6px"></div>
+      <p class="fine">The default was set looking at this same simulated data, so expect to retune it on real data. Lower it and small false alarms appear; raise it and real events are missed.</p></div>
+    <div class="alerts" id="alerts"></div>`;
+  $('#thr').oninput = e => { thr = +e.target.value; drawRadar(); };
+  drawRadar();
+}
+function drawRadar() {
+  const sc = radarScore(); $('#thrv').textContent = thr.toFixed(1) + '%';
+  radarChart($('#c-rd'));
+  $('#score').innerHTML = `<span><b class="num">${sc.found} of ${sc.total}</b> planted events found</span><span><b class="num" style="color:${sc.fa ? 'var(--alert)' : 'var(--good)'}">${sc.fa}</b> false alarms</span>`;
+  $('#alerts').innerHTML = sc.vis.slice().reverse().map(f => `<div class="alert"><span class="d num">${f.date}</span><span class="p num">${F.pct(f.change_pct)} revenue per piece</span>
+    <span class="x num">Price ${F.sg(f.rate, 2)} &middot; Mix ${F.sg(f.mix, 2)} per piece. Largest contributor: ${f.top_segment}.</span></div>`).join('') || '<p class="fine">No shifts at this threshold.</p>';
+}
+
+function renderDigest() {
+  const s = SC[cur], f = s.facts;
+  $('#p-digest').innerHTML = `<div class="msg">
+    <div class="from"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="12" width="5" height="11" rx="1.5" fill="var(--price)"/><rect x="10.5" y="6" width="5" height="17" rx="1.5" fill="var(--mix)"/><rect x="18" y="2" width="5" height="21" rx="1.5" fill="var(--fg)"/></svg>Copilot &middot; Monday 08:00</div>
+    <h3>Volume is ${f.volume_change_pct < 0 ? 'down' : 'up'} ${Math.abs(f.volume_change_pct).toFixed(1)}%. Revenue per piece is ${f.rpp_delta < 0 ? 'down' : 'up'} ${F.abs(Math.abs(f.rpp_delta))}. ${f.mix_share_pct}% of that is mix.</h3>
+    <p>${mi(s.briefing.split('. ').slice(0, 2).join('. '))}.</p>
+    <ul>${s.actions.map(a => `<li><b>${a.owner}:</b> ${mi(a.action)}</li>`).join('')}</ul>
+    <div class="btns"><span>Open full briefing</span><span>Change scenario</span></div>
+    <p class="fine" style="margin:0">Preview only. This is not connected to Teams or email.</p></div>`;
+}
+
+$('#foot').textContent = `All data is simulated by the project's starter kit and is not real shipment data. In the forecast, revenue per piece is held at its last four weeks' level for each segment and service. Attribution splits a change into price and mix as accounting; it does not prove cause. The briefing is a template here and an LLM in the full build.`;
+renderControls(); renderHeadline(); setTab(tab);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderActive, 120); });
+</script>
+
+</body></html>

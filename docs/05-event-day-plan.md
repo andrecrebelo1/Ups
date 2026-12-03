@@ -1,5 +1,7 @@
 # 05 — Event-day plan (time use + vibe coding)
 
+> **Update (after the UPS briefing):** the product is now **customer-level** (see [08-ups-requirements.md](08-ups-requirements.md) and [09-action-plan-4-groups.md](09-action-plan-4-groups.md)). The global "volume vs revenue per piece" framing below is superseded; the research and methods still apply.
+
 > **Real schedule (organizers' email, Dec 3):** 10:30–12:00 ideation/build · 12:10–13:00 lunch (≈35 min extra build) · 13:00–15:00 prototype + pitch prep · 15:00–16:30 pitches (**3.5 min + 3.5 min Q&A**) · 16:30 awards.
 > **Effective build ≈ 3h20 → freeze at 14:10 → 50 min for pitch.** The clock-time plan lives in [`07-five-ideas-ranked.md`](07-five-ideas-ranked.md) §5 and supersedes the percentage table below. Team size and your pitch slot are still unknown.
 

@@ -1,5 +1,7 @@
 # 04 — Solution ideas and recommended build
 
+> **Update (after the UPS briefing):** the product is now **customer-level** (see [08-ups-requirements.md](08-ups-requirements.md) and [09-action-plan-4-groups.md](09-action-plan-4-groups.md)). The global "volume vs revenue per piece" framing below is superseded; the research and methods still apply.
+
 ## The three ideas
 
 ### Idea 1 — **Forecast + Explain Copilot** (driver-aware forecasting)

@@ -12,7 +12,7 @@
 python starter/synth_customers.py     # fake customers with planted stories
 python starter/run_all.py             # baseline forecast + backtest + signals
 ```
-Baseline method (`starter/customer_forecast.py`): last year's same month × a shrunk year-over-year growth factor. **Your job is to beat it** (ML welcome: LightGBM global model with lags, month, customer size, service level; or Chronos-2). Compare on the same backtest. Keep whichever wins.
+Baseline method (`starter/customer_forecast.py`): forecast each **customer's total** as last year's same month × a shrunk year-over-year growth factor, then **split by the customer's recent service-level mix** (top-down; forecasting each level on its own extrapolated finished downgrades). **Your job is to beat it** (ML welcome: LightGBM global model with lags, month, customer size, service level; or Chronos-2). Compare on the same backtest. Keep whichever wins.
 
 ## Tips
 - Forecast the **top customers individually** and group the long tail.

@@ -1,5 +1,7 @@
 # 06 — Pitch: structure, script and Q&A prep
 
+> **Update (after the UPS briefing):** the product is now **customer-level** (see [08-ups-requirements.md](08-ups-requirements.md) and [09-action-plan-4-groups.md](09-action-plan-4-groups.md)). The global "volume vs revenue per piece" framing below is superseded; the research and methods still apply.
+
 > **Confirmed by the organizers: 3.5 minutes pitch + 3.5 minutes jury Q&A per team.** The table below is a 3-minute master — use the extra 30 s on the trust/data-honesty beat (and keep a 3:30 hard stop). Prepare the Q&A table as seriously as the pitch: it is half your airtime.
 > Rule from the research: **a simple story the judges understand beats a clever one they don't.**
 

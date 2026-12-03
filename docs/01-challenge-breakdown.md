@@ -1,5 +1,7 @@
 # 01 — What the challenge is really asking
 
+> **Update (after the UPS briefing):** the product is now **customer-level** (see [08-ups-requirements.md](08-ups-requirements.md) and [09-action-plan-4-groups.md](09-action-plan-4-groups.md)). The global "volume vs revenue per piece" framing below is superseded; the research and methods still apply.
+
 ## The one-sentence version
 
 UPS analysts currently **spend days manually answering "why did volume or revenue-per-piece move?"**. They want an AI system that **forecasts volume, spots shifts, and writes the explanation itself** — so Operations, Finance and Marketing can act faster.
