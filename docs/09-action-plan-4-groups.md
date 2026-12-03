@@ -1,5 +1,7 @@
 # 09 — Action plan: 8 students, 4 groups, 1 leader
 
+> **Update:** we are 9 people, so the structure is now **3 parallel teams** with a best-of merge: see [11-three-teams-bakeoff.md](11-three-teams-bakeoff.md). The data contract, timeline anchors and git rules below still apply.
+
 > Assumes it is about **12:10 now**. Real schedule: lunch to 13:00, **prototype 13:00–15:00, freeze code at 14:10**, pitch from 15:00 (**3.5 min + 3.5 min Q&A**).
 > **All requests go through the leader.** To keep the leader from becoming the bottleneck, each group has a **captain** who talks to the leader; people inside a group decide among themselves.
 

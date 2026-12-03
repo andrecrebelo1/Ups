@@ -2,6 +2,7 @@
 
     python starter/run_all.py                      # uses data/cube.csv (creates SIMULATED data if missing)
     python starter/run_all.py data/real_cube.csv   # your real file (stays local, never committed)
+    python starter/run_all.py CUBE.csv --out outputs/t1   # write somewhere else (used by the team bake-off)
 
 Writes (all git-ignored):  outputs/forecast.csv  outputs/accuracy.csv  outputs/signals.json
 Cube columns: month (YYYY-MM-01), customer, service_level (1|2|3), pieces, revenue
@@ -97,7 +98,7 @@ def compute(cube: pd.DataFrame, horizon_year_offset=1) -> dict:
             "band": band_from_backtest(bt)}
 
 
-def main(path=None):
+def main(path=None, out_dir=None):
     cube_path = Path(path) if path else ROOT / "data" / "cube.csv"
     if not cube_path.exists():
         from synth_customers import make_customers
@@ -106,8 +107,8 @@ def main(path=None):
         make_customers().to_csv(cube_path, index=False)
     cube = load_cube(cube_path)
     r = compute(cube)
-    out = ROOT / "outputs"
-    out.mkdir(exist_ok=True)
+    out = Path(out_dir) if out_dir else ROOT / "outputs"
+    out.mkdir(parents=True, exist_ok=True)
     r["forecast"].assign(pieces=lambda d: d["pieces"].round(1), revenue=lambda d: d["revenue"].round(2)).to_csv(out / "forecast.csv", index=False)
     r["accuracy"].to_csv(out / "accuracy.csv", index=False)
     cols = ["ppd0", "ppd1", "d_ppd", "pct", "share_of_change", "rev0", "rev1", "d_rev"]
@@ -134,4 +135,9 @@ def main(path=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args, out_dir = sys.argv[1:], None
+    if "--out" in args:  # python starter/run_all.py CUBE.csv --out outputs/t1
+        i = args.index("--out")
+        out_dir = args[i + 1]
+        del args[i:i + 2]
+    main(args[0] if args else None, out_dir)
