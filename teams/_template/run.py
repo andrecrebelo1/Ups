@@ -1,4 +1,4 @@
-"""Team entry point. THE CONTRACT: the leader runs   python teams/tN/run.py CUBE.csv OUT_DIR   on identical input for every team.
+"""Entry point. THE CONTRACT: the leader runs   python work/NAME/run.py CUBE.csv OUT_DIR   on identical input for everybody.
 
 It must write to OUT_DIR:
   forecast.csv   month, customer, service_level, pieces, revenue          (future months only)
@@ -6,7 +6,7 @@ It must write to OUT_DIR:
   signals.json   keys: periods, movers{growers,decliners,pct_trap}, switchers, watchlist, bridge_totals,
                  forecast_accuracy, correction_loop, facts, briefs, brief_check      (add keys freely, never rename these)
 
-This template just calls the shared baseline. Copy this folder to teams/tN/ and replace the parts your team improves.
+This template just calls the shared baseline. Copy this file to work/NAME/run.py and replace the parts you improve.
 Do NOT edit starter/: copy the module you want to change into your own folder and change it there.
 """
 import sys

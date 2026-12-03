@@ -2,19 +2,17 @@
 
 UPS confirmed the data may be used and shared with the team. This repo is **private**: keep it that way, never copy these files elsewhere.
 
-| Path | What |
+| File | What |
 |---|---|
-| `raw.xlsx` | the UPS Excel file as received (sheets 2024, 2025, 2026). Never edit it |
-| `clean/` | the full cleaned files to 2026-09: `cube.csv`, `cube_codes.csv`, `totals_monthly.csv`, `calendar.csv`, `cleaning_report.txt`, `manifest.json` |
+| **`cube.csv`** | **THE cleaned data file.** `month, customer, service_level, pieces, revenue`. 2024-01 to 2026-09. 1,000 customers `C-0001..` plus `OTHER`. sha256 starts `cf99956b54499f0a` |
+| `raw.xlsx` | the UPS Excel file as received. **Only for rebuilding; do not analyse it** |
 
-Not in git: `data.csv` (142 MB, above GitHub's 100 MB limit): `python starter/xlsx_to_csv.py data/raw.xlsx` rebuilds it. `customer_map.csv` (private key), `train_cube.csv`, `holdout_secret.csv`.
+Not in git: `data.csv` (142 MB, above GitHub's 100 MB limit), `customer_map.csv` (private key to real names), the extra files the cleaner writes (`cube_codes.csv` with raw service codes, `totals_monthly.csv` for all accounts, `calendar.csv`, report, manifest).
 
-**Bake-off rule (honour system):** build your forecast from `team-data/cube.csv` (history to 2026-06). Jul to Sep 2026 is the scored window.
-
-Rebuild everything from the raw file:
+Rebuild everything from the raw file (about 5 minutes; the sha256 in the manifest must match):
 ```bash
-python starter/xlsx_to_csv.py data/raw.xlsx
-python starter/clean_data.py data/data.csv
-python starter/calendar_days.py data/data.csv
+python starter/xlsx_to_csv.py data/raw.xlsx        # -> data/data.csv
+python starter/clean_data.py data/data.csv         # -> data/clean/* (cube.csv is the one to use)
+python starter/calendar_days.py data/data.csv      # -> data/clean/calendar.csv
 ```
-The sha256 values in `clean/manifest.json` must match. Details: [../docs/12-clean-data.md](../docs/12-clean-data.md). Fake data for tests: `python starter/synth_customers.py` (SIMULATED).
+Details: [../docs/12-clean-data.md](../docs/12-clean-data.md). Fake data for tests: `python starter/synth_customers.py` (SIMULATED; it overwrites `data/cube.csv`, so do not run it in your working copy of the real data).

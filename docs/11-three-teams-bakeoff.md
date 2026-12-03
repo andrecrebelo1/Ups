@@ -1,5 +1,7 @@
 # 11 — 9 people, 3 parallel teams, best-of merge
 
+> **RETIRED (3 Dec): we are now ONE team, there are no sub-teams, no blind hold-out and no `team-data/` pack.** The data is one file, `data/cube.csv`. This page is kept only for history.
+
 > Supersedes the 4-group split in [09](09-action-plan-4-groups.md) for team structure. The contract, the timeline anchors and the rules still apply.
 
 ## The idea

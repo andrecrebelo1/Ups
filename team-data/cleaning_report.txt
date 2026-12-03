@@ -1,7 +1,0 @@
-R1  dropped partial last month 2026-10: 18,670 rows vs about 36,317 in a normal month
-R2  capped 1 quantity spike row(s) (of 227 rows above 50,000) to the local median of the account: 464,870 pieces removed
-R3  zeroed the revenue of 1 reversal row(s) (rate below -5,000 and revenue below -1,000,000) (-6,254,198); kept as given: 1,915 zero rates, 1,948 other negative rates, 874 rates above 5,000
-R4  summed 10,536 duplicate (account, code, month) rows
-R6  kept 1,000 accounts individually (90.0% of pieces, 78.8% of revenue); 123,541 grouped as OTHER
-R5  credits: 167 level cells had zero or negative pieces; -3,261 pieces moved into the customer's other levels; 39 customer-months with a zero/negative total removed from cube.csv (-56,267 pieces; cube.csv is that much larger than cube_codes.csv)
-CHECK conservation (cube + removed credit months == cleaned rows == cube_codes == totals file): PASS

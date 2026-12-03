@@ -1,31 +1,31 @@
-# 12 — The clean data: ONE version for every sub-team
+# 12 — The clean data: ONE version for everybody
 
 > **REAL data** (UPS file, pseudonymised, UPS confirmed it may be used and shared with the team). Built by `starter/clean_data.py`, checked by independent re-computation from the raw file.
-> **Team copy in git:** `team-data/` (private repo), history **cut at 2026-06** so the last 3 months stay hidden for the blind bake-off. The full files (to 2026-09) are in `data/clean/` and the raw Excel in `data/raw.xlsx` (both in git, private repo; `data/data.csv` is too big for GitHub, rebuild it with `xlsx_to_csv.py`). `customer_map.csv` is NOT in git; the code that makes them is here, so anyone with the raw file can rebuild byte-identical copies.
+> **In git (private repo): ONE file, `data/cube.csv`** (full history to 2026-09), plus the raw Excel `data/raw.xlsx`. The other files described below (`cube_codes.csv`, `totals_monthly.csv`, `calendar.csv`, report, manifest) are written by the cleaner and are NOT in git: rebuild them with the commands in section 1. `customer_map.csv` is never shared.
 > Nothing below is simulated. **What is our assumption** is marked **PROXY** or **INFERENCE**.
 
 ## 1. Use it in 30 seconds
 
-Put the four shared files in `data/` (or `data/clean/`) and work from them. Do not re-clean the raw file yourself: eight different cleanings means eight different numbers on stage.
+**Use `data/cube.csv`.** Columns `month, customer, service_level (1/2/3), pieces, revenue`; 1,000 customers `C-0001..` plus `OTHER`. `python starter/run_all.py` reads it. Do not re-clean the raw file yourself: eight different cleanings means eight different numbers on stage.
 
-| File | Rows | Use it for |
-|---|---|---|
-| `cube.csv` | month, customer, service_level (1/2/3), pieces, revenue | **The contract file.** Copy to `data/cube.csv`; `python starter/run_all.py` reads it |
-| `cube_codes.csv` | month, customer, service_code (SL01..SL21), pieces, revenue | Same customers with the raw service codes. Use it when UPS gives the real level mapping |
-| `totals_monthly.csv` | month, pieces, revenue, accounts, pieces_new_format, revenue_new_format, mixed_format | **All accounts**, not only the kept ones. Use it for total-level forecasts |
-| `calendar.csv` | month, days_observed, days_rule, source | Working days per month (see section 5). Use it for pieces per day |
-| `cleaning_report.txt`, `manifest.json` | | Every rule with its effect, checksums of the files |
+The cleaner also writes these files (not in git; rebuild locally when you need them):
+
+| File | Use it for |
+|---|---|
+| `cube_codes.csv` | same customers with the raw service codes `SL01..SL21`; use it when UPS gives the real level mapping |
+| `totals_monthly.csv` | **all accounts** per month, with the new-format columns (`pieces_new_format`, ...); use it for total-level forecasts and the Dec 2025 base |
+| `calendar.csv` | working days per month (the 2027 table is in section 5) |
+| `cleaning_report.txt`, `manifest.json` | every rule with its effect, checksums |
 
 Never share `customer_map.csv` (the key from `C-0001` to the real account names). It stays with the leader.
 
-**Rebuild it yourself** (needs the raw Excel file and numpy + pandas):
+**Rebuild it** (needs `data/raw.xlsx`, numpy + pandas):
 ```bash
-python starter/xlsx_to_csv.py "Data Summit challenge data.xlsx"      # -> data/data.csv (all year sheets)
-python starter/clean_data.py data/data.csv                           # -> data/clean/*
+python starter/xlsx_to_csv.py data/raw.xlsx                          # -> data/data.csv (all year sheets)
+python starter/clean_data.py data/data.csv                           # -> data/clean/*  (data/clean/cube.csv == data/cube.csv)
 python starter/calendar_days.py data/data.csv                        # -> data/clean/calendar.csv
-cp data/clean/cube.csv data/cube.csv
 ```
-Compare `sha256` in `manifest.json` with the leader's: they must be identical.
+Compare `sha256` in `data/clean/manifest.json` with the one in `data/README.md`: they must be identical.
 
 ## 2. What the raw file is
 

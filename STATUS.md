@@ -15,16 +15,15 @@ Forecast **2027 per customer and service level (1/2/3)**; **who grows or decline
 - [x] `python starter/run_all.py` writes `outputs/forecast.csv`, `accuracy.csv`, `signals.json`
 - [x] **Clickable prototype v2** (`prototype/index.html`), the design target for Dash. Opens with the idea in one sentence and has a built-in 6-step **demo guide** (Next button or arrow keys)
 - [x] **Local ingest tools:** `starter/profile_data.py` (inspect a raw file without exposing names) and `starter/to_cube.py` (chunked converter, anonymises customers)
-- [x] **3-team bake-off:** `teams/` workspaces, `run.py` contract, `starter/holdout.py` blind hold-out scorer
+- [x] `starter/holdout.py` hold-out scorer (for self-tests); the 3-team bake-off is retired: we are one team
 - [x] 39 tests: `python -I -m unittest discover -s starter -p 'test_*.py'`
 
 ## REAL data is ready: read [CLAUDE.md](CLAUDE.md), then [docs/12-clean-data.md](docs/12-clean-data.md)
-**The team data pack is in git: [`team-data/`](team-data/README.md)** (private repo; pseudonymised real UPS data, UPS allowed sharing with the team). Cleaned once by `starter/clean_data.py`, verified by two independent re-computations from the raw file (conservation PASS; totals and cube rebuilt from raw match; byte-identical rebuilds). **`team-data/` stops at 2026-06 on purpose** (bake-off training window). The raw Excel (`data/raw.xlsx`) and the full cleaned files (`data/clean/`, to 2026-09) are **also in git** (leader decision), so scoring on Jul to Sep 2026 is an **honour system**: forecasts must be built from `team-data/` only. Rebuilt with `python starter/make_team_pack.py`.
-- Each team has a brief for its Claude: root [CLAUDE.md](CLAUDE.md) plus `teams/t1/CLAUDE.md`, `teams/t2/CLAUDE.md`, `teams/t3/CLAUDE.md`.
+**ONE cleaned file for everybody: `data/cube.csv`** (REAL, pseudonymised, UPS allowed sharing it with the team; private repo; history 2024-01 to 2026-09). Cleaned by `starter/clean_data.py`, verified by two independent re-computations from the raw file (conservation PASS, byte-identical rebuilds). **We are ONE team now** (no sub-teams, no bake-off); the leader assigns work. People work on their own branch `work-<name>` and folder `work/<name>/` ([docs/13](docs/13-connect-claude-and-upload.md)).
 - **Levels are a PROXY** (21 codes `SL01..SL21`, UPS has not mapped them). Revenue = rate x pieces. Data ends 2026-09 (Oct 2026 partial, dropped).
-- **The shared engine loses to "same month last year" at total level on real data** (8.9% vs 6.5%, full data): retune before claiming anything. Realistic total-level error is about 3.6-5% with the day-count method; per customer 19-46%.
-- **Correction (3 Dec):** an earlier full-data revenue forecast of +11.8% was wrong. A customer x level cell with 14 pieces and a big one-off charge had a "rate" of 29,631. Fixed (`MIN_PRICE_PIECES`); the correct full-data 2027 forecast is **pieces +5.9%, revenue +4.6%**.
-- **Known baseline weakness:** the growth clip (0.4 to 2.0) forecasts a collapsed customer at 40% of last year. T1 may fix it.
+- **The shared engine loses to "same month last year" at total level on real data** (8.9% vs 6.5%): retune before claiming anything. Realistic total-level error is about 3.6-5% with the day-count method; per customer 19-46%.
+- **Correction (3 Dec):** an earlier full-data revenue forecast of +11.8% was wrong (a 14-piece cell with a big one-off charge had a "rate" of 29,631). Fixed (`MIN_PRICE_PIECES`); correct full-data 2027 forecast: **pieces +5.9%, revenue +4.6%**.
+- **Known baseline weakness:** the growth clip (0.4 to 2.0) forecasts a collapsed customer at 40% of last year. The engine also still uses plain Mon-Fri days (`starter/calendar_days.py` has the better rule).
 
 ## Results so far (SIMULATED data: shows the machinery, not UPS accuracy)
 | | Model | Naive (same month last year) |

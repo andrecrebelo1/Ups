@@ -28,17 +28,11 @@ raw/
 *.zip
 *.gz
 
-# EXCEPTION (leader decision, private repo): the pseudonymised TEAM DATA PACK is shared through git. History cut BEFORE the hidden hold-out months.
-# customer_map.csv (C-id -> real account name) and holdout_secret.csv must NEVER be added. starter/make_team_pack.py builds this folder.
-!team-data/
-!team-data/*.csv
-# EXCEPTION 2 (leader decision, private repo): the RAW Excel file and the FULL cleaned files (to 2026-09) live in data/ in git.
-# data/data.csv (142 MB, above GitHub's 100 MB limit) is NOT in git: rebuild it with  python starter/xlsx_to_csv.py data/raw.xlsx
+# EXCEPTION (leader decision, private repo): ONE cleaned data file, the RAW Excel, and nothing else from data/.
+# data/cube.csv = the single cleaned file for everybody (full history 2024-01 to 2026-09). Rebuild: see data/README.md
+!data/cube.csv
 !data/raw.xlsx
-!data/clean/
-!data/clean/*.csv
-!data/clean/*.json
-!data/clean/*.txt
+# never in git: the key to real account names, hold-out files, the 142 MB converted csv
 customer_map*
 holdout_secret*
 train_cube*
