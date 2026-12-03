@@ -131,11 +131,22 @@ def extras(df: pd.DataFrame, out: pd.DataFrame, flags: dict):
         ok = (q > 0) & r.notna()
         if ok.sum() > 10:
             corr = float(q[ok].corr(r[ok]))
+            rho = float(q[ok].rank().corr(r[ok].rank()))  # rank correlation without scipy
             ratio = float((r[ok] / q[ok]).median())
-            kind = ("looks like TOTAL revenue for the row (it grows with quantity)" if corr > 0.5
-                    else "looks like a RATE per piece (it does not grow with quantity)")
-            print(f"\nRevenue column '{rc}' vs quantity '{pc}': correlation {corr:.2f}, median revenue/quantity {ratio:.2f} -> {kind}.")
-            print("  Confirm with UPS before using revenue numbers. If it is a rate, revenue = rate x quantity (use --revenue-is-rate).")
+            print(f"\nRevenue column '{rc}' vs quantity '{pc}' (rows with quantity > 0): Pearson {corr:.2f}, rank (Spearman) {rho:.2f}, median revenue/quantity {ratio:.2f}.")
+            b = pd.qcut(q[ok], 5, duplicates="drop")
+            tab = (r[ok] / q[ok]).groupby(b, observed=True).median()
+            med_r = r[ok].groupby(b, observed=True).median()
+            print("  By quantity size (small to large):  revenue/quantity  |  median revenue")
+            for iv in tab.index:
+                print(f"    quantity {iv.left:>10,.0f} .. {iv.right:>10,.0f}:  {tab[iv]:>10.2f}  |  {med_r[iv]:>12,.2f}")
+            if rho > 0.5 and tab.max() / max(tab.min(), 1e-9) < 3:
+                print("  -> revenue grows with quantity and revenue/quantity is steady: looks like TOTAL revenue for the row.")
+            elif tab.iloc[0] > 3 * tab.iloc[-1]:
+                print("  -> revenue/quantity falls as quantity grows: looks like a RATE per piece (or a per-row price), not a total.")
+            else:
+                print("  -> unclear. Do NOT trust revenue numbers until UPS confirms what this column is.")
+            print("  Confirm with UPS. If it is a rate, revenue = rate x quantity (use --revenue-is-rate).")
 
 def suggest(path: Path, out: pd.DataFrame, flags: dict, sep, encoding):
     pick = lambda role: next((r["column"] for _, r in out.iterrows() if r["role guess"] == role), "<COLUMN>")  # noqa: E731

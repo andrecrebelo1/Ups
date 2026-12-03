@@ -34,17 +34,30 @@ def convert(path: Path, out: Path, sheet=None, log=print) -> int:
             if first is None:
                 log(f"Sheet '{name}' is empty, skipped.")
                 continue
-            h = ["" if v is None else str(v) for v in first]
+            h = ["" if v is None else str(v).strip() for v in first]
+            perm = None
             if header is None:
                 header = h
                 w.writerow(h)
                 n += 1
             elif h != header:
-                log(f"Sheet '{name}' has a DIFFERENT header and was skipped: {h[:6]} ...")
-                continue
+                norm = lambda xs: [x.casefold() for x in xs]  # noqa: E731
+                if sorted(norm(h)) == sorted(norm(header)):
+                    pos = {x: i for i, x in enumerate(norm(h))}
+                    perm = [pos[x] for x in norm(header)]
+                    log(f"Sheet '{name}': same columns in a different order, reordered by name.")
+                elif len(h) == len(header) and sum(a != b for a, b in zip(norm(h), norm(header))) <= 2:
+                    diff = [(a, b) for a, b in zip(header, h) if a.casefold() != b.casefold()]
+                    log(f"Sheet '{name}': column name(s) differ, matched by POSITION (check this is right): {diff}")
+                else:
+                    log(f"Sheet '{name}' SKIPPED, its header differs from the first sheet.")
+                    log(f"   first sheet ({len(header)} cols): {header}")
+                    log(f"   this sheet  ({len(h)} cols): {h}")
+                    continue
             k = 0
             for row in rows:
-                w.writerow(["" if v is None else v for v in row])
+                vals = ["" if v is None else v for v in row]
+                w.writerow([vals[i] if i < len(vals) else "" for i in perm] if perm else vals)
                 k += 1
                 n += 1
                 if n % 100_000 == 0:
