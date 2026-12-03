@@ -21,3 +21,9 @@ raw/
 *.m4a
 *.wav
 *.pdf
+
+# safety net: raw tables must never be committed
+*.csv
+*.tsv
+*.zip
+*.gz
