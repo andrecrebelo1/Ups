@@ -1,0 +1,12 @@
+# Core (all that the starter kit and tests need — verified working)
+numpy
+pandas
+
+# Optional extras for the event (NOT tested in this repo; install and smoke-test before the event)
+# streamlit        # fastest UI for a Python demo
+# plotly           # charts incl. waterfall
+# lightgbm         # gradient-boosting challenger model
+# mlforecast       # LightGBM forecasting helpers
+# ruptures         # PELT change-point detection (better than starter/changepoint.py)
+# hierarchicalforecast  # MinT reconciliation
+# autogluon.timeseries  # Chronos-2 zero-shot (large install; check version/GPU first)
