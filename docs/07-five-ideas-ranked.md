@@ -219,3 +219,25 @@ Backups found (unverified columns): DataCo Smart Supply Chain (Mendeley; best se
 - Research agents saw only search snippets; some arXiv IDs carried 2026 numbering and were not independently verified. Use papers as inspiration, not as citations on a slide.
 - No public info was found about this event or the Soapbox Challenges platform → judging criteria unknown. **Ask the organizers.**
 - The starter's detector flags a couple of false positives; a Chronos-2 challenger has no verified CPU timing; Online Retail II adapter is untested on the real file.
+
+---
+
+## 10. Honest check: is the Why Engine the "most wow" idea? (No — add a wow layer)
+
+**Verdict:** the Why Engine is the best *risk-adjusted* bet (most doable, most defensible, closest to the brief). It is **not** the highest-ceiling idea on its own: a typed briefing next to a chart is what many teams will show ("forecast + LLM explains the dashboard"). The What-If sliders have more visual wow but collapse in Q&A. The winning move is to keep the Why Engine as the spine and add a thin layer that makes the demo *feel* like a product.
+
+My own scoring in §3 gave the Why Engine a 5 on demo impact. That was generous; a more honest value is **3–4** until the layer below exists. Scores are judgment, and judging criteria are unknown.
+
+### The wow layer (cheap, reuses the same engine)
+
+| Priority | Addition | What the jury sees | Effort | Risk |
+|---|---|---|---|---|
+| **1** | **Live shock injection:** a button *"Simulate: largest account cuts 20%"* → forecast band shifts, flag appears, briefing rewrites itself in seconds | The system *reacting* to a change in front of them (closed loop: what happened → why → what to do) | ~45 min | Low: same functions, new input. **Say it is a simulated feed.** |
+| **2** | **One headline metric: "How much of the RPP rise is price vs mix?"** (big number or split bar) | A memorable, quotable insight in the first 10 seconds. Label mix as "may fade" as an *interpretation*, not a fact | ~20 min | Low |
+| **3** | **"Monday digest" preview**: the briefing formatted as a Teams/email message | Shows it fits the Microsoft world and real planner workflow | ~15 min (static mock) | Very low. Don't claim it is wired to Teams |
+| 4 | Forecast-vintage ("why did the forecast move since last week?") | A rare feature few teams build | ~60 min | Medium — only if 1–3 are done |
+
+### Rules for the demo
+- **One continuous path:** open on the headline metric → click the shock button → watch it re-explain → show the 3 actions.
+- **A working simple demo beats a broken impressive one.** Freeze at 14:10 and rehearse.
+- Say "synthetic / sample data" in the first 20 seconds.

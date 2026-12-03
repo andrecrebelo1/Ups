@@ -19,6 +19,8 @@
 ## Recommended decision (needs team confirmation)
 **Build "UPS Volume & Revenue Copilot"**: Idea 1 *Why Engine* as the spine + Idea 2 *Cockpit* (forecast tab) + Idea 3 *RPP Radar* (entry flags). What-if only if everything else is frozen and green.
 
+**Wow layer (see `docs/07` §10):** (1) live "shock injection" button → instant re-explanation, (2) headline metric "price vs mix" share of the RPP rise, (3) Monday-digest preview. Why Engine alone is the safest bet, not the highest-ceiling one.
+
 ## To do at the event ⏳
 - [ ] Confirm idea + roles (A data/model · B app/UI · C insights · D story)
 - [ ] Ask UPS Q1–Q3 (`docs/03`); write down their exact words
