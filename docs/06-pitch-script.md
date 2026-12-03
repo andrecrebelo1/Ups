@@ -1,6 +1,6 @@
 # 06 — Pitch: structure, script and Q&A prep
 
-> Pitch length is unknown. Below is a **3-minute master**; stretch to 5 minutes by lengthening the demo and the evidence slide.
+> **Confirmed by the organizers: 3.5 minutes pitch + 3.5 minutes jury Q&A per team.** The table below is a 3-minute master — use the extra 30 s on the trust/data-honesty beat (and keep a 3:30 hard stop). Prepare the Q&A table as seriously as the pitch: it is half your airtime.
 > Rule from the research: **a simple story the judges understand beats a clever one they don't.**
 
 ---

@@ -8,9 +8,13 @@ Prep kit for the **UPS partner challenge** at the Data & AI Summit (Microsoft): 
 
 **The winning angle:** forecasting is table stakes (UPS already does ML forecasting). The differentiator is the **automatic, trustworthy "why"** — split every change into **volume vs mix vs rate**, by segment, written in plain language, with **numbers computed by code, never by the LLM**.
 
-**The hook (verify first):** UPS reported U.S. volume ≈ -3% but RPP ≈ +6% in Q3 2026. *How much of that RPP rise is real pricing and how much is just losing low-yield volume?* That is exactly what the tool answers.
+**The hook (cross-checked, still confirm in UPS's 8-K):** UPS reported U.S. volume −3.3% (15.6M/day) but U.S. revenue per piece +6.1% in Q3 2026. *How much of that RPP rise is real pricing and how much is just losing low-yield volume?* That is exactly what the tool answers.
 
 **Recommended build:** one product — *"Volume & Revenue Copilot"* — with tabs **Forecast · Segments · RPP Radar · Briefing** (+ optional What-if).
+
+**Teammates: start with [STATUS.md](STATUS.md)** (what's done, what's next, known issues) and [docs/07-five-ideas-ranked.md](docs/07-five-ideas-ranked.md) (the decision).
+
+**Real schedule:** build 10:30–12:00 + lunch + 13:00–14:10 (≈3h20), **freeze 14:10**, pitch 3.5 min + 3.5 min Q&A from 15:00.
 
 ## Read in this order
 
@@ -22,6 +26,7 @@ Prep kit for the **UPS partner challenge** at the Data & AI Summit (Microsoft): 
 | 4 | [docs/04-solution-ideas.md](docs/04-solution-ideas.md) | 3 ideas, recommendation, architecture, scope guard, evidence to show |
 | 5 | [docs/05-event-day-plan.md](docs/05-event-day-plan.md) | Tonight's checklist, roles, time budget with gates, vibe-coding rules + prompts |
 | 6 | [docs/06-pitch-script.md](docs/06-pitch-script.md) | 3-minute script, slide list, jury Q&A, rehearsal checklist |
+| 7 | [docs/07-five-ideas-ranked.md](docs/07-five-ideas-ranked.md) | **5 ideas compared and ranked** for the real schedule, industry/paper evidence, clock plan, data decision |
 
 ## Starter kit (`starter/`)
 
@@ -33,9 +38,11 @@ A tested, dependency-light head start (**numpy + pandas only**).
 | `forecast.py` | Seasonal-naive + calendar regression, rolling-origin backtest (WAPE, bias), empirical prediction bands |
 | `pvm.py` | Price-volume-mix revenue bridge and **RPP bridge** (rate + mix = ΔRPP, exact) |
 | `changepoint.py` | Dependency-free mean-shift detector (swap for `ruptures` in production) |
+| `attribution.py` | **Order-independent (Shapley) RPP + revenue attribution** (parts sum exactly) and Adtributor-style `rank_drivers` |
+| `adapters.py` | Schema validation + Online Retail II → standard schema (untested on the real file) |
 | `explain.py` | Facts JSON → LLM prompt → **number verifier** (rejects ungrounded numbers). LLM client is injected |
 | `demo.py` | End-to-end offline demo; accepts a real CSV: `python -I starter/demo.py data.csv` |
-| `test_starter.py` | 7 tests: bridge identities, pure-price / pure-mix cases, changepoint recovery, guardrail |
+| `test_starter.py`, `test_attribution.py` | 17 tests: bridge identities, pure-price / pure-mix, sign convention, antisymmetry, new cells, change-point recovery, guardrail, adapters |
 
 ```bash
 python -I starter/demo.py                                        # run the pipeline on synthetic data
@@ -56,6 +63,7 @@ Expected CSV for real data: `date, segment, service, pieces, revenue` (daily). A
 
 - [x] Research and strategy docs
 - [x] Starter kit + tests
-- [ ] Verify UPS headline numbers on UPS investor relations
+- [x] Five ideas researched (4 parallel agents), compared and ranked
+- [ ] Confirm UPS headline numbers in the 8-K (cross-checked in search, not opened)
 - [ ] Read Soapbox page + vibe-coding deck; note the rubric
 - [ ] Test LLM key and optional installs

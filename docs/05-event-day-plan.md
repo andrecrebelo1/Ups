@@ -1,6 +1,7 @@
 # 05 — Event-day plan (time use + vibe coding)
 
-> I don't know the event length, team size or pitch slot. The plan below is in **fractions of the available time** plus clear **gates**. Fill in the real clock times in the first 5 minutes.
+> **Real schedule (organizers' email, Dec 3):** 10:30–12:00 ideation/build · 12:10–13:00 lunch (≈35 min extra build) · 13:00–15:00 prototype + pitch prep · 15:00–16:30 pitches (**3.5 min + 3.5 min Q&A**) · 16:30 awards.
+> **Effective build ≈ 3h20 → freeze at 14:10 → 50 min for pitch.** The clock-time plan lives in [`07-five-ideas-ranked.md`](07-five-ideas-ranked.md) §5 and supersedes the percentage table below. Team size and your pitch slot are still unknown.
 
 ---
 
@@ -29,19 +30,19 @@
 
 ---
 
-## Time budget (percent of available time)
+## Time budget (clock times — supersedes the earlier percentage plan)
 
-| Phase | % | Goal | **Gate to leave the phase** |
-|---|---|---|---|
-| **0. Listen + frame** | 0–8% | Ask Q1–Q3, read the data, agree on the hero story | One sentence: *"We help [user] decide [decision] by [how]."* |
-| **1. Data + baseline** | 8–25% | Load data (real or synthetic), seasonal-naive + calendar baseline, backtest table | Forecast chart + WAPE on screen |
-| **2. Explain engine** | 25–50% | RPP/PVM bridge, shifts, facts → LLM → verifier | Click "Explain" → correct, grounded paragraph |
-| **3. UI + recommendations** | 50–70% | Streamlit tabs, recommendation cards | Whole flow runnable without terminal |
-| **4. Challenger + extras** | 70–78% | Chronos-2/LightGBM challenger *or* what-if slider (pick one) | Optional; skip if Phase 3 is shaky |
-| **5. FREEZE** | **78%** | **No new features.** Bug-fix + data-path only | Demo path works 3× in a row |
-| **6. Pitch** | 78–100% | Deck finalised, **record backup video**, 2 full rehearsals, Q&A prep | Timed run ≤ the slot |
+| When | Goal | Gate to move on |
+|---|---|---|
+| 10:30–10:50 | Choose idea, roles, data path; start UPS Q1–Q3 | Everyone runs `python -I starter/demo.py` |
+| 10:50–11:30 | A: data + backtest · B: UI skeleton · C: drivers → facts · D: deck + UPS chat | Facts JSON for last-12m vs prior-12m |
+| 11:30–12:00 | First end-to-end click → briefing | Briefing visible in the app |
+| 12:10–12:45 (lunch) | Wire 3 screens, waterfall, action cards | Flow works without the terminal |
+| 13:00–13:40 | Verifier + retry, role actions, cached narrative | "0 ungrounded numbers" shown |
+| 13:40–14:10 | Polish, edge cases, optional challenger/slider | **FREEZE 14:10** |
+| 14:10–15:00 | Backup video, deck, 2 timed rehearsals, Q&A drill | Run ≤ 3:30 twice |
 
-If you fall behind, **cut in this order:** what-if → challenger model → hierarchy → extra charts. **Never cut:** backtest, bridge, grounded explanation, rehearsal.
+Cut order if behind: what-if → challenger model → forecast-vintage → extra charts. **Never cut:** backtest, bridge, grounded explanation, rehearsal.
 
 ---
 

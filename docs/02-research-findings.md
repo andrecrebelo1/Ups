@@ -23,7 +23,26 @@
 | FY2025 RPP | **+7.1%** with growth in both Air and Ground (per the 10-K, as summarized) | 🟡 |
 | Network | **45 buildings closed in H1 2026** (44 permanent), ~**$1.1B** driver-buyout separation costs, ~**$2.2B** savings as of Sep 30 (third-party summary of the 10-Q) | 🟡 |
 
-🔴 **Conflict to resolve:** one source gave Q3 revenue growth of 4.5% (press-release basis), another 6.7%, and one article mixed in *prior-year* figures ($21.4B, Amazon -21.2%). Do **not** quote revenue growth until you have checked the release.
+### A1b — Cross-check update (second research pass, 11 searches, still snippets only) 🟢/🟡
+
+The earlier revenue conflict is **resolved**: **+4.5% is U.S. domestic revenue ($14.87B)** and **+6.7% is total consolidated revenue ($22.9B)**; they are different measures, not a contradiction.
+
+| Metric (Q3 2026, reported Oct 27) | Value | Confidence |
+|---|---|---|
+| U.S. average daily volume | **15.6M, −3.3% YoY** | 🟢 many sources agree |
+| U.S. revenue per piece | **+6.1% YoY** | 🟢 (one outlet printed +15.0% / $14.29 — apparent error, ignore) |
+| U.S. domestic revenue | $14.87B, **+4.5%** | 🟢 |
+| Total revenue | **$22.9B, +6.7%** | 🟢 (incl. SEC 8-K Ex. 99.1 per search results) |
+| SMB average daily volume | **+3.7%** | 🟡 single press summary |
+| Healthcare | revenue > $3B for 3rd straight quarter | 🟡 |
+| Q4 guidance | revenue ≈ $25.7B, adj. op. profit ≈ $3.3B, U.S. ADV lower YoY (**−1.3%** appears in one source only) | 🟡 |
+| FY2026 guidance | raised: revenue ≈ $92.6B, adj. op. profit ≈ $8.75B | 🟡 |
+| Amazon glide-down "completed July 28" | one source; may mix 2025/2026 reporting | 🔴 don't state on stage |
+| Ground Saver, B2B | no Q3 2026 figure found | — |
+
+Ignore Logistics Management / FreightWaves articles titled "Q3 revenue decline" — they describe **Q3 2025**.
+Strategy theme (Q4 2025–Q1 2026 coverage): continue the Amazon glide-down, "Efficiency Reimagined"/network reconfiguration, and **grow higher-margin segments (SMB, healthcare, automotive, heavy air freight)** — i.e. *revenue quality over volume*.
+Primary source cited by the research pass (not opened by me): `sec.gov/Archives/edgar/data/0001090727/000162828026067381/exhibit991-earningspressre.htm`.
 
 **Why this matters for your solution:** with volume falling and RPP rising at the same time, UPS finance and ops *need* to know how much of the RPP rise is **real pricing power** versus **mix** (losing low-yield Amazon volume mechanically raises RPP). That is exactly the decomposition the challenge asks for. This is your pitch opening hook.
 
